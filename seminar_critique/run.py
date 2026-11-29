@@ -17,7 +17,9 @@ from .configs import CONFIGS
 from .llm import get_client
 from .orchestrator import run_pipeline
 from .schemas import Task
-from .trace_log import emit, log_session, make_run_id, write_jsonl
+from .security.audit import audit_run
+from .security.input_check import InvalidMaterial, check_material
+from .trace_log import emit, log_session, write_jsonl
 
 
 def save_trace(result, out_dir: str, run_id: int = 0) -> str:
@@ -37,8 +39,19 @@ def main() -> None:
     p.add_argument("--out", default="traces")
     args = p.parse_args()
 
-    task = Task.from_json(args.task)
-    with log_session(make_run_id(task.id, args.config, 0)) as log:
+    # Careless input (wrong file, empty text, PDF bytes) stops here, before any LLM call.
+    try:
+        task = Task.from_json(args.task)
+        check_material(task.input)
+    except (OSError, UnicodeDecodeError, json.JSONDecodeError) as exc:
+        p.error(f"{args.task}: not a readable task JSON file ({type(exc).__name__})")
+    except TypeError as exc:
+        p.error(f"{args.task}: task JSON needs id, topic and input ({exc})")
+    except InvalidMaterial as exc:
+        p.error(f"{args.task}: {exc}")
+    # Same run_id format as eval/runner.py, so audit lines and the JSONL trace point at this run.
+    run_id = f"{task.id}-{args.config}-r0"
+    with audit_run(run_id), log_session(run_id) as log:
         try:
             result = run_pipeline(task, CONFIGS[args.config], get_client(args.llm))
         except Exception as exc:
