@@ -19,6 +19,7 @@ from .orchestrator import run_pipeline
 from .schemas import Task
 from .security.audit import audit_run
 from .security.input_check import InvalidMaterial, check_material
+from .trace_log import emit, log_session, write_jsonl
 
 
 def save_trace(result, out_dir: str, run_id: int = 0) -> str:
@@ -48,14 +49,21 @@ def main() -> None:
         p.error(f"{args.task}: task JSON needs id, topic and input ({exc})")
     except InvalidMaterial as exc:
         p.error(f"{args.task}: {exc}")
-    # Same run_id format as eval/runner.py, so audit lines point at this trace.
-    with audit_run(f"{task.id}-{args.config}-r0"):
-        result = run_pipeline(task, CONFIGS[args.config], get_client(args.llm))
+    # Same run_id format as eval/runner.py, so audit lines and the JSONL trace point at this run.
+    run_id = f"{task.id}-{args.config}-r0"
+    with audit_run(run_id), log_session(run_id) as log:
+        try:
+            result = run_pipeline(task, CONFIGS[args.config], get_client(args.llm))
+        except Exception as exc:
+            emit("error", error=type(exc).__name__, detail=str(exc))
+            write_jsonl(log, args.out, args.config)
+            raise
+        jsonl_path = write_jsonl(log, args.out, args.config)
     file = save_trace(result, args.out)
     tokens = result.usage.prompt_tokens + result.usage.completion_tokens
     print(
         f"config={result.config_name} steps={len(result.trace)} tokens={tokens} "
-        f"cost_usd={result.usage.cost_usd:.6f} latency={result.usage.latency_s:.3f}s trace={file}"
+        f"cost_usd={result.usage.cost_usd:.6f} latency={result.usage.latency_s:.3f}s trace={file} jsonl={jsonl_path}"
     )
 
 

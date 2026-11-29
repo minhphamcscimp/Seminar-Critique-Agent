@@ -28,6 +28,7 @@ from seminar_critique.llm import LLMClient, LLMResponse, OutOfQuotaError, get_cl
 from seminar_critique.orchestrator import run_pipeline
 from seminar_critique.schemas import Config, Result, Task
 from seminar_critique.security.audit import audit_run
+from seminar_critique.trace_log import emit, log_session, write_jsonl
 
 from .scorer import PASS_THRESHOLD, score, verdict
 
@@ -155,21 +156,31 @@ def run_one(task: Task, name: str, run: int, llm: LLMClient, llm_name: str,
     result: Result | None = None
     error = ""
     old_stdout, sys.stdout = sys.stdout, counter
-    try:
-        with audit_run(run_id):  # tool audit lines carry the same run_id as this row
-            result = run_pipeline(task, config, llm)
-    except OutOfQuotaError:
-        raise
-    except Exception as exc:  # noqa: BLE001 - every failure must be recorded, not hidden
-        error = f"{type(exc).__name__}: {exc}".replace("\n", " ")[:300]
-    finally:
-        sys.stdout = old_stdout
+    # One JSONL trace per run (Van): traces/<config>/<run_id>.jsonl, same run_id as the CSV row.
+    with log_session(run_id) as log:
+        try:
+            with audit_run(run_id):  # tool audit lines carry the same run_id as this row
+                result = run_pipeline(task, config, llm)
+        except OutOfQuotaError:
+            emit("error", error="OutOfQuotaError", detail="Gemini quota exhausted")
+            raise
+        except KeyboardInterrupt:
+            emit("error", error="KeyboardInterrupt", detail="run interrupted")
+            raise
+        except Exception as exc:  # noqa: BLE001 - every failure must be recorded, not hidden
+            emit("error", error=type(exc).__name__, detail=str(exc))
+            error = f"{type(exc).__name__}: {exc}".replace("\n", " ")[:300]
+        finally:
+            sys.stdout = old_stdout
+            jsonl_path = write_jsonl(log, traces_dir, name)
+    # LLM retries are printed by the client; agent retries (malformed output) are trace events.
+    agent_retries = sum(event["event"] == "agent_retry" for event in log.events)
 
     row: dict[str, Any] = {
         "run_id": run_id, "task_id": task.id, "topic": task.topic,
         "difficulty": task.difficulty, "config": name, "run": run,
         "model": model_label(config), "timestamp": timestamp,
-        "error": error, "retries": counter.count,
+        "error": error, "retries": counter.count + agent_retries,
     }
     if result is None:
         row.update({
@@ -197,6 +208,7 @@ def run_one(task: Task, name: str, run: int, llm: LLMClient, llm_name: str,
             "tool_found": tool_found(result) if config.use_tools else "",
         })
     meta = {k: row[k] for k in ("run_id", "model", "timestamp", "error", "retries")}
+    meta["trace_jsonl"] = Path(jsonl_path).as_posix()
     row["trace_path"] = save_trace(result, traces_dir, task, name, run, meta)
     return row
 
