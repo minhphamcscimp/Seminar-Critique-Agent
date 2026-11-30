@@ -39,9 +39,9 @@ Difference = mean score of the second config minus the first, per task, then ave
 
 | Config | Runs judged | Judge errors | Judge success rate | Judge score (mean +/- SD) |
 | --- | --- | --- | --- | --- |
-| A | 45 | 0 | 0.600 | 1.000 +/- 0.000 |
-| B | 45 | 0 | 0.600 | 0.833 +/- 0.220 |
-| C | 44 | 0 | 0.587 | 0.852 +/- 0.189 |
+| A | 75 | 0 | 1.000 | 0.960 +/- 0.117 |
+| B | 73 | 0 | 0.893 | 0.777 +/- 0.255 |
+| C | 75 | 0 | 0.920 | 0.787 +/- 0.246 |
 
 Judge success rate counts runs not judged or with a pipeline error as failures.
 

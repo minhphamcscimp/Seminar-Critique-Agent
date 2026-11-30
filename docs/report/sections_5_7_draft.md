@@ -1,12 +1,9 @@
 # Draft: Section 5 Evaluation and Section 7 Limitations (Tam)
 
-Status: **filled from the official run (30/11).** Sources: `eval/results/summary.md`,
-`judge.csv`, `run_info.md`, `error_analysis.md`, `manual_trace_review.md`.
-Still open:
-- `[JUDGE 01/12]`: the judge has scored 134/225 runs (the first 15 tasks). The
-  remaining 91 runs are judged after the quota resets on 01/12 (about 15:00), then
-  `python -m eval.summarize` and these numbers are updated.
-- `[AGREEMENT]`: kappa, after Tam and Tin fill `eval/human/sheet_*.csv`.
+Status: **filled from the official run (30/11), judge complete (223/223 runs).** Sources:
+`eval/results/summary.md`, `judge.csv`, `run_info.md`, `error_analysis.md`, `manual_trace_review.md`.
+Still open: `[AGREEMENT]` (kappa, after Tam and Tin fill `eval/human/sheet_*.csv`) and one
+`[TBD Tam]` in 5.2.
 
 Target length: 1.75 + 0.4 pages. Numbers marked *D2* are from the D2 run (9 tasks).
 
@@ -74,11 +71,11 @@ stays the ablation for C. A result of C = B is reported as a negative result, no
 
 Table 5.1: main results (225 runs, `summary.md`). The score is mean +/- SD over runs.
 
-| Config | Success rate | Score (phrase) | Judge score [JUDGE 01/12: 15 of 25 tasks] | Tokens / task | Cost / task (USD) | Latency / task (s) | Errors / retries |
+| Config | Success rate | Score (phrase) | Judge score | Tokens / task | Cost / task (USD) | Latency / task (s) | Errors / retries |
 |---|---|---|---|---|---|---|---|
-| A | 0.787 | 0.580 +/- 0.232 | 1.000 +/- 0.000 | 972 | 0.00034 | 10.5 +/- 12.5 | 0 / 4 |
-| B | 0.453 | 0.401 +/- 0.278 | 0.833 +/- 0.220 | 5,984 | 0.00095 | 32.9 +/- 34.3 | 2 / 36 |
-| C | 0.480 | 0.383 +/- 0.260 | 0.852 +/- 0.189 | 10,227 | 0.00164 | 57.7 +/- 44.7 | 0 / 43 |
+| A | 0.787 | 0.580 +/- 0.232 | 0.960 +/- 0.117 | 972 | 0.00034 | 10.5 +/- 12.5 | 0 / 4 |
+| B | 0.453 | 0.401 +/- 0.278 | 0.777 +/- 0.255 | 5,984 | 0.00095 | 32.9 +/- 34.3 | 2 / 36 |
+| C | 0.480 | 0.383 +/- 0.260 | 0.787 +/- 0.246 | 10,227 | 0.00164 | 57.7 +/- 44.7 | 0 / 43 |
 
 Rubric-axis coverage is 0.045 for A and 0.99 for B and C. This is expected: the pipeline's
 Critic writes one block per rubric axis.
@@ -87,12 +84,12 @@ Paired per-task differences on the phrase score are:
 - **B - A:** -0.183 +/- 0.342 (6 better, 1 equal, 18 worse).
 - **C - B:** -0.013 +/- 0.075 (2 / 20 / 3).
 
-On the judge score, over the 15 judged tasks:
-- **B - A:** -0.167 +/- 0.220 (0 / 8 / 7).
-- **C - B:** +0.022 +/- 0.102 (2 / 12 / 1).
+On the judge score:
+- **B - A:** -0.190 +/- 0.271 (1 / 12 / 12).
+- **C - B:** +0.017 +/- 0.099 (3 / 20 / 2).
 
 **Answer to Q1:** no. B does not cover more key points than A. On the phrase score, B is
-lower on 18 of 25 tasks. On the judge score, B is never higher than A. B costs 2.8x and
+lower on 18 of 25 tasks. On the judge score, B is higher than A on 1 task and lower on 12. B costs 2.8x and
 takes 3.1x as long per task.
 
 **Answer to Q2:** C changed the answer in most runs, but neither score shows an improvement.
@@ -107,9 +104,9 @@ the score.
 
 ### 5.6 Judge reliability (R6)
 
-The judge passes every judged run, including 45/45 runs of A. Its scores are always at least
-0.5, so it is lenient. The phrase scorer passes 33/45 A runs on the same tasks. We therefore
-use the judge score as a mean, not as a pass rate.
+The judge passes 211 of 223 runs (95%): all 75 A runs, 67/73 B runs and 69/75 C runs. The
+phrase scorer passes 59/75 A runs. Because the judge is this lenient, we use its mean score,
+not its pass rate.
 
 We drew 15 cases (5 tasks x A/B/C at repeat 0, so every task has a B/C pair). Two team
 members label them independently, per key point, with the config hidden (`eval/human/`).
@@ -120,20 +117,20 @@ Agreement is measured with Cohen's kappa: human-human [AGREEMENT], human-judge
 
 **Automatic count over all 225 runs.** For each key point the phrase scorer missed, we take
 the category from the judge and from the trace (`error_analysis.md`). There are 482 misses:
-- **paraphrase:** 45%, where the judge says the point is covered
-- **not produced:** 43%
-- **lost between agents:** 12%, where an earlier agent had the point and a later one dropped it
+- **paraphrase:** 71% (341), where the judge says the point is covered
+- **not produced:** 23% (113)
+- **lost between agents:** 6% (28), where an earlier agent had the point and a later one dropped it
 
-[JUDGE 01/12: shares change once all runs are judged; misses on unjudged runs cannot be
-counted as paraphrase yet.]
+Most phrase misses are therefore paraphrases. The misses that remain are mostly in B and C:
+101 of 113 "not produced" and all 28 "lost between agents".
 
-**10 traces read by hand** (`manual_trace_review.md`, traces in `docs/examples/official/`):
+**11 traces read by hand** (`manual_trace_review.md`, traces in `docs/examples/official/`):
 
-| Category | Count (of 10) | Example |
+| Category | Count (of 11) | Example |
 |---|---|---|
-| Pipeline critiques along the rubric template, not the task's claim | 6 (+2 partly) | `critic-iterative-correction-B-r0`: score 0.0 while A scores 1.0 |
+| Pipeline critiques along the rubric template, not the task's claim | 6 (+2 partly) | `self-refine-reproducibility-B-r0`: judge 0.25, A 1.0 on the same task |
 | Critic critiques the Summarizer's text instead of the paper | 4 | `toolformer-api-selection-B-r0`: "summary states baselines are not provided" |
-| Paraphrase missed by the phrase scorer | 2 | `toolformer-limitations-B-r0`: "chained" vs key point "chain" |
+| Paraphrase missed by the phrase scorer | 3 | `toolformer-limitations-B-r0`: "chained" vs key point "chain" |
 | Reflection changes citations or wording only | 1 | `self-refine-feedback-C-r0` adds "(Madaan et al. 2023, Table 1)" |
 | Key point lost between agents | 1 | `gorilla-api-domain-B-r0`: TorchHub in the summary, dropped by the Critic |
 | API error (503 after retries) | 2 | `toolllm-oracle-retriever-B-r0`, `-B-r1` |
@@ -147,8 +144,9 @@ We then counted these patterns over all runs:
 
 **Main cause of B < A.** The pipeline passes the task to the Summarizer, and the Critic
 writes about the paper along the 5 rubric axes. The specific claim the task asks to critique
-is lost, so several key points are never produced. A answers the claim directly. Part of the
-gap is the phrase scorer, which misses paraphrases. The *D2* finding on three tasks was the
+is lost, so several key points are never produced. A answers the claim directly. The phrase
+scorer makes the gap look larger than it is: on the judge score B is 0.19 below A, on the
+phrase score 0.18 below, but most single misses are paraphrases. The *D2* finding on three tasks was the
 same: B paraphrases where A uses the task's words (`r5_analysis.md`). A fix would pass the
 claim to the Critic and Synthesizer. That is a prompt change, so after the freeze it is
 future work.
@@ -189,9 +187,9 @@ together made about 700 calls, and the daily limit was reached twice (`run_info.
 **Measurement.**
 - 25 tasks x 3 repeats is a small sample, so we do not claim differences that are within one SD.
 - The phrase scorer misses paraphrases.
-- The judge is lenient: it passes every judged run. It is also the same model as the system
-  (self-preference), and it only checks the listed key points.
-- The judge covered 134/225 runs at the time of writing [JUDGE 01/12].
+- The judge is lenient: it passes 95% of runs. It is also the same model as the system
+  (self-preference), and it only checks the listed key points. It ran on two API keys of the
+  same model because of the daily limit (`run_info.md`).
 - Human agreement was measured on 15 cases.
 - Temperature 0 makes repeats almost identical (SD over repeats <= 0.013), so the repeats
   show API noise, not variance across tasks.

@@ -18,7 +18,9 @@
   the fix were deleted (the 157 rows of 29/11 were kept unchanged) and re-run with one runner.
 - Runner finished 225/225 runs on 30/11 20:42; 2 runs (`toolllm-oracle-retriever-B-r0`, `-B-r1`)
   ended in an error after 4-5 retries on 503 and are kept as errors (count as failures).
-- **Judge: 134/225 runs judged (the first 15 tasks in file order)** when the free-tier limit of
-  500 requests per day per model was reached. The remaining 91 runs are judged with
-  `python -m eval.judge --llm gemini --resume` after the quota resets (01/12, about 15:00 UTC+7);
-  judge numbers in `summary.md` are partial until then.
+- Judge: 134/225 runs judged with the first key when the free-tier limit of 500 requests per day
+  per model was reached. The remaining 89 runs (the 2 error runs are not judged) were judged on
+  30/11 22:15-22:35 (UTC+7) with a second API key, same model `gemini-3.1-flash-lite`, same prompt,
+  temperature 0 (`python -m eval.judge --llm gemini --resume`). 223/223 runs judged, 0 judge errors.
+  The key only changes the quota, not the model or prompt. Identical answers got identical labels
+  in 60/60 groups judged with the first key and in the 1 group judged with both keys.
