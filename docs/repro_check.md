@@ -56,6 +56,32 @@ the text extraction loses, so only named sections (Introduction, Related Work, L
 are found; kamoi2024 keeps only some subsections. A parser based on the PDF outline (`get_toc()`, present
 in 8 of the 10 PDFs) would fix this.
 
+## 2026-11-30, `main` at `6771306` (after tag `d3-freeze` = `30d795d`)
+
+Offline check only (no API key). Windows run by Minh on his laptop, Linux run in a container, same day.
+
+| | Run 1 | Run 2 |
+|---|---|---|
+| Machine / OS | Windows 11 (10.0.26200), Windows PowerShell 5.1 | Linux container |
+| Python | 3.14.5 | 3.13.18 |
+| Clone + new `.venv` (`python -m venv .venv`, `Activate.ps1`) | OK, `Activate.ps1` not blocked | OK |
+| Install (`python -m pip install -r requirements.txt`) | 85 s, all wheels from pip cache; `pip check`: no broken requirements | 9 s |
+| `python -m pytest` | 208 passed, 1 warning, 39 s (42 s wall clock) | 208 passed, 6.5 s |
+| Demo `python -m seminar_critique.run --task eval/tasks/example_task.json --config C` (FakeLLM) | OK: steps=5, tokens=1870, cost_usd=0, latency 0.71 s; JSON + JSONL trace in `traces/C/` | OK: same steps/tokens/cost, latency 0.38 s |
+| `python -m eval.summarize` on the committed `results.csv`, then `git status --short` | `summary.md` regenerated, `git status` empty | `git status` empty |
+| Live run (Gemini) | not run (offline check only) | not run |
+
+Notes:
+
+1. No new problem found; the 26/11 README fixes (`python -m pip`, `python -m pytest`, `python -m eval.summarize`) were enough.
+2. All 7 pinned packages and every sub-dependency installed at the same version on both machines
+   (for example `anyio` 4.16.0, `numpy` 2.5.5, `onnxruntime` 1.32.0). Windows adds `colorama`, a
+   Windows-only dependency of `pytest` and `tqdm`. The sub-dependency drift seen on 26/11 is gone.
+3. Same known warning on Python 3.14: `backoff` uses `asyncio.iscoroutinefunction` (removed in 3.16).
+4. `pytest` is slower on Windows (39 s vs 6.5 s) with the same 208 tests passing; first run in a new
+   `.venv`, not investigated further.
+5. Windows prints trace paths with `\`; the files are the same.
+
 ## Final check on tag `final` (to do 04-05/12)
 
 | | Result |
