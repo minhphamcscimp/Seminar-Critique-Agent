@@ -1,25 +1,25 @@
-# G7 Response to D2 feedback (draft, Van)
+# G7 Response to D2 feedback (working draft, Van)
 
-Status: **draft.** The instructor's feedback (D1 pitch, approval email, D2 session
-28/10) is **not in the repo**. Rows below map each change we made to the risk it
-answers; the column "Feedback + source" must be filled with the instructor's exact
-words before export to `G7-Response-to-D2.pdf`. Rows with `[FEEDBACK?]` need
-confirmation that the instructor raised the point; drop them otherwise.
-Every "Done" row points to a report section and a commit or log.
+**Not ready to submit.** The exact instructor comments from the D1 pitch, approval
+email, and D2 meeting (28/10) are not present in the repository or the supplied
+handoff. I have not invented quotations. Before exporting `G7-Response-to-D2.pdf`,
+replace every `QUOTE NEEDED` with the instructor's verbatim feedback and source/date,
+and remove rows that were not actually raised. The rows below are an evidence map,
+not a claim that the instructor made each comment.
 
-| ID | Feedback + source | Action (or reason not changed) | Where + evidence | Status |
+| ID | Instructor feedback (verbatim + source) | Action / reason | Location + evidence | Status |
 |---|---|---|---|---|
-| D2-01 | [FEEDBACK?] Proposal had 4 topics; D3 covers 2 | Kept 2 topics (*self-improvement-reflection*, *tool-use-mcp*) and 10 papers to deliver a complete, evaluated system within D3. Effect: results do not generalize to the 2 dropped topics (stated in Section 7) | Report Sec. 1 Scope, Sec. 7; `data/papers.md` | Not changed, reason given |
-| D2-02 | [FEEDBACK?] 9 tasks too few for a reliable evaluation | Task set 9 -> 25, every paper covered by 2-3 tasks | Sec. 5.2; `eval/tasks/`, `TASKS.md`; commits `187838f`, `778175f` | Done |
-| D2-03 | [FEEDBACK?] B and C had identical scores on 9/9 tasks: reflection shows no effect | Found that in D2 the tool looked up the task topic and always returned `found: false`, so reflection had no evidence. Lookup now by benchmark + metric; 31 records, 23/25 tasks get evidence; reflection calls and changes are measured (R4 columns) | Sec. 3 R4, Sec. 4, Sec. 5; `orchestrator.py::_lookup_benchmarks`; commit `012a6c5`; demo trace `docs/examples/demo_C_huang_intrinsic_d3freeze.jsonl` (reflection changed the draft in round 1) | Done; effect on score [TBD official run] |
-| D2-04 | [FEEDBACK?] Phrase-match score misses paraphrases | Added an LLM judge for semantic key-point coverage and 15 human-rated cases with Cohen's kappa | Sec. 5.4; `eval/judge.md`; commits `0cf10d2`, `cdf6541`; R5 re-run `eval/results/r5_analysis.md` | Done; agreement [TBD] |
-| D2-05 | [FEEDBACK?] B lost to A on 3 tasks | Re-ran the 3 tasks live and traced the key points: B paraphrases them ("verbal feedback instead of weight updates"), the judge finds all key points for B | Sec. 5 error analysis; `eval/results/r5_analysis.md`, `docs/examples/r5/`; commit `9b253b0` | Done |
-| D2-06 | [FEEDBACK?] No SD, cost or latency per task | Summary reports success rate, mean +/- SD over runs and repeats, cost and latency per task, paired differences | Sec. 5.5; `eval/summarize.py`; commit `98b1614` | Done |
-| D2-07 | [FEEDBACK?] Traces cannot be joined with results | JSONL trace per run with `run_id`, shared by `results.csv` and the audit log | Sec. 4; `seminar_critique/trace_log.py`; commits `8cfe30e`, `2a223fb` | Done |
-| D2-08 | [FEEDBACK?] Robustness (timeout, retry, bad output) not shown | Timeouts (LLM 120 s, tool 10 s), at most 4 retries, malformed output retried once then marked as error | Sec. 4; `tests/test_llm.py`; commit `8cfe30e` | Done |
-| D2-09 | [FEEDBACK?] Security tested only by design | 16 attack cases (direct and indirect, 3 entry points), harness, audit log of every tool call | Sec. 6; `seminar_critique/security/attacks/cases.json`, `run_attacks.py`; commits `691ac68`, `cabc681` | Done; results [TBD Tin] |
-| D2-10 | [FEEDBACK?] Reproducibility | Pinned dependencies, clean checkout on Windows and Linux, one command per table | Sec. 4, README; `docs/repro_check.md` | Done |
-| D2-11 | [FEEDBACK] ... | ... | ... | ... |
+| D2-01 | **QUOTE NEEDED** — proposal's 4 topics / D2 scope discussion | Kept 2 topics (*self-improvement-reflection*, *tool-use-mcp*) and 10 papers to finish a complete evaluation. Limitation: results do not generalize to the dropped topics. | Sec. 1 Scope, Sec. 7; `data/papers.md` | Reason documented; verify this was instructor feedback |
+| D2-02 | **QUOTE NEEDED** — evaluation size/task coverage | Expanded task set from 9 to 25; 25 tasks cover the 10-paper corpus. | Sec. 5.2; `eval/tasks/`, `TASKS.md`; commits `187838f`, `778175f` | Implemented; verify comment/source |
+| D2-03 | **QUOTE NEEDED** — D2 B=C / reflection effect | Corrected benchmark lookup from topic string to benchmark+metric. In official run, evidence found for 23/25 tasks. C reflection changed 64/75 outputs (85%) but C-B score difference was -0.013 +/- 0.075; judge means B 0.777, C 0.787. Text changed often only slightly: 14 citation-only and 38 more >90% similar. Team decision R3 option (b): keep frozen logic, report the negative result; B remains the ablation. | Sec. 3 R4, Sec. 4, Sec. 5; `eval/results/summary.md` on `origin/feature/tam-d3-official` (`158f11b`); `eval/results/manual_trace_review.md`; code commit `012a6c5` | Measured; verify exact feedback quote |
+| D2-04 | **QUOTE NEEDED** — phrase-match evaluation limitations | Added an LLM judge and a 15-case human-rating procedure. The official judge scored 223/225 runs; human rating CSVs on the available branch are blank, and `agreement.md`/kappa is not available, so human agreement is **not reported**. | Sec. 5; `eval/judge.md`, `eval/human/sheet_tam.csv`, `sheet_tin.csv`; official branch `158f11b` | Judge done; human agreement pending |
+| D2-05 | **QUOTE NEEDED** — D2 B below A on three tasks | Re-ran the three tasks; phrase-score misses were mostly paraphrases. Judge found B covered all expected points in these runs; trace analysis identified missed task wording / claim focus. | Sec. 5; `eval/results/r5_analysis.md`, `docs/examples/r5/`; commit `9b253b0` | Evidence available; verify comment/source |
+| D2-06 | **QUOTE NEEDED** — report cost, latency, or variation | Summary includes success, score +/- SD, cost and latency per task, and paired differences. Official 25-task means: A/B/C cost $0.00034/$0.00095/$0.00164 and latency 10.5/32.9/57.7 s. | Sec. 5; `eval/summarize.py`, official `eval/results/summary.md` | Implemented and measured; verify comment/source |
+| D2-07 | **QUOTE NEEDED** — traceability of runs | Added per-run JSONL with shared `run_id` across results and tool audit events. | Sec. 4; `seminar_critique/trace_log.py`; commits `8cfe30e`, `2a223fb` | Implemented; verify comment/source |
+| D2-08 | **QUOTE NEEDED** — timeouts, retries, malformed output | LLM timeout 120 s, tool timeout 10 s, bounded retry (max 4 for transient API errors), malformed response retried once and then recorded as a failed run. | Sec. 4; `tests/test_llm.py`; commit `8cfe30e` | Tests pass; verify comment/source |
+| D2-09 | **QUOTE NEEDED** — security / prompt-injection testing | Added 16 attack cases, harness and tool audit log. Official Gemini attack outcome counts are not present in the available branch; do not claim a live security pass rate until Tín's results are merged. | Sec. 6; `seminar_critique/security/attacks/cases.json`, `run_attacks.py`; commits `691ac68`, `cabc681` | Harness done; live results pending |
+| D2-10 | **QUOTE NEEDED** — reproducibility / clean install | Dependencies pinned; `docs/repro_check.md` records clean Windows/Linux install and 208 passing tests on main. Final-tag reproduction remains to be recorded. | Sec. 4; README; `docs/repro_check.md` | Main check done; final-tag check pending |
 
-Rules (from the plan): no row says only "fixed"; an unchanged row gives the reason
-and its effect on the conclusions.
+Do not submit this matrix until every evidence-map row is either replaced by an
+actual instructor comment or deleted. For unchanged feedback, state the reason and
+how it limits the conclusions; do not write only “fixed”.

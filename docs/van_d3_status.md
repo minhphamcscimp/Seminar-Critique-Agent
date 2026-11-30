@@ -1,28 +1,28 @@
-# Vân — bàn giao D3 (kiểm tra ngày 27/11/2026)
+# Vân — bàn giao D3 (cập nhật 30/11/2026)
 
-## Đã triển khai trong workspace (chưa phải tag/release)
+## Đã hoàn thành và có bằng chứng
 
-- Benchmark lookup có timeout 10 giây; Gemini client đã có timeout 120 giây, backoff tối đa 4 lần (429 và lỗi server tạm thời). Test mô phỏng timeout và 429 chạy offline.
-- Mỗi agent chấp nhận văn bản tự do/Markdown; phản hồi rỗng hoặc JSON được trả về nhưng hỏng sẽ thử thêm đúng 1 lần, sau đó **báo lỗi**, không coi là thành công. Pipeline không yêu cầu mọi agent trả JSON.
-- Trace mới: `traces/<config>/<run_id>.jsonl`, mỗi dòng có `run_id`, thời gian và loại sự kiện. Ghi input task, chunk truy xuất, tool call/result, agent input/output/model/usage, retry, quyết định reflection, kết quả hoặc lỗi. Trace `.json` cũ vẫn được lưu cho các công cụ hiện có.
-- `eval/results/results.csv` mới có `run_id`, `error`, `retries`, `reflection_iters`, `reflection_changed`, `trace_path`. Run lỗi giữ trong CSV nhưng không được tính là kết quả thành công; `eval/summarize.py` loại lỗi khỏi điểm trung bình và nêu số run lỗi. Resume yêu cầu CSV cùng schema mới; nên dùng output CSV mới thay vì resume file D2.
-- Kiểm thử offline: `python -m pytest -q` đã đạt 100 test (27/11/2026).
+- Nhánh `feature/van-d3`, commit `8cfe30e`, đã push; trace JSONL theo `run_id`, bounded retry, timeout tool và xử lý output hỏng được merge vào `main`.
+- PR tấn công và eval đã được merge vào `main` trước `5adc017`. Đã chạy `python -m pytest -q` trên main: **208 passed**.
+- Chạy task live cấu hình C trên tag `d3-freeze` (`30d795d`): `huang-intrinsic-self-correction`, Gemini `gemini-3.1-flash-lite`, 5 LLM calls, 9,510 tokens, 18.5 s, estimated paid-tier cost $0.00144 (free tier actual charge $0). Trace: `docs/examples/demo_C_huang_intrinsic_d3freeze.jsonl`.
+- Demo trace: reflection round 1 sửa câu data-reliability bằng benchmark evidence; round 2 trả `NO CHANGE`. Hạn chế được nhìn thấy: record CRITIC của Gou et al. là kết quả phương pháp khác, không thể dùng làm bằng chứng trực tiếp cho Huang et al.
+- Nháp Abstract, Sections 1, 3 R1/R4, 4, 9 và Response to D2 đang ở `docs/report/van_sections_abs_1_3_4_9_draft.md` và `docs/report/van_response_to_d2_draft.md`.
 
-## R2 / R3 — chỉ báo cáo theo bằng chứng có sẵn
+## Kết quả eval chính thức (Tâm; branch `feature/tam-d3-official`, commit `158f11b`)
 
-- CSV D2 lưu 9 task × 3 config × 3 lần (27 lượt C), nhưng trong `traces/C/` chỉ có **2 trace JSON**, không phải 27; do đó không thể kết luận tỉ lệ dừng sớm trong 27 lượt.
-- `traces/C/huang-intrinsic-self-correction_run0.json`: reflection đầu trả `NO CHANGE`, dừng ở vòng đầu và giữ bản Synthesizer. Tool lookup trong trace này có `found: false` do lookup theo topic (trace cũ).
-- `traces/C/example-01_run0.json`: có 2 bước reflection (FakeLLM). Không suy ra chất lượng thực tế từ FakeLLM.
-- Theo ngưỡng R3 (>50% lượt C dừng vòng đầu), hiện **chưa có đủ bằng chứng để chọn (a)**. Giữ config B như ablation và **chưa sửa logic reflection**; cần Tâm xác nhận quyết định và chạy lại/thu thập đủ trace trước khi kết luận B=C hoặc lập kế hoạch sửa.
+- 25 tasks × 3 repeats = 225 runs; 2 lỗi B do Gemini 503 sau retry. Judge chấm 223/225 runs.
+- Pass: A 78.7%, B 45.3%, C 48.0%. Phrase recall: A 0.580, B 0.401, C 0.383. Judge mean: A 0.960, B 0.777, C 0.787.
+- Reflection C: 1.85 ± 0.36 calls/run; đổi 64/75 answer (85%). Paired score C−B = −0.013 ± 0.075. Giữ phương án R3 (b): không sửa sau freeze, báo cáo kết quả âm; B là ablation.
+- Mean cost/task A/B/C: $0.00034/$0.00095/$0.00164; mean latency 10.5/32.9/57.7 s (paid-tier estimate; free-tier charge was $0). `run_info.md` records that the run began on `d3-freeze` and resumed on `main` `5adc017`; code/data/tests were unchanged, only docs differed.
 
-## Còn phụ thuộc hoặc chưa thực hiện
+## Còn phụ thuộc / chưa đủ bằng chứng
 
-- Bảng góp ý D1/D2 và file PDF phản hồi: cần email/phản hồi thực tế của thầy; chưa có trong repo.
-- Phân tích ba task B thua A: cần Tâm cung cấp trace B tương ứng (hiện thư mục traces không chứa đủ 27 lượt) và kết luận theo từng task.
-- Chạy task thật với Gemini, chọn demo và công bố số đo: cần API key/quota cùng phiên bản đã freeze. Không dùng FakeLLM làm kết quả chất lượng.
-- PR review/merge, tag `d3-freeze`, `final`, push remote, ghép report/PDF, video và email nộp: cần kết quả/PR của Minh–Tín–Tâm, mốc freeze thống nhất và xác nhận của nhóm. Chưa tạo tag hoặc push khi chưa đủ phụ thuộc.
-- Trước freeze cần Tâm kiểm tra các cột CSV mới; Minh/Tín xác nhận retriever/tool trên bộ 24 task; không tuyên bố hệ thống đã đạt acceptance D3 khi bộ task hiện vẫn 9.
+- Exact wording/source for instructor feedback is absent. The Response-to-D2 draft therefore has `QUOTE NEEDED`; do not export as final until D1/email/D2 comments are provided and irrelevant rows removed.
+- Proposal D1 with exact R1/R4 axis names is absent; headings are descriptive and must be checked against the proposal.
+- Human sheets `eval/human/sheet_tam.csv` and `sheet_tin.csv` are blank in the official branch; kappa is not available. Do not claim human-judge agreement.
+- Gemini live attack outputs and walkthrough are not present in the branches inspected; wait for Tín's artifacts before filling security results.
+- Final page numbers, `final` tag, clean checkout on final commit, video, contribution split and submission email remain future steps in the 30/11 checklist.
 
-## Chạy thử offline
+## Test / demo commands
 
-Tại thư mục gốc repo, chạy `python -m pytest -q` để kiểm tra, sau đó `python -m seminar_critique.run --task eval/tasks/example_task.json --config C --llm fake` để tạo trace JSON và JSONL. Để tránh ghi đè CSV D2, chỉ chạy `eval.runner` với `--out` trỏ tới file CSV mới và `--traces` trỏ tới thư mục mới.
+From the repository root, run `python -m pytest -q`; for an offline smoke test run `python -m seminar_critique.run --task eval/tasks/example_task.json --config C`. For a live demo, use the `huang-intrinsic-self-correction` trace above and only run the Gemini command when credentials/quota are available.
