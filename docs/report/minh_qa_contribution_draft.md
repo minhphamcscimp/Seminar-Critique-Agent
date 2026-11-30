@@ -25,15 +25,15 @@ Slides: see the team slide deck (Memory + GraphRAG part, 1.5 minutes).
 
 ## 3. AI-use statement (Minh) - to complete honestly
 
-- **Tool:** Claude (Anthropic), Claude Opus 5.5, used through Claude Cowork, Nov 2026.
-  [Add any tool used in D1/D2 if applicable.]
+- **Tool:** Claude (Anthropic), through claude.ai and Claude Cowork, in D1, D2 and D3
+  (Sep-Dec 2026). No other AI tool.
 - **Used for:** step-by-step git/PowerShell guidance; writing and testing `check_tasks.py`,
   `compare_chunks.py` and the section-parsing fixes in `ingest.py` (with tests); a clean
   checkout on Linux; rewriting README quick start and reproducibility; looking up the arXiv
   licenses; drafting report Section 3 R3 and Section 8, the Q&A above and the slides.
   D3 commits written with AI help carry a `Co-Authored-By: Claude` line.
-- **What Minh checked personally:** [keep only what is true, e.g. ran `python -m pytest` on
-  his own machine after each change (118, then 170 passed); ran the clean checkout and the
-  corpus rebuild on Windows and read the old/new section lists before replacing the chunks;
-  checked the R3 numbers against `stats.json` and `task_check.json`; read the section labels
-  of Huang et al. 2024 against the PDF].
+- **What Minh checked personally:** ran `python -m pytest` on his own Windows machine after
+  each change (118, then 170, then 208 passed); ran the clean checkout on Windows (26/11 and
+  30/11, `docs/repro_check.md`) and the corpus rebuild, and read the old/new section lists
+  before replacing the chunks; checked the R3 numbers against `stats.json` and
+  `task_check.json`; read the section labels of Huang et al. 2024 against the PDF.
