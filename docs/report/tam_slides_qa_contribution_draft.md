@@ -51,7 +51,7 @@ reflection changes 85% of answers but not the score (C - B = -0.01 +/- 0.08)."
 
 | Member | Responsibility | Real outputs | Evidence | Proposed share |
 |---|---|---|---|---|
-| Tam | Evaluation (`eval/`), report Sections 5 and 7 | 25-task set; runner with error/retry/R4/R1 columns; summary with SD and paired differences; LLM judge; human-agreement tooling; R5 analysis; official run (225 runs); error analysis with 11 traces read | PR #16, branch `feature/tam-d3-official`, `eval/results/` | [TBD, agreed by the group] |
+| Tam | Evaluation (`eval/`), report Sections 5 and 7 | 25-task set; runner with error/retry/R4/R1 columns; summary with SD and paired differences; LLM judge; human-agreement tooling; R5 analysis; official run (225 runs); error analysis with 11 traces read | PR #16, PR #23, `eval/results/` | [TBD, agreed by the group] |
 
 ## 4. AI-use statement (Tam) - to complete honestly
 
