@@ -125,7 +125,8 @@ def test_summary_reports_sd_errors_reflection_and_paired_differences():
 
 
 def test_summary_still_reads_d2_csv():
-    rows = summarize._read_results(Path("eval/results/results.csv"))
+    # copy of the committed D2 results.csv (9 tasks); eval/results/ now holds the D3 run
+    rows = summarize._read_results(Path("tests/fixtures/results_d2.csv"))
     summary = summarize._render(rows, expected_repeats=3)
     assert "| A | 9 | 27 | 0 |" in summary
     assert "not recorded" in summary

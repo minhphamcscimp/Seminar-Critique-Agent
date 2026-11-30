@@ -30,7 +30,7 @@ Experiment configurations (see `seminar_critique/configs.py`):
 | Real LLM client | real: GeminiClient with temperature, per-call model, token usage, latency and cost from price env vars (seminar_critique/llm/) |
 | Retrieval (GraphRAG) | real: BM25 + graph expansion, 10 papers, 2 topics (retrieval/stats.json) |
 | Tools and permissions | real: read-only benchmark lookup, 31 sourced records from 8 papers, permission allowlist, one audit line per tool call; evidence for 23 of 25 eval tasks (the 2 Kamoi survey tasks have no own table) ([details](seminar_critique/tools/README.md)) |
-| Eval set and runner | real: runner and scorer, 9 tasks x 3 configs x 3 repeats = 81 runs (eval/results/results.csv, summary.md); scores are phrase-match proxies |
+| Eval set and runner | real: 25 tasks x 3 configs x 3 repeats = 225 runs on Gemini (official run 29-30/11, `eval/results/`); phrase-match score plus LLM judge (223/223 runs judged); human agreement sample of 15 cases ready (`eval/human/`) |
 | Threat model and attacks | documented; sanitization, prompt boundaries, input check implemented; 16 attack cases with harness (`python -m seminar_critique.security.run_attacks`), offline run done, live Gemini run on `d3-freeze` pending ([details](seminar_critique/security/threat_model.md)) |
 
 Update this table as parts become real. Be exact: "stub" means it does not do the real work yet.
@@ -77,7 +77,7 @@ Three ways to run, from cheapest to most expensive:
 | Re-read the saved results (no run) | `python -m eval.summarize` | no | 0 | `eval/results/summary.md` (same table as committed) |
 | Pipeline check, offline (FakeLLM) | `python -m eval.runner --repeats 1 --out eval/results/results_fake.csv` | no | 0 | the file given in `--out` |
 | Demo, live | `python -m seminar_critique.run --task eval/tasks/example_task.json --config C --llm gemini` | yes | < 0.01 USD | `traces/C/` |
-| Full evaluation, live | `python -m eval.runner --llm gemini --repeats 3` then `python -m eval.summarize` | yes | see report Section 5 | `eval/results/results.csv`, `summary.md` |
+| Full evaluation, live | `python -m eval.official` (checks the tag, then runner, judge, summarize, error analysis; resumes after a stop) | yes | measured 30/11: 225 runs, about 2.1 h of calls plus 6 s pacing, 0.22 USD at paid-tier prices (0 on the free tier); needs more than the free tier's 500 requests per day (runner about 470 calls + judge 225) | `eval/results/` (`results.csv`, `judge.csv`, `summary.md`, `error_analysis.md`, `run_info.md`) |
 
 **Warning:** `python -m eval.runner` without `--out` writes `eval/results/results.csv`, the file the
 report numbers come from. An offline run (the default `--llm fake`) would overwrite the real results
@@ -103,8 +103,8 @@ Results and data inside `third_party/` are **not** results of this project.
 
 ## Reproducibility
 
-Numbers in the report come from `eval/results/results.csv`, produced by
-`python -m eval.runner --llm gemini --repeats 3` and summarised by `python -m eval.summarize`.
+Numbers in the report come from `eval/results/results.csv` and `judge.csv`, produced by
+`python -m eval.official` (details in `eval/results/run_info.md`) and summarised by `python -m eval.summarize`.
 The report states the repository URL and the exact commit hash (tag `final`).
 
 - **Live run vs saved results.** Re-running live calls Gemini again: answers, cost and latency
