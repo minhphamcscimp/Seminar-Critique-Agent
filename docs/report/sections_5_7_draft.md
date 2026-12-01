@@ -110,8 +110,10 @@ not its pass rate.
 
 We drew 15 cases (5 tasks x A/B/C at repeat 0, so every task has a B/C pair). Two team
 members label them independently, per key point, with the config hidden (`eval/human/`).
-Agreement is measured with Cohen's kappa: human-human [AGREEMENT], human-judge
-[AGREEMENT] / [AGREEMENT] (`agreement.md`).
+First rater (Tam): agreement with the judge on 48/57 key-point labels (84%) and 13/15 case
+verdicts, but Cohen's kappa is 0.00 because this rater marked every key point as covered, so the
+comparison cannot separate covered from missing points. Human-human kappa: [AGREEMENT] (second
+rater, Tin; `agreement.md`).
 
 ### 5.7 Error analysis
 
