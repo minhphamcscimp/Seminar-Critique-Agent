@@ -1,0 +1,72 @@
+\section{Implementation}
+\label{sec:impl}
+
+\textbf{Stack.} Python ($\ge$3.11; tested on 3.13.18 Linux and 3.14.5 Windows); Gemini \code{gemini-3.1-flash-lite} through the \code{openai} SDK and the Gemini OpenAI-compatible endpoint, temperature 0; \code{networkx} for the graph, BM25 written in the repo, \code{pymupdf} for PDF ingest. No agent framework: every step is plain Python and appears in the trace. Dependencies are pinned in \code{requirements.txt}; 208 tests pass offline.
+
+\textbf{Error handling (AT3).} Table~\ref{tab:robust}. The only tool is read-only, so every retry is idempotent; no failure is counted as a success.
+
+\begin{table}[t]
+\caption{Failure handling (AT3) and where it was observed.}
+\label{tab:robust}
+\footnotesize
+\begin{tabularx}{\columnwidth}{@{}>{\raggedright\arraybackslash}p{1.65cm}Y>{\raggedright\arraybackslash}p{2.25cm}@{}}
+\toprule
+Failure & Handling & Evidence \\
+\midrule
+LLM timeout & 120\,s limit, then retry with backoff & \code{tests/test\_llm.py} \\
+429 / 503 from API & exponential backoff, at most 4 tries; quota exhaustion stops without retry & 83 retries, 2 failed runs in the official run \\
+Empty or malformed agent output & retried once, then run marked \code{error}, counted as failure & \code{tests/test\_llm.py} \\
+Tool timeout & 10\,s limit & tool tests \\
+Invalid benchmark record & fail closed: the run stops & attack AT-13 \\
+Bad user input & rejected by the CLI before any LLM call & Table~\ref{tab:scen} \\
+Run stopped by quota & re-run the same command; \code{--resume} skips finished runs & \code{run\_info.md} \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\textbf{Trace.} Each run writes \code{traces/<config>/<run\_id>.jsonl}, one line per event: \code{start}, \code{retrieval} (chunk ids and text), \code{tool} (arguments, result), \code{agent} (input, output, model, tokens, cost), \code{reflection\_decision}, \code{result} or \code{error}. The same \code{run\_id} appears in \code{results.csv} and in the security audit log. Table~\ref{tab:trace} follows one real run.
+
+\begin{table}[t]
+\caption{Real trace, task \code{huang-intrinsic-self-correction}, config C, tag \code{d3-freeze} (\code{docs/examples/demo\_C\_huang\_intrinsic\_d3freeze.jsonl}).}
+\label{tab:trace}
+\footnotesize
+\begin{tabularx}{\columnwidth}{@{}lYr@{}}
+\toprule
+Step & What happened & Tokens in+out \\
+\midrule
+retrieval & 5 chunks: Huang Abstract, Introduction; Kamoi Sec.~2.1, 2.2, 5.2 & -- \\
+tool & 18 lookups, 3 found: GSM8K acc.\ 78.2, HotpotQA EM 40.3 / F1 52.9 (CRITIC) & -- \\
+summarizer & 4-part summary & 2464+276 \\
+critic & 5 axis blocks & 1347+393 \\
+synthesizer & draft in the fixed template & 1028+441 \\
+reflection 1 & rewrote the data-reliability line citing the 3 records & 1483+517 \\
+reflection 2 & \code{NO CHANGE}, loop stops & 1559+2 \\
+\midrule
+total & 5 LLM calls, 18.5\,s, 0.00144 USD (paid-tier price) & 7881+1629 \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\textbf{Changes since D2.} Table~\ref{tab:changes}. The instructor's D2 feedback and our response are in Appendix~B.
+
+\begin{table}[t]
+\caption{Main changes since D2 (\code{d2-final} $\rightarrow$ \code{d3-freeze}).}
+\label{tab:changes}
+\footnotesize
+\begin{tabularx}{\columnwidth}{@{}YY@{}}
+\toprule
+Change & Reason \\
+\midrule
+Tasks 9 $\rightarrow$ 25, each with \code{source} section and difficulty & minimum of 20 tasks; make the expected output explicit \\
+Benchmark lookup by benchmark and metric, not by topic & in D2 every lookup used the topic name and returned \code{found: false}, so reflection never had evidence \\
+Benchmark records 13 $\rightarrow$ 31 (23/25 tasks) & same \\
+JSONL trace with shared \code{run\_id}; error and retry columns & D2 traces could not be joined with results \\
+Timeouts, bounded retries, malformed output, input check & robustness (AT3) \\
+LLM judge, human-rating protocol, error analysis & D2 had phrase match only \\
+Audit log, look-alike bracket escaping, 16 attack cases & Section~\ref{sec:security} \\
+3 repeats per config & minimum of 3 runs \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\textbf{Not implemented.} Episodic memory (by design, Section~\ref{sec:design}); reflection over retrieved chunks; a GraphRAG on/off ablation inside A/B/C; passing the task's claim to the Critic (the fix suggested by our error analysis, a prompt change we did not make after the freeze).
