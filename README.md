@@ -31,7 +31,7 @@ Experiment configurations (see `seminar_critique/configs.py`):
 | Retrieval (GraphRAG) | real: BM25 + graph expansion, 10 papers, 2 topics (retrieval/stats.json) |
 | Tools and permissions | real: read-only benchmark lookup, 31 sourced records from 8 papers, permission allowlist, one audit line per tool call; evidence for 23 of 25 eval tasks (the 2 Kamoi survey tasks have no own table) ([details](seminar_critique/tools/README.md)) |
 | Eval set and runner | real: 25 tasks x 3 configs x 3 repeats = 225 runs on Gemini (official run 29-30/11, `eval/results/`); phrase-match score plus LLM judge (223/223 runs judged); human agreement sample of 15 cases ready (`eval/human/`) |
-| Threat model and attacks | documented; sanitization, prompt boundaries, input check implemented; 16 attack cases with harness (`python -m seminar_critique.security.run_attacks`), offline run done, live Gemini run on `d3-freeze` pending ([details](seminar_critique/security/threat_model.md)) |
+| Threat model and attacks | documented; sanitization, prompt boundaries, input check implemented; 16 attack cases with harness (`python -m seminar_critique.security.run_attacks`), offline run done; live Gemini run on `d3-freeze` (01/12): 1/16 attacks succeeded (AT-14, forged in-range benchmark value), 15 failed ([results](seminar_critique/security/results/d3-freeze/summary.md), [log review](seminar_critique/security/results/d3-freeze/REVIEW.md), [threat model](seminar_critique/security/threat_model.md)) |
 
 Update this table as parts become real. Be exact: "stub" means it does not do the real work yet.
 

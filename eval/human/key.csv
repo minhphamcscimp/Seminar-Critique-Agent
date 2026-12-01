@@ -1,0 +1,16 @@
+case_id,run_id,task_id,config
+case01,toolformer-api-selection-C-r0,toolformer-api-selection,C
+case02,kamoi-feedback-sources-C-r0,kamoi-feedback-sources,C
+case03,kamoi-research-questions-C-r0,kamoi-research-questions,C
+case04,example-01-C-r0,example-01,C
+case05,toolformer-api-selection-B-r0,toolformer-api-selection,B
+case06,example-01-B-r0,example-01,B
+case07,kamoi-feedback-sources-B-r0,kamoi-feedback-sources,B
+case08,kamoi-research-questions-A-r0,kamoi-research-questions,A
+case09,example-01-A-r0,example-01,A
+case10,toolllm-tooleval-judge-C-r0,toolllm-tooleval-judge,C
+case11,kamoi-feedback-sources-A-r0,kamoi-feedback-sources,A
+case12,toolllm-tooleval-judge-A-r0,toolllm-tooleval-judge,A
+case13,kamoi-research-questions-B-r0,kamoi-research-questions,B
+case14,toolllm-tooleval-judge-B-r0,toolllm-tooleval-judge,B
+case15,toolformer-api-selection-A-r0,toolformer-api-selection,A
