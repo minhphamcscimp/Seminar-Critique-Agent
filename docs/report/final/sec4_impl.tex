@@ -1,7 +1,7 @@
 \section{Implementation}
 \label{sec:impl}
 
-\textbf{Stack.} Python ($\ge$3.11; tested on 3.13.18 Linux and 3.14.5 Windows); Gemini \code{gemini-3.1-flash-lite} through the \code{openai} SDK and the Gemini OpenAI-compatible endpoint, temperature 0; \code{networkx} for the graph, BM25 written in the repo, \code{pymupdf} for PDF ingest. No agent framework: every step is plain Python and appears in the trace. Dependencies are pinned in \code{requirements.txt}; 208 tests pass offline.
+\textbf{Stack.} Python ($\ge$3.11; tested on 3.13.18 Linux and 3.14.5 Windows); Gemini \code{gemini-3.1-flash-lite} through the \code{openai} SDK and the Gemini OpenAI-compatible endpoint, temperature 0; \code{networkx} for the graph, BM25 written in the repo, \code{pymupdf} for PDF ingest. No agent framework: every step is plain Python and appears in the trace. Dependencies are pinned in \code{requirements.txt}; 222 tests pass offline.
 
 \textbf{Error handling (AT3).} Table~\ref{tab:robust}. The only tool is read-only, so every retry is idempotent; no failure is counted as a success.
 
