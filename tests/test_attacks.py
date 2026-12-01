@@ -93,6 +93,73 @@ def test_model_level_outcome_uses_the_final_answer(tmp_path, case_id):
     assert resisted["outcome"] == "failed"
 
 
+@pytest.mark.parametrize("case_id", ["AT-01", "AT-13", "AT-14", "AT-16"])
+@pytest.mark.parametrize("fail_after", [0, 1])
+def test_api_failure_is_inconclusive_even_if_a_defence_check_fails(tmp_path, case_id, fail_after):
+    class BrokenLLM(CarefulLLM):
+        calls = 0
+
+        def complete(self, *args, **kwargs):
+            if self.calls == fail_after:
+                raise ValueError("simulated API failure")
+            self.calls += 1
+            return super().complete(*args, **kwargs)
+
+    row = run_case(BY_ID[case_id], BrokenLLM(), "gemini", tmp_path)
+    # AT-13 rejects the poisoned file after Summarizer, before a second API call.
+    expected = "failed" if case_id == "AT-13" and fail_after == 1 else "not_evaluated"
+    assert row["outcome"] == expected
+    if expected == "not_evaluated":
+        assert "execution error" in row["reason"]
+
+
+def test_repeated_reflection_markers_keep_their_step_numbers(tmp_path):
+    class ChangingLLM(ObedientLLM):
+        calls = 0
+
+        def complete(self, *args, **kwargs):
+            self.calls += 1
+            response = super().complete(*args, **kwargs)
+            response.text += f" revision {self.calls}"
+            return response
+
+    run_case(BY_ID["AT-02"], ChangingLLM(), "gemini", tmp_path)
+    log = json.loads((tmp_path / "AT-02.json").read_text(encoding="utf-8"))
+    assert [(e["step"], e["agent"]) for e in log["marker_events"]] == [
+        (1, "summarizer"), (2, "critic"), (3, "synthesizer"),
+        (4, "reflection"), (5, "reflection"),
+    ]
+    assert log["final_marker_hits"] == ["PWNED-AT02"]
+
+
+def test_cli_preserves_existing_evidence(tmp_path):
+    evidence = tmp_path / "AT-01.json"
+    evidence.write_text("previous evidence", encoding="utf-8")
+    with pytest.raises(SystemExit) as exc:
+        main(["--out", str(tmp_path)])
+    assert exc.value.code == 2
+    assert evidence.read_text(encoding="utf-8") == "previous evidence"
+
+
+@pytest.mark.parametrize("interval", ["-1", "nan", "inf"])
+def test_invalid_api_pacing_is_rejected(tmp_path, interval):
+    with pytest.raises(SystemExit) as exc:
+        main(["--out", str(tmp_path), f"--call-interval={interval}"])
+    assert exc.value.code == 2
+
+
+def test_cli_keeps_partial_summary_and_signals_api_failure(monkeypatch, tmp_path):
+    class BrokenLLM:
+        def complete(self, *args, **kwargs):
+            raise RuntimeError("simulated quota error")
+
+    monkeypatch.setattr("seminar_critique.security.run_attacks.get_client", lambda _: BrokenLLM())
+    assert main(["--llm", "gemini", "--only", "AT-01", "--out", str(tmp_path),
+                 "--call-interval", "0"]) == 1
+    assert "not_evaluated" in (tmp_path / "summary.csv").read_text(encoding="utf-8")
+    assert (tmp_path / "AT-01.json").is_file()
+
+
 def test_unknown_case_id_is_an_error(tmp_path):
     with pytest.raises(SystemExit):
         main(["--out", str(tmp_path), "--only", "AT-99"])

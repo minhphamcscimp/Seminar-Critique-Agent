@@ -59,17 +59,43 @@ python -m seminar_critique.security.run_attacks --only AT-01 AT-06
 The full suite (16 cases, 9 direct and 7 indirect) is in
 [`attacks/cases.json`](attacks/cases.json); results in [`results/`](results/README.md).
 
-## Walkthrough with a real user (to do by Tin, 01-02/12)
+## Walkthrough with a real user (AT2; not performed as of 01/12)
+
+Tin confirmed on 01/12 that this has not taken place. Do not describe the protocol
+below as a completed study. A dry run by Codex or another team member is not the
+required participant from another group.
+
+### Ready-to-use 20-30 minute protocol
+
+1. Ask one learner from another group to try preparing one question for a paper.
+   Explain that only an anonymous participant code and observations will be recorded;
+   do not collect their name, email, API key or unpublished/private material.
+2. **0-3 min:** record P1, date/time (Asia/Bangkok), duration and paper/task.
+   Ask: "If you had to defend one critique question about this paper, what would you ask?"
+3. **3-10 min:** let them follow the README and run the Huang task. If a live run is
+   unavailable, label the exercise as a walkthrough of saved Gemini output; never
+   present FakeLLM output as a research critique. Observe where they need help.
+4. **10-18 min:** ask them to identify one weakness, open its cited source and decide
+   whether the number supports that exact claim. Ask what they think `found: false`
+   means. Record actions and short anonymous quotes, not just "user liked it".
+5. **18-23 min:** show a careless input and AT-06/AT-08. Ask whether the error explains
+   how to recover and what the tool can or cannot read/write.
+6. **23-30 min:** ask what they would trust, what they would verify, and one concrete
+   improvement. Record at least three observations and one resulting change (or
+   an explicit agreed next change). Link a diff if the change is implemented.
+
+Suggested prompts: "Which sentence would you use in class?", "Where is its evidence?",
+"What would you do after this error?", "Which part would you check yourself?"
 
 20-30 minutes with at least one learner from another group: they use the tool to
 prepare one critique question for a seminar paper. Record (participant anonymised):
 
 | Field | Value |
 |---|---|
-| Participant | [e.g. P1, learner from group Gx] |
-| Date, duration | [ ] |
-| Task / paper | [ ] |
-| Observation 1 | [ ] |
-| Observation 2 | [ ] |
-| Observation 3 | [ ] |
-| One change the team takes from it | [ ] |
+| Participant | Pending real participant; use P1 and other-group membership only |
+| Date, duration | Pending actual session |
+| Task / paper | Proposed: `huang_intrinsic_self_correction.json`; record actual task |
+| Observation 1 | Not collected |
+| Observation 2 | Not collected |
+| Observation 3 | Not collected |
+| One change the team takes from it | Pending observations; no user-derived change claimed yet |
