@@ -1,12 +1,18 @@
 # Draft: Abstract, Section 1, Section 3 (R1, R4), Section 4, Section 9 (Van)
 
-Status: **draft on tag `d3-freeze` (`30d795d`).** Every `[TBD: ...]` is filled after
-Tam's official run (`eval/results/summary.md`, 25 tasks x 3 configs x 3 repeats).
-Numbers marked *D2* come from the committed D2 run (9 tasks) and must be replaced.
+Status: **draft using the official run** based on tag `d3-freeze` (`30d795d`):
+225 runs were attempted, 223 were judgeable, and 2 failed after Gemini 503 retries.
+The run resumed on `main` `5adc017`; `run_info.md` confirms code/data/tests were
+unchanged from the tagged version. Results: `origin/feature/tam-d3-official` at
+`158f11b`.
+Human agreement and live attack results are not present in the available artifacts.
 Numbers marked *demo* come from one live run on 29/11 (trace
 `docs/examples/demo_C_huang_intrinsic_d3freeze.jsonl`). `[VERIFY]` = check against
 the D1 proposal or the instructor's form before submission.
 Target length: 0.6 + 0.8 + 0.75 + 0.25 pages.
+The R1/R4 headings below are descriptive labels for the corresponding components;
+the D1 proposal is not present in the repository, so their exact proposal wording
+must be checked before the final PDF.
 
 ---
 
@@ -20,10 +26,14 @@ fairness, data reliability, generalizability, reproducibility). We build an
 corpus of 10 papers, queries a read-only benchmark tool, and optionally revises its
 critique in a reflection loop that may only use external evidence. We compare a
 single-call baseline (A), the pipeline (B) and the pipeline with reflection (C) on
-25 critique tasks, 3 repeats each. [TBD: B covers x% of expected key points versus
-y% for A, at z times the cost; C changes the answer in n% of runs and does not
-change the score.] The main limitation is measurement: phrase-match scoring misses
-paraphrases, so we report an LLM judge checked against human ratings. [TBD: kappa].
+25 critique tasks, 3 repeats each. A achieved 78.7% pass and 0.580 key-point recall;
+B achieved 45.3% pass and 0.401 recall; C achieved 48.0% pass and 0.383 recall.
+The paired score difference was -0.183 +/- 0.342 for B-A and -0.013 +/- 0.075 for
+C-B. C changed the Synthesizer draft in 64/75 runs (85%), but did not improve the
+phrase score over B; its paid-tier estimated cost was 1.73x B. The LLM judge also
+favoured A (0.960) over B (0.777) and C (0.787). The main limitations are the
+phrase-match proxy, one judge model, one model family, and two topics; human-rater
+agreement was not available at the time of this draft.
 
 ## 1 Introduction
 
@@ -32,8 +42,12 @@ critique research papers. A good critique names concrete weaknesses, ties each o
 to a section, table or number, and covers every axis of the instructor's rubric.
 Writing one by hand needs a careful reading of the paper and of related work.
 
-**Why agents.** One LLM call writes fluent but generic critiques: in *D2* the
-baseline covered 0.044 of the rubric axes on average, the pipeline 1.000. The task
+**Why agents.** The system tests whether breaking critique into evidence retrieval,
+summarization, rubric-based critique and synthesis helps. In D2, the one-call
+baseline covered the rubric axes less often than the pipeline (0.044 vs 1.000 mean
+axis coverage), motivating a larger controlled evaluation. On the official D3 run,
+however, the pipeline did not outperform the baseline on key-point recall or the
+LLM-judge score (Section 5); this negative result is reported rather than hidden. The task
 splits into steps with different inputs (summarize the material, critique per axis,
 assemble a report) and needs facts the model does not hold (the paper's own text,
 published numbers). This fits a pipeline of specialized agents with retrieval and a
@@ -47,8 +61,9 @@ preparation; it does not grade students and does not replace their own reading.
 **Contributions.** (1) A three-agent critique pipeline with GraphRAG retrieval, a
 read-only benchmark tool and an evidence-only reflection loop. (2) A 25-task
 evaluation with three configurations, cost and latency per task, an LLM judge and
-human agreement. (3) A security evaluation of 16 prompt-injection cases with an
-audit log of every tool call.
+a human-rating protocol (agreement was not available for this draft). (3) A
+16-case prompt-injection test harness with an audit log of tool calls; live attack
+outcomes remain pending.
 
 **Own work vs reused.** Written by the team: agents, orchestrator, retrieval
 (chunker, graph, BM25 + graph expansion), tools and permission registry,
@@ -80,7 +95,7 @@ Code: `seminar_critique/orchestrator.py::run_pipeline`. Config A skips the whole
 pipeline (one call). B = pipeline without reflection, C = B + reflection
 (`configs.py`). All configs use the same model and temperature 0.
 
-### R1 Multi-agent orchestration `[VERIFY: axis name in the proposal]`
+### R1 Multi-agent orchestration (descriptive label; verify exact D1 wording)
 
 | Agent | Input | Output | Role |
 |---|---|---|---|
@@ -96,28 +111,33 @@ trigger tools. **Alternative considered.** A debate between two critics with a j
 (the MAD pattern in `third_party/MAD/`): rejected because it doubles calls per task
 and the D2 budget showed latency already 3x the baseline.
 
-### R4 Reflection with external feedback `[VERIFY: axis name in the proposal]`
+### R4 Reflection with external feedback (descriptive label; verify exact D1 wording)
 
 **Role.** Revise the draft only where external evidence (benchmark records) forces
 a change, following Huang et al. (2024): intrinsic self-correction without
 external feedback does not reliably improve reasoning. **Interaction.** The
-reflection agent gets the draft and the tool records; it must return the revised
-draft or exactly `NO CHANGE`. The loop runs at most 2 rounds and stops early when
-the answer is unchanged or the marker is returned; it does not run at all when
-there is no evidence. **Why.** A bounded loop caps cost (C costs [TBD] x B) and the
-"evidence only" rule avoids the failure Huang et al. describe. **Alternative
-considered.** Reflection that also reads the retrieved chunks (R3 option a). Not
-done before the freeze: [TBD: team decision R3 and reason]. **Limitation seen in
-the demo.** In the demo run the first round inserted the CRITIC numbers (Gou et al.,
-2024) as evidence about Huang et al.'s claim; these numbers belong to a different
-method, so the revision is cited but not a valid contradiction (Section 7).
+reflection agent gets the draft and benchmark-tool records; it must return a revised
+draft or exactly `NO CHANGE`. The loop runs at most 2 rounds and stops when the
+answer is unchanged or the marker is returned; it does not run when there is no
+external evidence. **Measured effect.** Reflection ran 1.85 +/- 0.36 times per C
+run and changed the final answer in 64/75 runs (85%). Yet the paired phrase-score
+difference C-B was -0.013 +/- 0.075, and the LLM-judge means were 0.787 for C and
+0.777 for B. Manual trace analysis found 14 changed answers differed only in
+parenthetical citations and another 38 were over 90% similar to the draft.
+**Team decision R3 (option b).** Keep the frozen reflection design and report the
+negative result; do not make a late prompt/logic change after `d3-freeze`. B remains
+the ablation. This is supported by the lack of score gain and by the trace analysis,
+not by a claim that reflection never changes text. **Limitation seen in the demo.**
+The first round inserted CRITIC numbers (Gou et al., 2024) as evidence about Huang
+et al.'s claim. Those scores concern a different method, so this cited revision is
+not a valid contradiction (Section 7).
 
 ## 4 Implementation
 
 **Stack.** Python 3.13; Gemini `gemini-3.1-flash-lite` through the OpenAI SDK
 (`openai` client, base URL of the Gemini OpenAI-compatible endpoint), temperature 0;
 `networkx` for the paper graph, BM25 implemented in the repo, `pymupdf` for PDF
-ingest. No agent framework: the orchestrator is ~170 lines of plain Python, so every
+ingest. No agent framework: the orchestrator is 177 lines of plain Python, so every
 step is visible in the trace. Versions pinned in `requirements.txt`.
 
 **Robustness.** LLM calls: timeout 120 s, exponential backoff, at most 4 tries on
@@ -156,16 +176,30 @@ JSON, 429) in `tests/test_llm.py`.
 | Timeouts, bounded retries, malformed-output handling | Application requirement (robustness) |
 | Audit log, input check, 16 attack cases | Section 6 |
 
+**Official evaluation summary.** On 25 tasks x 3 repeats, pass rates were A 78.7%,
+B 45.3%, C 48.0%; mean phrase recalls were 0.580, 0.401 and 0.383 respectively.
+The LLM judge means were 0.960, 0.777 and 0.787. Mean cost per run was $0.00034,
+$0.00095 and $0.00164; mean latency was 10.5, 32.9 and 57.7 seconds. B-A score
+difference was -0.183 +/- 0.342; C-B was -0.013 +/- 0.075. There were 2 errors in
+225 runs (both B on `toolllm-oracle-retriever`, Gemini 503 after retries). The
+official run began on `d3-freeze` and resumed on `main` `5adc017`; `run_info.md`
+records that the code/data/tests were unchanged and only docs differed.
+
 **Not implemented.** Episodic memory across runs (reason in Section 3 R3); reflection
-over retrieved chunks [TBD R3]; a GraphRAG on/off ablation inside A/B/C.
+over retrieved chunks (team decision R3 option b: keep the frozen implementation
+and report its measured limitation); a GraphRAG on/off ablation inside A/B/C.
 
 ## 9 Conclusion
 
 We asked whether a multi-agent pipeline with retrieval and a benchmark tool writes
 more complete seminar critiques than one LLM call, and whether an evidence-only
-reflection loop improves them further. [TBD from `summary.md`: B vs A
-success rate and judge score with SD; cost and latency per task.] [TBD: C vs B; in
-*D2* C and B had identical scores on 9/9 tasks.] Open problems: the score depends
-on phrase matching, the benchmark tool holds numbers of related methods rather
-than of the paper under critique, which lets reflection cite irrelevant evidence,
-and the evaluation covers 2 topics and one model.
+reflection loop improves them further. On 25 tasks, the baseline A had higher
+success (78.7%) and phrase recall (0.580) than B (45.3%, 0.401) and C (48.0%,
+0.383); the LLM judge also scored A higher (0.960 vs 0.777 and 0.787). Reflection
+changed 85% of C answers but did not produce a measurable phrase-score improvement
+over B (-0.013 +/- 0.075), while raising mean cost from $0.00095 to $0.00164 and
+latency from 32.9 to 57.7 seconds. Thus the tested pipeline/reflection design did
+not establish an improvement over the single-call baseline. Open problems include
+claim loss between agents, phrase-match measurement, potentially irrelevant
+benchmark evidence, only two topics and one model; human-rater agreement and live
+attack outcomes still need to be added before submission.

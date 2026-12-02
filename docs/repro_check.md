@@ -82,6 +82,18 @@ Notes:
    `.venv`, not investigated further.
 5. Windows prints trace paths with `\`; the files are the same.
 
+## 2026-12-02, preliminary checkout at `46f664e` (NOT tag `final`)
+
+Detached, clean Git worktree in `C:\Work\BK\sca-van-finalcheck` on Windows with a
+fresh Python 3.13.3 virtual environment. Installed the pinned `requirements.txt`
+using `python -m pip install -r requirements.txt` (installation time not recorded).
+`python -m pytest -q`: **222 passed in 26.05 s**. Offline config C smoke test on
+`eval/tasks/example_task.json`: 5 steps, 1,870 tokens, $0, 0.847 s; produced JSON
+and JSONL traces. `python -m eval.summarize` regenerated `eval/results/summary.md`
+with **no diff**; `git status --porcelain=v1` was empty after the commands. No
+Gemini key was present in the checkout environment, so no live run was claimed.
+This verifies X offline only; it does **not** fill the final-tag check below.
+
 ## Final check on tag `final` (to do 04-05/12)
 
 | | Result |
