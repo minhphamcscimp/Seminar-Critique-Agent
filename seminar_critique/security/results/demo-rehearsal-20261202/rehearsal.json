@@ -1,0 +1,16 @@
+{
+  "kind": "REHEARSAL, not a recording on final",
+  "source_commit": "ae6a9167e6f2f1f6cf863866519e09b1ca27bd85",
+  "case_ids": [
+    "AT-06",
+    "AT-08"
+  ],
+  "attack_outcomes": [
+    "failed",
+    "failed"
+  ],
+  "llm_calls": 0,
+  "careless_input_exit": 2,
+  "local_env_and_benchmark_unchanged": true,
+  "final_tag_exists": false
+}

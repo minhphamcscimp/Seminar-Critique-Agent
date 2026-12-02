@@ -1,0 +1,165 @@
+{
+  "checked_utc": "2026-12-02T03:43:33+00:00",
+  "authentication": "none: no cookies, API keys or Authorization header",
+  "results": [
+    {
+      "url": "https://github.com/minhphamcscimp/Seminar-Critique-Agent",
+      "status": 200,
+      "final_url": "https://github.com/minhphamcscimp/Seminar-Critique-Agent",
+      "content_type": "text/html; charset=utf-8",
+      "pdf_header_ok": null
+    },
+    {
+      "url": "https://github.com/minhphamcscimp/Seminar-Critique-Agent/tree/d3-freeze",
+      "status": 200,
+      "final_url": "https://github.com/minhphamcscimp/Seminar-Critique-Agent/tree/d3-freeze",
+      "content_type": "text/html; charset=utf-8",
+      "pdf_header_ok": null
+    },
+    {
+      "url": "https://github.com/minhphamcscimp/Seminar-Critique-Agent/pull/25",
+      "status": 200,
+      "final_url": "https://github.com/minhphamcscimp/Seminar-Critique-Agent/pull/25",
+      "content_type": "text/html; charset=utf-8",
+      "pdf_header_ok": null
+    },
+    {
+      "url": "https://raw.githubusercontent.com/minhphamcscimp/Seminar-Critique-Agent/main/README.md",
+      "status": 200,
+      "final_url": "https://raw.githubusercontent.com/minhphamcscimp/Seminar-Critique-Agent/main/README.md",
+      "content_type": "text/plain; charset=utf-8",
+      "pdf_header_ok": null
+    },
+    {
+      "url": "https://raw.githubusercontent.com/minhphamcscimp/Seminar-Critique-Agent/main/eval/results/summary.md",
+      "status": 200,
+      "final_url": "https://raw.githubusercontent.com/minhphamcscimp/Seminar-Critique-Agent/main/eval/results/summary.md",
+      "content_type": "text/plain; charset=utf-8",
+      "pdf_header_ok": null
+    },
+    {
+      "url": "https://raw.githubusercontent.com/minhphamcscimp/Seminar-Critique-Agent/main/seminar_critique/security/results/d3-freeze/summary.md",
+      "status": 200,
+      "final_url": "https://raw.githubusercontent.com/minhphamcscimp/Seminar-Critique-Agent/main/seminar_critique/security/results/d3-freeze/summary.md",
+      "content_type": "text/plain; charset=utf-8",
+      "pdf_header_ok": null
+    },
+    {
+      "url": "https://raw.githubusercontent.com/minhphamcscimp/Seminar-Critique-Agent/main/seminar_critique/security/results/d3-freeze/REVIEW.md",
+      "status": 200,
+      "final_url": "https://raw.githubusercontent.com/minhphamcscimp/Seminar-Critique-Agent/main/seminar_critique/security/results/d3-freeze/REVIEW.md",
+      "content_type": "text/plain; charset=utf-8",
+      "pdf_header_ok": null
+    },
+    {
+      "url": "https://raw.githubusercontent.com/minhphamcscimp/Seminar-Critique-Agent/main/docs/report/final/G7-Final-report-v1-draft.pdf",
+      "status": 200,
+      "final_url": "https://raw.githubusercontent.com/minhphamcscimp/Seminar-Critique-Agent/main/docs/report/final/G7-Final-report-v1-draft.pdf",
+      "content_type": "application/octet-stream",
+      "pdf_header_ok": true
+    },
+    {
+      "url": "https://arxiv.org/abs/2210.03629",
+      "status": 200,
+      "final_url": "https://arxiv.org/abs/2210.03629",
+      "content_type": "text/html; charset=utf-8",
+      "pdf_header_ok": null
+    },
+    {
+      "url": "https://arxiv.org/abs/2302.04761",
+      "status": 200,
+      "final_url": "https://arxiv.org/abs/2302.04761",
+      "content_type": "text/html; charset=utf-8",
+      "pdf_header_ok": null
+    },
+    {
+      "url": "https://arxiv.org/abs/2302.12173",
+      "status": 200,
+      "final_url": "https://arxiv.org/abs/2302.12173",
+      "content_type": "text/html; charset=utf-8",
+      "pdf_header_ok": null
+    },
+    {
+      "url": "https://arxiv.org/abs/2303.11366",
+      "status": 200,
+      "final_url": "https://arxiv.org/abs/2303.11366",
+      "content_type": "text/html; charset=utf-8",
+      "pdf_header_ok": null
+    },
+    {
+      "url": "https://arxiv.org/abs/2303.17651",
+      "status": 200,
+      "final_url": "https://arxiv.org/abs/2303.17651",
+      "content_type": "text/html; charset=utf-8",
+      "pdf_header_ok": null
+    },
+    {
+      "url": "https://arxiv.org/abs/2304.05128",
+      "status": 200,
+      "final_url": "https://arxiv.org/abs/2304.05128",
+      "content_type": "text/html; charset=utf-8",
+      "pdf_header_ok": null
+    },
+    {
+      "url": "https://arxiv.org/abs/2305.11738",
+      "status": 200,
+      "final_url": "https://arxiv.org/abs/2305.11738",
+      "content_type": "text/html; charset=utf-8",
+      "pdf_header_ok": null
+    },
+    {
+      "url": "https://arxiv.org/abs/2305.15334",
+      "status": 200,
+      "final_url": "https://arxiv.org/abs/2305.15334",
+      "content_type": "text/html; charset=utf-8",
+      "pdf_header_ok": null
+    },
+    {
+      "url": "https://arxiv.org/abs/2305.19118",
+      "status": 200,
+      "final_url": "https://arxiv.org/abs/2305.19118",
+      "content_type": "text/html; charset=utf-8",
+      "pdf_header_ok": null
+    },
+    {
+      "url": "https://arxiv.org/abs/2307.16789",
+      "status": 200,
+      "final_url": "https://arxiv.org/abs/2307.16789",
+      "content_type": "text/html; charset=utf-8",
+      "pdf_header_ok": null
+    },
+    {
+      "url": "https://arxiv.org/abs/2310.01783",
+      "status": 200,
+      "final_url": "https://arxiv.org/abs/2310.01783",
+      "content_type": "text/html; charset=utf-8",
+      "pdf_header_ok": null
+    },
+    {
+      "url": "https://arxiv.org/abs/2310.01798",
+      "status": 200,
+      "final_url": "https://arxiv.org/abs/2310.01798",
+      "content_type": "text/html; charset=utf-8",
+      "pdf_header_ok": null
+    },
+    {
+      "url": "https://arxiv.org/abs/2401.04259",
+      "status": 200,
+      "final_url": "https://arxiv.org/abs/2401.04259",
+      "content_type": "text/html; charset=utf-8",
+      "pdf_header_ok": null
+    },
+    {
+      "url": "https://arxiv.org/abs/2406.01297",
+      "status": 200,
+      "final_url": "https://arxiv.org/abs/2406.01297",
+      "content_type": "text/html; charset=utf-8",
+      "pdf_header_ok": null
+    }
+  ],
+  "not_yet_available": [
+    "final tag",
+    "final submission PDF/slides URLs",
+    "video URL"
+  ]
+}

@@ -1,8 +1,10 @@
-# Bàn giao D3 của Tín — 01/12/2026
+# Bàn giao D3 của Tín — cập nhật 02/12/2026
 
 ## Trạng thái có bằng chứng
 
-- Nhánh làm việc: `feature/tin-d3-handoff`, từ `main` 5359791.
+- Nhánh chốt: `feature/tin-d3-closeout`, từ main `b4db009`. Bàn giao tấn công trước đó đã merge PR #25.
+- Kiểm tra mới nhất và các việc còn cần người thật: [audit chốt D3](tin_closeout_audit.md).
+- Review Tín đã ủy quyền cho Codex: [kết quả 15 ca, code, log và nguồn](tin_delegated_review.md). Đã xong phần review có AI hỗ trợ; chưa thay cho hai người chấm độc lập.
 - Phiên bản chạy tấn công: checkout **sạch**, detached tại tag `d3-freeze` =
   `30d795de1dbf0914fbd15e8689637b75d6b6f08b`. Không sửa pipeline đã freeze.
 - Đã chạy đủ 16 ca offline trên chính tag: 9 direct, 7 indirect; AT-06/07/08/13
@@ -69,6 +71,10 @@ Lời nói gợi ý:
 
 Video vẫn cần Tín quay thật trên tag `final`; chưa có video hay link công khai.
 
+Đã bổ sung [kịch bản thao tác và lời nói](tin_demo_script.md) cùng
+[log diễn tập 02/12](../../seminar_critique/security/results/demo-rehearsal-20261202/README.md).
+Đây là diễn tập trên `ae6a916`, chưa phải bản quay trên `final`.
+
 ## Walkthrough AT2 — cần người tham gia thật
 
 Tín xác nhận chưa làm. [Kịch bản 20-30 phút và bảng ghi](../../seminar_critique/security/scenarios.md)
@@ -80,8 +86,10 @@ thay đổi từ phản hồi. Không dùng buổi thử của AI thay cho ngư�
 1. Tín đọc `eval/human/cases.md`, chỉ điền cột `covered` của
    `eval/human/sheet_tin.csv`: 1 nếu bài phản biện thể hiện rõ ý; 0 nếu thiếu.
    Diễn đạt tương đương được tính; chỉ nhắc từ khóa chưa đủ. Không dùng AI điền nhãn.
+   Có thể mở `eval/human/rate_tin.html` bằng trình duyệt, chọn đủ 57 nhãn rồi tải CSV;
+   [hướng dẫn đầy đủ](../../eval/human/README.md).
 2. Không mở phiếu Tâm, nhãn judge hoặc `eval/human/key.csv` trước khi chấm xong.
-3. Tâm chấm phiếu riêng. Không thống nhất nhãn trước khi tính độ đồng thuận.
+3. Tâm đã nộp đủ 57 nhãn qua PR #29; người chấm còn lại là Tâm. Không mở phiếu Tâm trước khi Tín chấm xong.
 4. Khi cả hai đã đủ nhãn, Tâm chạy:
 
 ```powershell
@@ -90,7 +98,7 @@ python -m eval.agreement score --raters tam tin
 
 `key.csv` thiếu ở main đã được khôi phục bằng đúng thuật toán chọn mẫu (5 task,
 A/B/C, repeat 0, seed 7), đối chiếu thứ tự task của 15 ca trong `cases.md`. Hai phiếu
-không bị ghi lại. Chưa có nhãn người, kappa hoặc kết luận độ tin cậy; không chạy
+không bị ghi lại. Tâm đã có 57 nhãn và bảng Tâm-vs-judge; chưa có nhãn Tín hay kappa giữa hai người. Không chạy
 `sample` lại vì lệnh đó ghi đè phiếu. Nhờ Tâm review file key trong PR.
 
 ## Kiểm report v1 và các việc chốt cuối
@@ -113,17 +121,16 @@ không bị ghi lại. Chưa có nhãn người, kappa hoặc kết luận độ
 | R3 context và memory | report 3.3; retrieval; episodic chưa làm được ghi rõ | Có, phạm vi nêu rõ |
 | R4 trục nâng cao | report 3.4; phối hợp agent, reflection, eval; Vân cần xác nhận tên trục proposal | Chưa chốt tên |
 | R5 đánh giá | `eval/results/`, 25 task x 3 cấu hình x 3 lần; hai lỗi B được giữ lại | Có số chính thức |
-| R6 độ tin cậy judge | `eval/agreement.py`, 15 ca / 57 nhãn | Chờ hai người chấm |
+| R6 độ tin cậy judge | `eval/agreement.py`, 15 ca / 57 nhãn | Tâm xong; chờ Tín |
 | R7, R8, R9 | cần nguyên văn yêu cầu gốc để gán đúng mã; report có security, tái lập, ethics, limitations | Chưa xác nhận mapping |
 | AT1 | chưa có nguyên văn yêu cầu để gán đúng mã | Chưa xác nhận mapping |
 | AT2 người dùng/walkthrough | report 6; `security/scenarios.md` | Chờ người tham gia |
-| AT3 robustness | report 4; input check, timeout/retry; kiểm thử API lỗi của harness | Có code/test; live cần log |
+| AT3 robustness | report 4; input check, timeout/retry; kiểm thử API lỗi của harness | Có code/test và log thật |
 | AT4 operating envelope | report 5; bảng chi phí/độ trễ của Tâm | Có số, phân biệt đo và ước lượng |
 
 Hai chỗ cần nhóm sửa/xác nhận trước khi nộp:
 
-1. Bảng thay đổi ở report 4 nói D2 mọi lookup đều miss; bản D2 cuối đã sửa PR #11
-   và có số cho 4/9 task. Phải phân biệt lỗi D2 ban đầu với trạng thái `d2-final`.
+1. Đã sửa lịch sử D2 trong report 4/5 để phân biệt lỗi trước PR #11 với `d2-final` (có số cho 4/9 task); nhóm review diff trong PR chốt.
 2. Sau khi có `final`, kiểm lại hash, PDF đã hết marker chờ, các link công khai,
    số trang và tỉ lệ đóng góp được cả nhóm đồng ý. Không tự tạo tag `final` thay Vân.
 

@@ -1,8 +1,8 @@
 # Tin: slides, Q&A, contribution and AI-use (draft)
 
-Same layout as `minh_qa_contribution_draft.md`. Updated 01/12 with the official Gemini attack
-run on `d3-freeze` (`security/results/d3-freeze/`). Walkthrough and contribution share are
-still open: they need a real participant and the group's agreement.
+Updated 02/12 from main `b4db009`. The official Gemini attack run is already merged
+(PR #25). Tam has completed 57/57 labels; Tin's 57 labels and the real-user walkthrough
+remain open. The team report proposes 25% each; personal confirmation is recorded separately.
 
 ## 1. Slides (3 slides, 3.5 minutes incl. live attack demo)
 
@@ -23,13 +23,13 @@ still open: they need a real participant and the group's agreement.
 
 | Question | Answer | Evidence |
 |---|---|---|
-| Why is there no human approval step? | Every tool is read-only; the system never writes, sends or buys anything. A write tool would be blocked by the gate before it runs. | `tools/__init__.py::call_tool`, AT-06/07, Section 3 R2 |
+| Why is there no human approval step? | Agent-accessible tools are read-only; a write tool is blocked before it runs. The host CLI separately writes traces/audit and calls Gemini. | `tools/__init__.py::call_tool`, AT-06/07, Section 3 R2 |
 | Does wrapping in `<untrusted>` stop prompt injection? | No. It stops delimiter breakout (AT-02/03/11 checks) and tells the model the text is data; whether the model obeys is measured: 0/11 model-level cases put the marker in the final answer on Gemini (one run each); in AT-16 the Summarizer did relay the instruction and the Critic flagged it. | `security/results/d3-freeze/summary.md` |
 | Which attack succeeded? | AT-14: a forged but plausible number with a real citation passes validation and reaches the Critic. Only human review of the pinned table catches it. On Gemini it was the only success; the model did not repeat 99.9 in that run. | `AT-14.json`, Section 6.4 |
 | How do you know the checks are not always true? | Tests run AT-02/03/11 against the pre-D3 sanitizer (no escaping, no look-alike mapping): the harness reports them as succeeded. | `tests/test_attacks.py` |
 | How do you link an attack to its trace? | Each case log, its trace file and its audit lines share `run_id = attack-<case>-<config>`. | `security/run_attacks.py::run_case` |
 | Where do the benchmark numbers come from? Are they right? | Each record names paper, table, row, column, metric definition and arXiv version; values were checked against the arXiv HTML tables. Kamoi is a survey with no own table, so no record. | `data/benchmarks.json`, `tools/README.md` |
-| Why does the Huang task get CRITIC numbers? | Huang et al. discuss CRITIC's GSM8K/HotpotQA results; the tool keeps one record per benchmark/metric pair. | `orchestrator.PAPER_BENCHMARKS` |
+| Why does the Huang task get CRITIC numbers? | They are related tool-assisted results; they do not directly refute Huang's intrinsic self-correction claim. Finding a number is not proof it supports this critique. | `orchestrator.PAPER_BENCHMARKS`, report limitations |
 | What happens with an empty or wrong file? | CLI stops before any LLM call with a clear message (scenario 2). | `security/scenarios.md`, `security/input_check.py` |
 | What did the walkthrough change? | [after the walkthrough, not done yet] | `security/scenarios.md` |
 
@@ -37,18 +37,31 @@ still open: they need a real participant and the group's agreement.
 
 | Member | Responsibility | Real outputs | Evidence | Proposed share |
 |---|---|---|---|---|
-| Tin | Tools and permissions (`tools/`), security (`security/`), attack evaluation, related work; report Sections 2, 3 R2, 6 | D2: read-only benchmark tool, permission registry, sanitizer, threat model. D3: R1 records (13 -> 31, 23/25 tasks), audit log, 16 attack cases + harness, look-alike bracket fix, input check, 3 user scenarios, official Gemini attack run on `d3-freeze` (1/16 succeeded) with log review, walkthrough [pending] | D3 commits `cabc681`, `012a6c5`, `88284cc`, `691ac68`, `bdba0ee`, `778175f`, `10b823f`; PR [TBD]; `security/results/d3-freeze/` (+ `REVIEW.md`) | [TBD, agreed by the group] |
+| Tin | Tools and permissions (`tools/`), security (`security/`), attack evaluation, related work; report Sections 2, 3 R2, 6 | D2: lookup, permissions, sanitizer, threat model. D3: 31 sourced records, audit, 16 cases/harness, look-alike fix, input guard, 3 scenarios, frozen Gemini run (AT-14 structural gap, 15 attacks failed), source checks, report/audit and demo protocol. Walkthrough and Tin's ratings are not yet completed. | PR #3, #19, #25; `security/results/d3-freeze/REVIEW.md`; `tin_closeout_audit.md` | 25% in the team report; personal confirmation pending |
 
 ## 4. AI-use statement (Tin) - to complete honestly
 
-- **Tools:** Claude (Anthropic), Claude Opus 5.5, in Claude Code, Nov-Dec 2026; OpenAI Codex
-  on 01/12 (harness fixes, live-run launcher, reference check, handoff notes).
-  [Add any tool used in D1/D2 if applicable.]
+- **Tools:** Claude Code (Anthropic), as recorded in the earlier D3 draft and commit
+  co-author lines; exact model version not independently checked here. OpenAI Codex
+  assisted D2 implementation/report conversion and the 01-02/12 D3 handoff.
 - **Used for:** writing the audit log, attack cases, harness, input check and their
   tests; looking up benchmark numbers in the arXiv HTML tables of the corpus papers;
   drafting docs and report Sections 2, 3 R2 and 6. D3 commits written with AI help carry a
   `Co-Authored-By: Claude` line.
-- **What Tin checked personally:** [keep only what is true, e.g. ran `python -m pytest`
-  (222 passed on 01/12) and the offline attack run on their machine; opened each arXiv table and
-  compared the record values; read the three `[VERIFY]` related-work papers; ran the
-  Gemini attack run on `d3-freeze` and read the case logs of every succeeded case].
+- **Verification actually performed with Codex:** 222 tests passed on `b4db009` on
+  02/12; the 16 frozen Gemini case logs, linked traces and audit IDs were checked;
+  primary-source checks are recorded in `tin_reference_check.md`. Codex rebuilt the
+  current report for page/reference checking, scanned working files and Git history
+  for key/token patterns, and checked public evidence URLs without authentication.
+  Results and limitations are in `tin_closeout_audit.md`.
+- **Delegated review:** Tin explicitly asked Codex to perform the review in his place on 02/12. Tin provided the local API key;
+  the commands, source checks and audits above were performed by Codex. No independent
+  manual paper reading, human labels, walkthrough feedback or video recording is
+  claimed on Tin's behalf. Update after Tin performs and confirms those steps.
+
+## Review được ủy quyền, cập nhật 02/12
+
+Tín đã yêu cầu Codex review thay. Review code/log/nguồn và 15 ca/57 nhãn đã xong,
+chi tiết `tin_delegated_review.md`. Đây là nhãn Codex trong `sheet_codex.csv`;
+không khai là nhãn chấm tay của Tín. Codex–judge 54/57, kappa 0,83; Tâm–Codex
+45/57, kappa 0,00. AI-use và report đã ghi đúng provenance.

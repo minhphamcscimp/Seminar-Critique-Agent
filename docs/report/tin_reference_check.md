@@ -10,5 +10,5 @@ check, not Tin's personal reading. The three references are already in `final/re
 | Greshake et al., 2023 | [2302.12173v2](https://arxiv.org/html/2302.12173v2), Sections 3, 4 and 5.6 | Retrieved content is an instruction entry point; filtering/wrapping is not a demonstrated universal defence. |
 
 The report now positions G7 relative to this selected set. It does not claim that no
-other paper in the literature studies similar systems. Tin should read these linked
-passages before personally confirming the course's citation-reading requirement.
+other paper in the literature studies similar systems. On 02/12 Tin explicitly delegated the review to Codex. These source checks are recorded
+as that delegated AI review; they do not claim Tin personally read the papers.
