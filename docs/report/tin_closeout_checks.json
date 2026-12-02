@@ -1,0 +1,80 @@
+{
+  "checked_utc": "2026-12-02T03:49:17+00:00",
+  "base_main": "b4db009dde50dec77e74baa2f9387de34e8b2743",
+  "working_files_scanned": 494,
+  "credential_findings": [],
+  "git_history_commits": 112,
+  "history_patch_findings": [],
+  "env_ignored": true,
+  "env_tracked": false,
+  "reference_keys": 14,
+  "citation_keys": 14,
+  "undefined_citations": [],
+  "undefined_references": [],
+  "remaining_pending_sections": [
+    {
+      "file": "appendix.tex",
+      "line": 7
+    },
+    {
+      "file": "appendix.tex",
+      "line": 19
+    },
+    {
+      "file": "appendix.tex",
+      "line": 53
+    },
+    {
+      "file": "appendix.tex",
+      "line": 58
+    },
+    {
+      "file": "sec3_design.tex",
+      "line": 46
+    },
+    {
+      "file": "sec5_eval.tex",
+      "line": 69
+    },
+    {
+      "file": "sec6_security.tex",
+      "line": 48
+    }
+  ],
+  "human_labels": {
+    "tam": {
+      "rows": 57,
+      "filled": 57
+    },
+    "tin": {
+      "rows": 57,
+      "filled": 0
+    }
+  },
+  "final_tag_exists": false,
+  "report_build": {
+    "total_pages": 8,
+    "content_pages": 6,
+    "references_start_page": 7,
+    "pdf_sha256": "1a12e5891f46e4dc2ac436e6316f19f8e8094ac768f1458308bf47f25531dc12",
+    "overfull_hboxes": 3,
+    "undefined_citations_or_references": false,
+    "source_sha256": {
+      "appendix.tex": "1b212110e80f2bce0051c39ccc84b5b78c9c06a16d05606b67a92c3068e2c3e4",
+      "fig_pertask.tex": "a3ad05f56679769a56558b19691992c7ee6e2bf6e918c3a49dd25854474eb0fa",
+      "main.tex": "438b9065eda5f1c69d637553c577e65f7f483b17efb981ca0defbc281e2afc0d",
+      "refs.tex": "df9d57f3f730b68bcc6a1e0ea5556d05a65a8aea7bbed74fef266ea6a698408f",
+      "sec0_abstract.tex": "1f3d2d85fc061d4122cc2e0cbc1afad58183f760c016ceca45b8f00f7ad2c90c",
+      "sec1_intro.tex": "7e9e8bffda0365f8c491ef6db2edd33c27f55063e0c63098b191518ecf5f7644",
+      "sec2_related.tex": "f726e468b87b420b0edbb03b66b4683a52ecf1276e11d3e197e215a99ada27ce",
+      "sec3_design.tex": "75b04cf79d1f58a3eac30121cbce699bc2ad7fb1f2632ef28ff989a63943bee6",
+      "sec4_impl.tex": "49eac874b62ac45eabc6a354d2e5300a9f03fc0ce112f4e235dd636c91ccdc74",
+      "sec5_eval.tex": "df23206df85b17ab06cb63aeeb212504bc1345bed57e90ecb476625d04d2dfe4",
+      "sec6_security.tex": "9a6f63b4956f426d6dcc6ee20210659c769d252eae550f5088399eaee07f4724",
+      "sec7_limits.tex": "cb12da17f4fa2f722d2d58c86b84ac7324f00bafb1778d5be93e0d5b2e2c4804",
+      "sec8_ethics.tex": "06973eff0260425beadf8e89617a5e3f2830f286ee859546c070758110c4c10c",
+      "sec9_conclusion.tex": "c8acbbcfe32b5e43ec9e240d64ee7416092f6c6e7e9684883cd3b2d00218cb69"
+    },
+    "build_note": "XeLaTeX twice; same DejaVu Sans Mono faces loaded by local font-file path in staging only; layout unchanged."
+  }
+}

@@ -62,7 +62,7 @@ C $-$ B & $-$0.013 \ensuremath{\pm} 0.075 (2/20/3) & +0.017 \ensuremath{\pm} 0.0
 \input{fig_pertask}
 
 \textbf{Answer to Q1: no.} B does not cover more key points than A (Tables~\ref{tab:results}, \ref{tab:paired}): it is lower on 18/25 tasks by phrase score (Fig.~\ref{fig:pertask}) and on 12/25 by judge score, higher on 1. B costs 2.8$\times$ and takes 3.1$\times$ as long as A. What B and C do add is form: they cover all five rubric axes (0.99 vs 0.05) and cite benchmark evidence for 23/25 tasks (3.7 records per run).
-\textbf{Answer to Q2:} reflection made 1.85 \ensuremath{\pm} 0.36 calls per C run and changed the final answer in 64/75 runs (85\%), but C$-$B is within its SD on both scores, so we claim no effect; C costs 1.7$\times$ B in tokens and latency. In D2 reflection never acted (no tool evidence, C = B on 9/9 tasks); in D3 it acts but does not change the score.
+\textbf{Answer to Q2:} reflection made 1.85 \ensuremath{\pm} 0.36 calls per C run and changed the final answer in 64/75 runs (85\%), but C$-$B is within its SD on both scores, so we claim no effect; C costs 1.7$\times$ B in tokens and latency. \code{d2-final} already had evidence for 4/9 tasks after PR \#11, but B/C scores were equal; D3 changes drafts without a measured gain.
 \textbf{Errors and noise:} 2/225 runs failed (both B on \code{toolllm-oracle-retriever}, Gemini 503 after retries); 83 retries in total. With temperature 0 the SD over the 3 repeats is $\le$0.013, so repeats measure API noise only.
 
 \subsection{Judge reliability}

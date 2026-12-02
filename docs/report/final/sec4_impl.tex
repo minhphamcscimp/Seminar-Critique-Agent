@@ -58,7 +58,7 @@ total & 5 LLM calls, 18.5\,s, 0.00144 USD (paid-tier price) & 7881+1629 \\
 Change & Reason \\
 \midrule
 Tasks 9 $\rightarrow$ 25, each with \code{source} section and difficulty & minimum of 20 tasks; make the expected output explicit \\
-Benchmark lookup by benchmark and metric, not by topic & in D2 every lookup used the topic name and returned \code{found: false}, so reflection never had evidence \\
+Benchmark lookup by benchmark and metric, not by topic & PR \#11 already fixed topic lookup at \code{d2-final} (4/9 tasks); D3 expands coverage to 23/25 \\
 Benchmark records 13 $\rightarrow$ 31 (23/25 tasks) & same \\
 JSONL trace with shared \code{run\_id}; error and retry columns & D2 traces could not be joined with results \\
 Timeouts, bounded retries, malformed output, input check & robustness (AT3) \\
