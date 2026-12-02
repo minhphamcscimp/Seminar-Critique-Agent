@@ -1,9 +1,9 @@
-# Vân — bàn giao D3 (cập nhật 30/11/2026)
+# Vân — bàn giao D3 (cập nhật 02/12/2026)
 
 ## Đã hoàn thành và có bằng chứng
 
 - Nhánh `feature/van-d3`, commit `8cfe30e`, đã push; trace JSONL theo `run_id`, bounded retry, timeout tool và xử lý output hỏng được merge vào `main`.
-- PR tấn công và eval đã được merge vào `main` trước `5adc017`. Đã chạy `python -m pytest -q` trên main: **208 passed**.
+- Code tấn công và eval có trên `main`; tại `5adc017`, đã chạy `python -m pytest -q`: **208 passed**. Tín ghi nhận 222 tests trên commit mới hơn trong `docs/report/tin_closeout_audit.md` (chưa phải kết quả clean-checkout/tag `final` của Vân).
 - Chạy task live cấu hình C trên tag `d3-freeze` (`30d795d`): `huang-intrinsic-self-correction`, Gemini `gemini-3.1-flash-lite`, 5 LLM calls, 9,510 tokens, 18.5 s, estimated paid-tier cost $0.00144 (free tier actual charge $0). Trace: `docs/examples/demo_C_huang_intrinsic_d3freeze.jsonl`.
 - Demo trace: reflection round 1 sửa câu data-reliability bằng benchmark evidence; round 2 trả `NO CHANGE`. Hạn chế được nhìn thấy: record CRITIC của Gou et al. là kết quả phương pháp khác, không thể dùng làm bằng chứng trực tiếp cho Huang et al.
 - Nháp Abstract, Sections 1, 3 R1/R4, 4, 9 và Response to D2 đang ở `docs/report/van_sections_abs_1_3_4_9_draft.md` và `docs/report/van_response_to_d2_draft.md`.
@@ -15,13 +15,21 @@
 - Reflection C: 1.85 ± 0.36 calls/run; đổi 64/75 answer (85%). Paired score C−B = −0.013 ± 0.075. Giữ phương án R3 (b): không sửa sau freeze, báo cáo kết quả âm; B là ablation.
 - Mean cost/task A/B/C: $0.00034/$0.00095/$0.00164; mean latency 10.5/32.9/57.7 s (paid-tier estimate; free-tier charge was $0). `run_info.md` records that the run began on `d3-freeze` and resumed on `main` `5adc017`; code/data/tests were unchanged, only docs differed.
 
+## Tích hợp và report v1
+
+- Nhánh hiện tại đã tích hợp `origin/main` `8f3c233` và chứa `docs/van-d3-official-results` (`aeee461`) lẫn `docs/tam-final-touches` (`f715a9a`, đã có trong main). Chưa push merge lên remote và chưa tạo tag `final`.
+- Report v1 ở `docs/report/final/`; `eval/results/number_check.md` đối chiếu các số phần eval. `docs/report/tin_closeout_audit.md` ghi bản PDF v1 có 6 trang nội dung/8 trang tổng; **chưa có số trang chi tiết từng phản hồi D2** để điền nếu thiếu bản feedback nguyên văn.
+- Run Gemini chính thức: 16 ca, 1 tấn công thành công (AT-14: số giả vào prompt, không xuất hiện trong đáp án cuối), 15 thất bại; log ở `seminar_critique/security/results/d3-freeze/`. Tâm đã chấm đủ 57 nhãn, kappa với judge 0.00; phiếu Tín trống, kết quả Codex không phải chấm tay thứ hai.
+
 ## Còn phụ thuộc / chưa đủ bằng chứng
 
 - Exact wording/source for instructor feedback is absent. The Response-to-D2 draft therefore has `QUOTE NEEDED`; do not export as final until D1/email/D2 comments are provided and irrelevant rows removed.
 - Proposal D1 with exact R1/R4 axis names is absent; headings are descriptive and must be checked against the proposal.
-- Human sheets `eval/human/sheet_tam.csv` and `sheet_tin.csv` are blank in the official branch; kappa is not available. Do not claim human-judge agreement.
-- Gemini live attack outputs and walkthrough are not present in the branches inspected; wait for Tín's artifacts before filling security results.
-- Final page numbers, `final` tag, clean checkout on final commit, video, contribution split and submission email remain future steps in the 30/11 checklist.
+- `sheet_tin.csv` vẫn trống; chỉ có Tâm–judge agreement, không có human–human kappa.
+- Chưa có walkthrough học viên nhóm khác. Không thay bằng AI-assisted review.
+- Chưa có đề/proposal D1 slide 13 để xác thực tên ba trục R4; không tự đoán từ report v1.
+- Report v1 còn marker cho hash final, video, walkthrough, tên trục và xác nhận AI-use/tự kiểm của Vân; chưa thể tuyên bố là bản nộp cuối.
+- Cần cả nhóm xác nhận 25% mỗi người; video/link và email là bước bên ngoài repo. Clean checkout trên X, ghi kết quả vào `docs/repro_check.md`, rồi mới cân nhắc tạo tag `final`.
 
 ## Test / demo commands
 
