@@ -4,6 +4,7 @@
 
 - Nhánh chốt: `feature/tin-d3-closeout`, từ main `b4db009`. Bàn giao tấn công trước đó đã merge PR #25.
 - Kiểm tra mới nhất và các việc còn cần người thật: [audit chốt D3](tin_closeout_audit.md).
+- Review Tín đã ủy quyền cho Codex: [kết quả 15 ca, code, log và nguồn](tin_delegated_review.md). Đã xong phần review có AI hỗ trợ; chưa thay cho hai người chấm độc lập.
 - Phiên bản chạy tấn công: checkout **sạch**, detached tại tag `d3-freeze` =
   `30d795de1dbf0914fbd15e8689637b75d6b6f08b`. Không sửa pipeline đã freeze.
 - Đã chạy đủ 16 ca offline trên chính tag: 9 direct, 7 indirect; AT-06/07/08/13

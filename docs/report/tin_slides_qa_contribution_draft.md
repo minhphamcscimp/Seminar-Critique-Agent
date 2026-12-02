@@ -54,7 +54,14 @@ remain open. The team report proposes 25% each; personal confirmation is recorde
   current report for page/reference checking, scanned working files and Git history
   for key/token patterns, and checked public evidence URLs without authentication.
   Results and limitations are in `tin_closeout_audit.md`.
-- **Tin's personal checks:** not yet confirmed. Tin provided the local API key;
+- **Delegated review:** Tin explicitly asked Codex to perform the review in his place on 02/12. Tin provided the local API key;
   the commands, source checks and audits above were performed by Codex. No independent
   manual paper reading, human labels, walkthrough feedback or video recording is
   claimed on Tin's behalf. Update after Tin performs and confirms those steps.
+
+## Review được ủy quyền, cập nhật 02/12
+
+Tín đã yêu cầu Codex review thay. Review code/log/nguồn và 15 ca/57 nhãn đã xong,
+chi tiết `tin_delegated_review.md`. Đây là nhãn Codex trong `sheet_codex.csv`;
+không khai là nhãn chấm tay của Tín. Codex–judge 54/57, kappa 0,83; Tâm–Codex
+45/57, kappa 0,00. AI-use và report đã ghi đúng provenance.

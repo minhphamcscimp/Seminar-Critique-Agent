@@ -36,3 +36,12 @@ Không chạy lại `eval.agreement sample`: lệnh đó tạo lại mẫu và *
 không có cấu hình A/B/C hay nhãn gợi ý từ Tâm, judge hoặc AI. Chỉ tải CSV khi đã
 chọn đủ 57 nhãn. Trước khi bàn giao, đã kiểm JavaScript và thử export/đọc lại CSV
 bằng dữ liệu tổng hợp riêng; file nhãn thật của Tín không được điền tự động.
+
+## Review được ủy quyền cho Codex (02/12)
+
+Theo yêu cầu của Tín, Codex đã đọc 15 ca và lưu 57 nhãn riêng trong `sheet_codex.csv`,
+kèm lý do/trích đoạn ở `review_codex.json` và `review_codex.md`. Chạy
+`python -m eval.agreement score --raters tam codex --out eval/results/agreement_codex.md`
+để tính đối chiếu bổ sung. Đây là review có AI hỗ trợ, không phải nhãn người của
+Tín hay kappa giữa hai người. `sheet_tin.csv` được giữ nguyên; quy trình chấm người
+phía trên chỉ cần nếu nhóm phải đáp ứng đúng điều kiện hai người chấm độc lập.

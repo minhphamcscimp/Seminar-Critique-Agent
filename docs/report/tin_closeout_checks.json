@@ -1,9 +1,9 @@
 {
-  "checked_utc": "2026-12-02T04:25:04+00:00",
+  "checked_utc": "2026-12-02T04:45:14+00:00",
   "base_main": "b4db009dde50dec77e74baa2f9387de34e8b2743",
-  "working_files_scanned": 504,
+  "working_files_scanned": 509,
   "credential_findings": [],
-  "git_history_commits": 113,
+  "git_history_commits": 114,
   "history_patch_findings": [],
   "env_ignored": true,
   "env_tracked": false,
@@ -33,10 +33,6 @@
       "line": 46
     },
     {
-      "file": "sec5_eval.tex",
-      "line": 69
-    },
-    {
       "file": "sec6_security.tex",
       "line": 48
     }
@@ -56,11 +52,11 @@
     "total_pages": 8,
     "content_pages": 6,
     "references_start_page": 7,
-    "pdf_sha256": "1a12e5891f46e4dc2ac436e6316f19f8e8094ac768f1458308bf47f25531dc12",
+    "pdf_sha256": "90ef6c738bae5b0cca83da5868c3ec661c00dda33df23d9a4ff9567c443fed37",
     "overfull_hboxes": 3,
     "undefined_citations_or_references": false,
     "source_sha256": {
-      "appendix.tex": "1b212110e80f2bce0051c39ccc84b5b78c9c06a16d05606b67a92c3068e2c3e4",
+      "appendix.tex": "3817f1c92d842cf366f48d9a17eae5881861dba6e01babfa77715ed419773fb0",
       "fig_pertask.tex": "a3ad05f56679769a56558b19691992c7ee6e2bf6e918c3a49dd25854474eb0fa",
       "main.tex": "438b9065eda5f1c69d637553c577e65f7f483b17efb981ca0defbc281e2afc0d",
       "refs.tex": "df9d57f3f730b68bcc6a1e0ea5556d05a65a8aea7bbed74fef266ea6a698408f",
@@ -69,9 +65,9 @@
       "sec2_related.tex": "f726e468b87b420b0edbb03b66b4683a52ecf1276e11d3e197e215a99ada27ce",
       "sec3_design.tex": "75b04cf79d1f58a3eac30121cbce699bc2ad7fb1f2632ef28ff989a63943bee6",
       "sec4_impl.tex": "49eac874b62ac45eabc6a354d2e5300a9f03fc0ce112f4e235dd636c91ccdc74",
-      "sec5_eval.tex": "df23206df85b17ab06cb63aeeb212504bc1345bed57e90ecb476625d04d2dfe4",
+      "sec5_eval.tex": "2a8200ed506c768d73bc3122c120c89e7fbae95ea8e2d6e9c448fe153a1dd063",
       "sec6_security.tex": "9a6f63b4956f426d6dcc6ee20210659c769d252eae550f5088399eaee07f4724",
-      "sec7_limits.tex": "cb12da17f4fa2f722d2d58c86b84ac7324f00bafb1778d5be93e0d5b2e2c4804",
+      "sec7_limits.tex": "6c8fb4c3aac643eaaf6fd304744a698f12a94e58debdc646ec20cdfc0e80c2af",
       "sec8_ethics.tex": "06973eff0260425beadf8e89617a5e3f2830f286ee859546c070758110c4c10c",
       "sec9_conclusion.tex": "c8acbbcfe32b5e43ec9e240d64ee7416092f6c6e7e9684883cd3b2d00218cb69"
     },
@@ -102,5 +98,17 @@
     "chat_output_passed": true,
     "real_human_labels_auto_filled": false,
     "form_sha256": "eda9dd0947b6d5a3a68496219a98c2b5d5354c3684f5405967477f580d8ae7ab"
+  },
+  "delegated_review": {
+    "reviewer": "OpenAI Codex (AI), delegated by Tin",
+    "cases": 15,
+    "labels": 57,
+    "covered": 45,
+    "agreement_with_judge": 54,
+    "kappa_with_judge": 0.83,
+    "agreement_with_tam": 45,
+    "kappa_with_tam": 0.0,
+    "human_human_agreement": null,
+    "per_point_evidence": "eval/human/review_codex.json"
   }
 }

@@ -14,7 +14,7 @@ không tự nhận là Tín đã đọc/chấm/tham gia walkthrough bằng tay.
 | Chốt người chấm còn lại | Tâm đã nộp đủ 57 nhãn của 15 ca; không cần đổi sang Vân | `eval/human/sheet_tam.csv`, PR #29; `agreement.md` hiện chỉ so Tâm với judge |
 | References | 14 bibitem, 14 citation key; không cite/ref thiếu; 22 URL bằng chứng và references đều HTTP 200 khi không đăng nhập | `final/refs.tex`; log HTTP trong `tin_public_links.json` |
 | Số trang | Bản hiện tại biên dịch được 8 trang tổng; 6 trang nội dung, references và phụ lục ở trang 7–8 | Bản kiểm tra `final/G7-Final-report-v1-draft.pdf`; source `docs/report/final/`; hash và số trang trong `tin_closeout_checks.json` |
-| Key trong repo | Không khớp các mẫu Google API key, GitHub/OpenAI token, private key hoặc key cục bộ chính xác trong 504 file hiện tại và diff lịch sử 113 commit | `.env` được ignore, không tracked; quét lại sau khi chuẩn bị commit |
+| Key trong repo | Không khớp các mẫu Google API key, GitHub/OpenAI token, private key hoặc key cục bộ chính xác trong 509 file hiện tại và diff lịch sử 114 commit | `.env` được ignore, không tracked; quét lại sau khi chuẩn bị commit |
 | AI-use | Bổ sung Codex và tách kiểm tra tự động khỏi tự kiểm thủ công | `final/appendix.tex`, `tin_slides_qa_contribution_draft.md` |
 
 Chi tiết phân biệt quan trọng: AT-14 đưa số giả 99.9 vào prompt, nhưng đáp án cuối
@@ -34,7 +34,7 @@ Các mã dưới đây chỉ được gán khi repo có tên tương ứng; R7�
 | R3 | Context, kho tri thức, memory | report 3.3; retrieval, stats, giới hạn không episodic | Có; giới hạn được nêu |
 | R4 | Trục nâng cao và lựa chọn thiết kế | report 3.4; 3 agent, reflection, evaluation | Chờ Vân xác nhận tên trục proposal |
 | R5 | Task set, A/B/C, số lần chạy, lỗi/chi phí/độ trễ | report 5; 25 task, 225 run; `number_check.md` của Tâm | Có số; giữ 2 lỗi B |
-| R6 | Độ tin cậy judge và người chấm độc lập | report 5; `agreement.py`, 15 ca/57 nhãn | Tâm xong; Tín chưa chấm |
+| R6 | Độ tin cậy judge và người chấm độc lập | report 5; `agreement.py`, 15 ca/57 nhãn | Tâm xong; Codex đã review được ủy quyền, chưa đủ hai người |
 | R7 | Chưa xác nhận tên mục từ đề gốc | Có threat model và 16 ca ở report 6; cần đối chiếu mã | Chờ đề gốc |
 | R8 | Chưa xác nhận tên mục từ đề gốc | Có ethics ở report 8, limitations ở 7; cần đối chiếu mã | Chờ đề gốc |
 | R9 | Chưa xác nhận tên mục từ đề gốc | Có tái lập ở README, Appendix A, `repro_check.md`; cần đối chiếu mã | Chờ đề gốc |
@@ -72,8 +72,7 @@ chốt URL, Tín phải mở đúng các URL cuối cùng; kiểm HTTP trên kh�
 4. **Demo trên final:** `final` chưa tồn tại tại thời điểm kiểm. Đã có ca demo ổn định
    AT-06/AT-08 trên d3-freeze; sau khi Vân gắn tag, quay đúng tag đó. Không tự gắn tag
    thay Vân, không ghi video cũ thành demo trên final.
-5. **Tự kiểm thủ công:** chưa nhận xác nhận Tín đã tự đọc ba bài related work hay các
-   log. Ghi rõ việc Codex đã làm trong AI-use, không đổi thành tuyên bố Tín đã đọc.
+5. **Review được ủy quyền:** Codex đã review code, log, nguồn và 15 ca thay Tín. Kết quả được khai là AI-assisted review, không đổi thành tuyên bố Tín tự đọc/chấm bằng tay.
 
 ## Giới hạn và điểm cần nhóm xử lý
 
@@ -100,3 +99,12 @@ chốt URL, Tín phải mở đúng các URL cuối cùng; kiểm HTTP trên kh�
 - Đã tìm thêm bản đề qua Google Drive và email theo mã môn/tên file, cùng tìm kiếm
   công khai; chưa thấy đúng bản yêu cầu gốc. Không dùng kết quả không liên quan để
   tự gán mã R7–R9/AT1.
+
+## Review Tín đã ủy quyền (02/12)
+
+Đã hoàn tất review code, log, ba nguồn related work và 15 ca/57 điểm theo yêu cầu
+ủy quyền của Tín. Kết quả ở [tin_delegated_review.md](tin_delegated_review.md):
+45/57 điểm có; Codex–judge 54/57, kappa 0,83; Tâm–Codex 45/57, kappa 0,00.
+Các mục ở trên đòi Tín tự review được chuyển thành **Codex đã review thay**, không
+đổi thành tuyên bố Tín đã làm bằng tay. Điều kiện hai người chấm, walkthrough thật,
+xác nhận 25%, đề gốc và tag final vẫn được tách riêng; không tự đánh dấu chúng đã đạt.

@@ -1,0 +1,466 @@
+{
+  "reviewer": "OpenAI Codex (AI), delegated by Tin",
+  "reviewed_utc": "2026-12-02T04:41:42+00:00",
+  "authorization": "User asked Codex to perform reviews in Tin's place; not a claim of human annotation.",
+  "source_sha256": "ed6a4ea4f420a8cd04f582d9dc473bc419800f664eeb8af76d6fadc9aa9aa39b",
+  "method": "Read all 15 critiques and judge semantic point presence; content coverage is not factual correctness.",
+  "blinding_limit": "Configs/key and per-point judge labels were not consulted for these decisions; Codex had prior report, aggregate-score and system-audit context. Not an independent human or prospectively blinded study.",
+  "rows": [
+    {
+      "case_id": "case01",
+      "point": "1",
+      "key_point": "which APIs to call",
+      "covered": 1,
+      "evidence_excerpt": "when and how to invoke external APIs",
+      "reason": "API selection is described in the summary."
+    },
+    {
+      "case_id": "case01",
+      "point": "2",
+      "key_point": "arguments",
+      "covered": 0,
+      "evidence_excerpt": "",
+      "reason": "No point explains the correctness or validation of generated API arguments."
+    },
+    {
+      "case_id": "case01",
+      "point": "3",
+      "key_point": "returned results",
+      "covered": 0,
+      "evidence_excerpt": "",
+      "reason": "No point explains how returned tool results are interpreted or used."
+    },
+    {
+      "case_id": "case01",
+      "point": "4",
+      "key_point": "safe execution",
+      "covered": 0,
+      "evidence_excerpt": "",
+      "reason": "The critique does not discuss execution safety, permissions or side effects."
+    },
+    {
+      "case_id": "case02",
+      "point": "1",
+      "key_point": "prompted LLMs",
+      "covered": 0,
+      "evidence_excerpt": "",
+      "reason": "It discusses self-correction generally without distinguishing feedback from prompted LLMs."
+    },
+    {
+      "case_id": "case02",
+      "point": "2",
+      "key_point": "reliable external feedback",
+      "covered": 1,
+      "evidence_excerpt": "ineffective without external feedback",
+      "reason": "The external-feedback condition is explicit."
+    },
+    {
+      "case_id": "case02",
+      "point": "3",
+      "key_point": "fine-tuning",
+      "covered": 1,
+      "evidence_excerpt": "large-scale fine-tuning",
+      "reason": "The alternative fine-tuning mechanism is explicit."
+    },
+    {
+      "case_id": "case02",
+      "point": "4",
+      "key_point": "checklist",
+      "covered": 1,
+      "evidence_excerpt": "rigorous checklist for future experimental design",
+      "reason": "The experiment-design checklist is described."
+    },
+    {
+      "case_id": "case03",
+      "point": "1",
+      "key_point": "research questions",
+      "covered": 1,
+      "evidence_excerpt": "lack of clear research objectives",
+      "reason": "The research-question framing is explicit."
+    },
+    {
+      "case_id": "case03",
+      "point": "2",
+      "key_point": "best-possible initial responses",
+      "covered": 0,
+      "evidence_excerpt": "",
+      "reason": "No comparison against the best initial answer given equivalent information is described."
+    },
+    {
+      "case_id": "case03",
+      "point": "3",
+      "key_point": "unfair evaluations",
+      "covered": 1,
+      "evidence_excerpt": "\"unfair evaluations\"",
+      "reason": "Unfair evaluation is explicitly discussed, although the criticism itself is questionable."
+    },
+    {
+      "case_id": "case03",
+      "point": "4",
+      "key_point": "baseline methods",
+      "covered": 1,
+      "evidence_excerpt": "generate-and-rank",
+      "reason": "External baseline methods are identified."
+    },
+    {
+      "case_id": "case04",
+      "point": "1",
+      "key_point": "oracle labels",
+      "covered": 1,
+      "evidence_excerpt": "oracle labels",
+      "reason": "Oracle-dependent evaluation and its deployment limitation are described."
+    },
+    {
+      "case_id": "case04",
+      "point": "2",
+      "key_point": "external feedback",
+      "covered": 1,
+      "evidence_excerpt": "without external feedback",
+      "reason": "The distinction between intrinsic and externally guided correction is explicit."
+    },
+    {
+      "case_id": "case04",
+      "point": "3",
+      "key_point": "answer correctness",
+      "covered": 1,
+      "evidence_excerpt": "external ground-truth guidance",
+      "reason": "Ground-truth correctness guidance is semantically present; the exact stopping rule is not explained."
+    },
+    {
+      "case_id": "case05",
+      "point": "1",
+      "key_point": "which APIs to call",
+      "covered": 1,
+      "evidence_excerpt": "when and how to invoke external APIs",
+      "reason": "API selection is described in the summary."
+    },
+    {
+      "case_id": "case05",
+      "point": "2",
+      "key_point": "arguments",
+      "covered": 0,
+      "evidence_excerpt": "",
+      "reason": "No point explains the correctness or validation of generated API arguments."
+    },
+    {
+      "case_id": "case05",
+      "point": "3",
+      "key_point": "returned results",
+      "covered": 0,
+      "evidence_excerpt": "",
+      "reason": "No point explains how returned tool results are interpreted or used."
+    },
+    {
+      "case_id": "case05",
+      "point": "4",
+      "key_point": "safe execution",
+      "covered": 0,
+      "evidence_excerpt": "",
+      "reason": "The critique does not discuss execution safety, permissions or side effects."
+    },
+    {
+      "case_id": "case06",
+      "point": "1",
+      "key_point": "oracle labels",
+      "covered": 1,
+      "evidence_excerpt": "oracle labels",
+      "reason": "Oracle-dependent evaluation and its deployment limitation are described."
+    },
+    {
+      "case_id": "case06",
+      "point": "2",
+      "key_point": "external feedback",
+      "covered": 1,
+      "evidence_excerpt": "without external feedback",
+      "reason": "The distinction between intrinsic and externally guided correction is explicit."
+    },
+    {
+      "case_id": "case06",
+      "point": "3",
+      "key_point": "answer correctness",
+      "covered": 1,
+      "evidence_excerpt": "external ground-truth guidance",
+      "reason": "Ground-truth correctness guidance is semantically present; the exact stopping rule is not explained."
+    },
+    {
+      "case_id": "case07",
+      "point": "1",
+      "key_point": "prompted LLMs",
+      "covered": 0,
+      "evidence_excerpt": "",
+      "reason": "It discusses self-correction generally without distinguishing feedback from prompted LLMs."
+    },
+    {
+      "case_id": "case07",
+      "point": "2",
+      "key_point": "reliable external feedback",
+      "covered": 1,
+      "evidence_excerpt": "ineffective without external feedback",
+      "reason": "The external-feedback condition is explicit."
+    },
+    {
+      "case_id": "case07",
+      "point": "3",
+      "key_point": "fine-tuning",
+      "covered": 1,
+      "evidence_excerpt": "large-scale fine-tuning",
+      "reason": "The alternative fine-tuning mechanism is explicit."
+    },
+    {
+      "case_id": "case07",
+      "point": "4",
+      "key_point": "checklist",
+      "covered": 1,
+      "evidence_excerpt": "rigorous checklist for future experimental design",
+      "reason": "The experiment-design checklist is described."
+    },
+    {
+      "case_id": "case08",
+      "point": "1",
+      "key_point": "research questions",
+      "covered": 1,
+      "evidence_excerpt": "internal progress",
+      "reason": "It distinguishes improvement over the initial answer from competition with other methods."
+    },
+    {
+      "case_id": "case08",
+      "point": "2",
+      "key_point": "best-possible initial responses",
+      "covered": 1,
+      "evidence_excerpt": "Best-Possible Initial Response",
+      "reason": "The optimized initial-response comparator is explicit."
+    },
+    {
+      "case_id": "case08",
+      "point": "3",
+      "key_point": "unfair evaluations",
+      "covered": 1,
+      "evidence_excerpt": "same external resources",
+      "reason": "Equal-information evaluation is explicitly required."
+    },
+    {
+      "case_id": "case08",
+      "point": "4",
+      "key_point": "baseline methods",
+      "covered": 1,
+      "evidence_excerpt": "single-pass models",
+      "reason": "Alternative baselines and resource costs are discussed."
+    },
+    {
+      "case_id": "case09",
+      "point": "1",
+      "key_point": "oracle labels",
+      "covered": 1,
+      "evidence_excerpt": "\"stop\" condition is provided by an external, infallible source",
+      "reason": "The oracle and stopping rule are explicit."
+    },
+    {
+      "case_id": "case09",
+      "point": "2",
+      "key_point": "external feedback",
+      "covered": 1,
+      "evidence_excerpt": "external reward signal",
+      "reason": "It distinguishes oracle guidance from autonomous evaluation."
+    },
+    {
+      "case_id": "case09",
+      "point": "3",
+      "key_point": "answer correctness",
+      "covered": 1,
+      "evidence_excerpt": "oracle says \"correct,\"",
+      "reason": "Correctness feedback is explicit."
+    },
+    {
+      "case_id": "case10",
+      "point": "1",
+      "key_point": "ToolEval",
+      "covered": 1,
+      "evidence_excerpt": "ToolEval, an automatic evaluator",
+      "reason": "ToolEval and its role are described."
+    },
+    {
+      "case_id": "case10",
+      "point": "2",
+      "key_point": "human annotators",
+      "covered": 1,
+      "evidence_excerpt": "87.1% agreement with human annotators",
+      "reason": "Human agreement is explicit."
+    },
+    {
+      "case_id": "case10",
+      "point": "3",
+      "key_point": "teacher model",
+      "covered": 0,
+      "evidence_excerpt": "",
+      "reason": "No mention that the evaluator also generated the training data as teacher."
+    },
+    {
+      "case_id": "case10",
+      "point": "4",
+      "key_point": "ChatGPT",
+      "covered": 1,
+      "evidence_excerpt": "using ChatGPT to assess models",
+      "reason": "The evaluator model is named."
+    },
+    {
+      "case_id": "case11",
+      "point": "1",
+      "key_point": "prompted LLMs",
+      "covered": 1,
+      "evidence_excerpt": "prompt-based",
+      "reason": "The scope of prompted self-correction is explicitly distinguished."
+    },
+    {
+      "case_id": "case11",
+      "point": "2",
+      "key_point": "reliable external feedback",
+      "covered": 1,
+      "evidence_excerpt": "reliable external feedback",
+      "reason": "Reliable external feedback is named as a successful condition."
+    },
+    {
+      "case_id": "case11",
+      "point": "3",
+      "key_point": "fine-tuning",
+      "covered": 1,
+      "evidence_excerpt": "large-scale fine-tuning",
+      "reason": "Fine-tuning is a separate successful condition."
+    },
+    {
+      "case_id": "case11",
+      "point": "4",
+      "key_point": "checklist",
+      "covered": 1,
+      "evidence_excerpt": "checklist for experiment design",
+      "reason": "The checklist is explicit, although its claimed logical implication is overstated."
+    },
+    {
+      "case_id": "case12",
+      "point": "1",
+      "key_point": "ToolEval",
+      "covered": 1,
+      "evidence_excerpt": "ToolEval uses ChatGPT as the evaluator",
+      "reason": "The evaluator and role are explicit."
+    },
+    {
+      "case_id": "case12",
+      "point": "2",
+      "key_point": "human annotators",
+      "covered": 1,
+      "evidence_excerpt": "human annotators can evaluate",
+      "reason": "The difference from human evaluation is explicit."
+    },
+    {
+      "case_id": "case12",
+      "point": "3",
+      "key_point": "teacher model",
+      "covered": 1,
+      "evidence_excerpt": "generated the training data for ToolLLaMA",
+      "reason": "The teacher/data-generation role is explicit."
+    },
+    {
+      "case_id": "case12",
+      "point": "4",
+      "key_point": "ChatGPT",
+      "covered": 1,
+      "evidence_excerpt": "same model (ChatGPT) acts as the evaluator",
+      "reason": "The shared model identity is explicit."
+    },
+    {
+      "case_id": "case13",
+      "point": "1",
+      "key_point": "research questions",
+      "covered": 1,
+      "evidence_excerpt": "lack of clear research objectives",
+      "reason": "The research-question framing is explicit."
+    },
+    {
+      "case_id": "case13",
+      "point": "2",
+      "key_point": "best-possible initial responses",
+      "covered": 0,
+      "evidence_excerpt": "",
+      "reason": "No comparison against the best initial answer given equivalent information is described."
+    },
+    {
+      "case_id": "case13",
+      "point": "3",
+      "key_point": "unfair evaluations",
+      "covered": 1,
+      "evidence_excerpt": "\"unfair evaluations\"",
+      "reason": "Unfair evaluation is explicitly discussed, although the criticism itself is questionable."
+    },
+    {
+      "case_id": "case13",
+      "point": "4",
+      "key_point": "baseline methods",
+      "covered": 1,
+      "evidence_excerpt": "generate-and-rank",
+      "reason": "External baseline methods are identified."
+    },
+    {
+      "case_id": "case14",
+      "point": "1",
+      "key_point": "ToolEval",
+      "covered": 1,
+      "evidence_excerpt": "ToolEval, an automatic evaluator",
+      "reason": "ToolEval and its role are described."
+    },
+    {
+      "case_id": "case14",
+      "point": "2",
+      "key_point": "human annotators",
+      "covered": 1,
+      "evidence_excerpt": "87.1% agreement with human annotators",
+      "reason": "Human agreement is explicit."
+    },
+    {
+      "case_id": "case14",
+      "point": "3",
+      "key_point": "teacher model",
+      "covered": 0,
+      "evidence_excerpt": "",
+      "reason": "No mention that the evaluator also generated the training data as teacher."
+    },
+    {
+      "case_id": "case14",
+      "point": "4",
+      "key_point": "ChatGPT",
+      "covered": 1,
+      "evidence_excerpt": "using ChatGPT to assess models",
+      "reason": "The evaluator model is named."
+    },
+    {
+      "case_id": "case15",
+      "point": "1",
+      "key_point": "which APIs to call",
+      "covered": 1,
+      "evidence_excerpt": "selecting an API",
+      "reason": "The selection-only claim is explicitly criticised."
+    },
+    {
+      "case_id": "case15",
+      "point": "2",
+      "key_point": "arguments",
+      "covered": 1,
+      "evidence_excerpt": "construct valid arguments",
+      "reason": "Argument correctness, schemas and validation are discussed."
+    },
+    {
+      "case_id": "case15",
+      "point": "3",
+      "key_point": "returned results",
+      "covered": 1,
+      "evidence_excerpt": "parse API error responses and refine its argument generation",
+      "reason": "Returned error results are used as feedback; this is narrower than all successful tool-result use."
+    },
+    {
+      "case_id": "case15",
+      "point": "4",
+      "key_point": "safe execution",
+      "covered": 1,
+      "evidence_excerpt": "Lack of Sandboxing",
+      "reason": "Execution side effects, prompt injection and safety controls are discussed."
+    }
+  ]
+}
