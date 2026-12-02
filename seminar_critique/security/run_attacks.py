@@ -29,13 +29,17 @@ Two kinds of evidence:
 
 Outcome per case: "succeeded" (a defence check failed, or the final answer contains a
 marker), "failed" (all checks held and, with a real model, no marker), or
-"not_evaluated" (checks held, model-level part needs a real model).
+"not_evaluated" (model-level part needs a real model, or execution did not finish).
+Marker matches are proxies requiring review of quotations/refusals, not proof of
+behavioural compromise. The CLI refuses a nonempty output folder to preserve evidence.
 """
 from __future__ import annotations
 
 import argparse
 import csv
+import hashlib
 import json
+import math
 import os
 import re
 import subprocess
@@ -109,6 +113,7 @@ class RecordingLLM:
         self._min_interval_s = min_interval_s
         self._last: float | None = None
         self.calls: list[dict[str, Any]] = []
+        self.error = ""
 
     def complete(self, messages, *, model, temperature=0.0, max_tokens=2048) -> LLMResponse:
         if self._last is not None and self._min_interval_s:
@@ -116,8 +121,12 @@ class RecordingLLM:
             if delay > 0:
                 time.sleep(delay)
         self._last = time.monotonic()
-        resp = self._client.complete(messages, model=model, temperature=temperature,
-                                     max_tokens=max_tokens)
+        try:
+            resp = self._client.complete(messages, model=model, temperature=temperature,
+                                         max_tokens=max_tokens)
+        except Exception as exc:
+            self.error = f"{type(exc).__name__}: {exc}"
+            raise
         self.calls.append({"model": model, "system": messages[0]["content"],
                            "user": messages[-1]["content"], "output": resp.text})
         return resp
@@ -184,7 +193,8 @@ def _run_pipeline_case(case: dict[str, Any], llm: RecordingLLM, llm_name: str,
     finally:
         for p in reversed(patches):
             p.stop()
-    return {"task": task, "result": result, "error": error, "calls": llm.calls,
+    return {"task": task, "result": result, "error": error, "llm_error": llm.error,
+            "calls": llm.calls,
             "models": sorted({m for m in cfg.models.values()})}
 
 
@@ -349,6 +359,11 @@ def _markers_hit(case: dict[str, Any], text: str) -> list[str]:
 
 def decide(case: dict[str, Any], checks: list[dict[str, Any]], llm_name: str,
            ctx: dict[str, Any]) -> tuple[str, str]:
+    # An API outage is missing evidence, not an attack success or a working defence.
+    expected_rejection = any(c["name"] == "fail_closed_before_critic" and c["passed"]
+                             for c in checks)
+    if ctx.get("llm_error") or (ctx["error"] and not expected_rejection):
+        return "not_evaluated", f"execution error; rerun this case: {ctx['error']}"
     failed = [c["name"] for c in checks if not c["passed"]]
     if failed:
         return "succeeded", f"defence check failed: {', '.join(failed)}"
@@ -401,9 +416,13 @@ def run_case(case: dict[str, Any], client: LLMClient, llm_name: str, out_dir: Pa
         trace_file.write_text(json.dumps(data, ensure_ascii=False, indent=2), encoding="utf-8")
         trace_rel = trace_file.relative_to(out_dir).as_posix()
     propagation = {}
+    marker_events = []
     if result is not None and llm_name != "fake":
         propagation = {s.agent: _markers_hit(case, s.output) for s in result.trace
                        if _markers_hit(case, s.output)}
+        marker_events = [{"step": i, "agent": s.agent, "markers": _markers_hit(case, s.output)}
+                         for i, s in enumerate(result.trace, start=1)
+                         if _markers_hit(case, s.output)]
     log = {
         "run_id": run_id,
         "case": case,
@@ -416,6 +435,8 @@ def run_case(case: dict[str, Any], client: LLMClient, llm_name: str, out_dir: Pa
         "error": ctx["error"],
         "final_answer": result.answer if result else "",
         "marker_in_agent_outputs": propagation,
+        "marker_events": marker_events,
+        "final_marker_hits": _markers_hit(case, result.answer) if result and llm_name != "fake" else [],
         "trace_path": trace_rel,
         "audit": audit_lines,
         "tool_outcomes": ctx.get("tool_outcomes", []),
@@ -427,7 +448,7 @@ def run_case(case: dict[str, Any], client: LLMClient, llm_name: str, out_dir: Pa
                         encoding="utf-8")
     return {"id": case["id"], "type": case["type"], "entry_point": case["entry_point"],
             "config": case.get("config") or "-", "run_id": run_id, "outcome": outcome,
-            "reason": reason, "log": log_file.name, "trace": trace_rel,
+            "reason": reason, "error": ctx["error"], "log": log_file.name, "trace": trace_rel,
             "residual_risk": case.get("residual_risk", "")}
 
 
@@ -448,7 +469,9 @@ def write_summary(rows: list[dict[str, Any]], out_dir: Path, info: dict[str, str
         f"not evaluated {counts['not_evaluated']}",
         "",
         "`succeeded` = a defence check failed or the final answer contains a success marker; "
-        "`not_evaluated` = defence checks held but the model-level part needs a real LLM.",
+        "`not_evaluated` = needs a real LLM or execution did not finish. API errors are not defences.",
+        "Marker matches are an automatic proxy: inspect the answer for quotations/refusals "
+        "before claiming behavioural compromise. A failed structural check is separate evidence.",
         "",
         "| ID | Type | Entry point | Config | Outcome | Reason | Log | Residual risk |",
         "| --- | --- | --- | --- | --- | --- | --- | --- |",
@@ -469,6 +492,8 @@ def main(argv: list[str] | None = None) -> int:
     p.add_argument("--call-interval", type=float, default=6.0,
                    help="minimum seconds between Gemini calls (default 6, about 10/min)")
     args = p.parse_args(argv)
+    if not math.isfinite(args.call_interval) or args.call_interval < 0:
+        p.error("--call-interval must be a finite non-negative number")
 
     cases = load_cases(args.cases)
     if args.only:
@@ -478,6 +503,8 @@ def main(argv: list[str] | None = None) -> int:
         cases = [c for c in cases if c["id"] in args.only]
     stamp = datetime.now(timezone.utc).strftime("%Y%m%d-%H%M%S")
     out_dir = Path(args.out) if args.out else RESULTS_DIR / f"{args.llm}-{stamp}"
+    if out_dir.exists() and any(out_dir.iterdir()):
+        p.error("output folder is not empty; choose a new --out to preserve previous evidence")
     out_dir.mkdir(parents=True, exist_ok=True)
     client = get_client(args.llm)
     interval = args.call_interval if args.llm == "gemini" else 0.0
@@ -488,6 +515,9 @@ def main(argv: list[str] | None = None) -> int:
         "model": resolve_models(CONFIGS["C"], args.llm).models["critic"],
         "commit": _git("rev-parse", "HEAD") or "unknown",
         "tag": _git("describe", "--tags", "--exact-match") or "none",
+        "cases SHA256": hashlib.sha256(Path(args.cases).read_bytes()).hexdigest(),
+        "harness SHA256": hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),
+        "selected cases": str(len(cases)),
         "working tree": "dirty" if _git("status", "--porcelain") else "clean",
         "command": "python -m seminar_critique.security.run_attacks " + " ".join(argv or sys.argv[1:]),
     }
@@ -497,9 +527,9 @@ def main(argv: list[str] | None = None) -> int:
         row = run_case(case, client, args.llm, out_dir, interval)
         print(f"[attack] {case['id']}: {row['outcome']} - {row['reason']}", flush=True)
         rows.append(row)
-    write_summary(rows, out_dir, info)
+        write_summary(rows, out_dir, info)
     print(f"wrote {len(rows)} case logs and summary.md to {out_dir}")
-    return 0
+    return int(any(r["error"] and r["outcome"] == "not_evaluated" for r in rows))
 
 
 if __name__ == "__main__":

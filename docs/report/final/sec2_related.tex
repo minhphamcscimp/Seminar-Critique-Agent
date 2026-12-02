@@ -1,0 +1,25 @@
+\section{Related work}
+
+We compare with the systems closest to our setting: LLM systems that critique a research paper, and methods that let an LLM revise its own output (Table~\ref{tab:related}).
+
+\begin{table}[t]
+\caption{Closest work and how G7 differs.}
+\label{tab:related}
+\footnotesize
+\begin{tabularx}{\columnwidth}{@{}>{\raggedright\arraybackslash}p{1.6cm}>{\raggedright\arraybackslash}p{1.3cm}Y@{}}
+\toprule
+Work & External evidence & Difference from G7 \\
+\midrule
+Self-Refine~\cite{madaan2023} & none (self-feedback) & G7's reflection may use \emph{only} external evidence; Huang et al.\ show self-feedback alone does not fix reasoning \\
+Reflexion~\cite{shinn2023} & unit tests, rewards & a critique has no unit test, so G7 uses published benchmark records as feedback \\
+CRITIC~\cite{gou2024} & tool results & closest method; G7 applies it to paper critique with a local read-only tool and a fixed rubric \\
+Huang et al.~\cite{huang2024} & none & shows intrinsic self-correction fails; motivates our design rule and the B vs C ablation \\
+MAD~\cite{liang2024mad} & none & debate between agents; we reuse its client code only \\
+LLM feedback on papers~\cite{liang2023feedback} & none & reviewer-style feedback for authors; G7 targets students and an instructor's rubric \\
+MARG~\cite{darcy2024marg} & paper text & leader, worker and expert roles share and refine comments; G7 uses fixed stages, local numerical evidence and a separate attack suite \\
+Indirect injection~\cite{greshake2023} & n/a & we test this threat where it applies to G7: the paper, retrieved chunks and tool results \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\textbf{Positioning.} Relative to these selected paper-review and self-correction systems, G7 studies a student-facing, five-axis critique pipeline with local numerical evidence: a B/C comparison on 25 tasks (Section~\ref{sec:eval}) and a separate 16-case attack suite (Section~\ref{sec:security}). This is an application study; we claim neither literature-wide novelty nor superiority from the number of agents. The additional references~\cite{liang2023feedback,darcy2024marg,greshake2023} were checked against their primary texts with AI assistance (\code{docs/report/tin\_reference\_check.md}); personal reading must be declared separately.

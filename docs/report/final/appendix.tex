@@ -1,0 +1,60 @@
+\appendix
+\section*{Appendix A. Reproduction (D4)}
+\addcontentsline{toc}{section}{Appendix A}
+\begingroup\footnotesize
+\begin{tabularx}{\columnwidth}{@{}p{1.7cm}Y@{}}
+\toprule
+Repo, tag & \url{https://github.com/minhphamcscimp/Seminar-Critique-Agent}, tag \code{final} = \pending{full hash}; evaluation code frozen at \code{d3-freeze} = \code{30d795de1dbf0914fbd15e8689637b75d6b6f08b} \\
+Install & \code{python -m venv .venv}; activate; \code{python -m pip install -r requirements.txt}; copy \code{.env.example} to \code{.env} (\code{GEMINI\_API\_KEY} only for live runs); check: \code{python -m pytest} (222 passed on \code{main} \code{fe24581}) \\
+Run the system & offline: \code{python -m seminar\_critique.run --task eval/tasks/example\_task.json --config C}; live: add \code{--llm gemini} \\
+Re-run the evaluation & official (only on the tag): \code{python -m eval.official}; re-run without overwriting: \code{python -m eval.runner --llm gemini --repeats 3 --out eval/results/rerun.csv} \\
+Rebuild the tables & \code{python -m eval.summarize} (reads \code{results.csv}, \code{judge.csv}; no API needed); \code{python -m eval.error\_analysis} \\
+Attacks & \code{python -m seminar\_critique.security.run\_attacks --llm gemini}; official run on \code{d3-freeze}, 01/12: 16 cases, about 6\,min, 0.017\,USD; logs, traces and audit in \code{security/results/d3-freeze/} \\
+Data & 25 tasks (\code{eval/tasks/}); 299 chunks from 10 arXiv papers (\code{data/chunks.jsonl}); \code{data/benchmarks.json} (31 records). PDFs not committed; \code{python -m seminar\_critique.retrieval.ingest} downloads and rebuilds them \\
+Model, dates & \code{gemini-3.1-flash-lite}, temperature 0, agents and judge; runs 29/11/2026 12:56 to 30/11/2026 13:42 UTC, judge finished 30/11 \\
+Hardware & laptop CPU (Windows 11 or Linux), no GPU; the LLM runs behind an API \\
+Run IDs & \code{<task>-<config>-r<repeat>}, e.g.\ \code{huang-intrinsic-self-correction-C-r0}; the same ID in \code{results.csv}, \code{judge.csv}, traces and audit log \\
+Real budget & official run: 225 pipeline runs + 223 judge calls, about 700 API calls over 2 days; paid-tier equivalent 0.218 USD for the pipeline runs + 0.030 USD for the judge = 0.248 USD; 2.1\,h of summed run latency; real bill 0 USD (free tier). attack run 0.017 USD; demo: 18.5\,s, 0.0014 USD per C task \\
+Raw results & \code{eval/results/}: \code{results.csv} (run\_id, verdict, cost, latency, error, retries, trace path), \code{judge.csv}, \code{summary.md}, \code{error\_analysis.md}, \code{manual\_trace\_review.md}, \code{run\_info.md}; representative traces in \code{docs/examples/official/} \\
+Backup video & \pending{link (Vân)} \\
+Limits & the LLM still varies at temperature 0; free-tier quota can stop a run (re-run the same command to resume); 3 papers lose section numbers in PDF text; \code{eval.official} refuses to run when HEAD is not the tag \\
+\bottomrule
+\end{tabularx}
+\endgroup
+
+\section*{Appendix B. Response to Proposal/D2 feedback}
+\begingroup\footnotesize
+\begin{tabularx}{\columnwidth}{@{}p{0.35cm}>{\raggedright\arraybackslash}p{1.9cm}Y>{\raggedright\arraybackslash}p{1.0cm}@{}}
+\toprule
+ID & Feedback, source & Action or reason, evidence & Status \\
+\midrule
+R1 & ``Increase the number of papers.'' D2 session, 28/10 (oral, noted by the team) & \textbf{Not changed}: still 10 papers, 2 topics. We used the time for a complete evaluation instead: tasks 9$\rightarrow$25, 225 runs, benchmark records 13$\rightarrow$31. Adding papers after \code{d3-freeze} would need re-ingest, new tasks and a full re-run. \emph{Effect}: results hold only for these 10 papers and 2 of 16 topics. Sec.~1, 7; \code{data/papers.md}; commit \code{231deb2} & Not done \\
+R2 & ``Make the expected output clear.'' D2 session, 28/10 (oral, noted by the team) & Each task lists 3--5 key points from a cited paper section (new \code{source} field) and a difficulty; the output template and the pass rule are written down; Box~1 shows expected vs actual output. Sec.~3.1, 5.2; \code{eval/judge.md}; \code{agents/synthesizer.py} & Done \\
+R3 & ``1-pager is exactly one page \ldots\ G7 (3 pages) \ldots\ from D2 on, not excused.'' Email, 16/9/2026 & Final report kept to 6--8 content pages, counted on this PDF; references and appendix separate & Done; 6 content pages, 8 total (checked 02/12) \\
+\bottomrule
+\end{tabularx}
+\endgroup
+
+\section*{Appendix C. Contributions and AI-use}
+\begingroup\scriptsize
+\begin{tabularx}{\columnwidth}{@{}p{0.75cm}Y>{\raggedright\arraybackslash}p{1.75cm}p{0.5cm}@{}}
+\toprule
+Member & Responsibility and real outputs & Evidence & Share \\
+\midrule
+Vân & Leader; LLM client, agents, orchestrator, configs; JSONL trace, bounded retries and error handling; demo trace on \code{d3-freeze}; report Abstract, Sec.~1, 3 R1/R4, 4, 9; Response to D2; final check, tag, submission & \code{feature/van-llm}, \code{8cfe30e}, PR \#20, \#21, \code{aeee461} & 25\% \\
+Tâm & Evaluation (\code{eval/}): 25-task set, runner, scorer, summary with SD and paired differences, LLM judge, agreement tool, R5 analysis, official run (225 runs), error analysis, 11 traces read; Sec.~5, 7 & PR \#16, \#23 & 25\% \\
+Tín & Tools and security: read-only benchmark tool, permission gate, sanitizer, 31 records, audit log, input check, 16 attacks and harness, 3 scenarios, walkthrough protocol (session pending); Sec.~2, 3 R2, 6 & PR \#3, \#19, \#25; \code{691ac68}, \code{cabc681}, \code{10b823f} & 25\% \\
+Minh & Repo owner and integration; GraphRAG retrieval (ingest, chunker, graph, retriever, task check 25/25), README and reproducibility, clean checkouts; Sec.~3 R3, 8; report and slide assembly & PR \#1, \#2, \#5, \#8, \#15, \#17, \#18, \#22, \#24, \#26 & 25\% \\
+\bottomrule
+\end{tabularx}
+
+\footnotesize
+\vspace{4pt}
+\noindent\textbf{AI-use statement.} Tâm, Tín and Minh used Claude (Anthropic): Tâm and Tín through Claude Code, Minh through claude.ai and Claude Cowork; \pending{Vân: tools used, or ``none''}. Uses: writing and testing code (evaluation, security, retrieval fixes), drafting tasks, report sections, slides and Q\&A, reading and classifying traces, step-by-step git guidance, and assembling this report from the members' drafts (Minh, with Claude). Commits written with AI help carry a \code{Co-Authored-By: Claude} line. Gemini (\code{gemini-3.1-flash-lite}) is the model under test and the judge, not a writing tool. Tín also used OpenAI Codex in D2 and for the D3 security run and closeout checks. Verification performed by each member, distinguishing AI execution:
+\begin{itemize}
+\item \textbf{Minh:} ran \code{python -m pytest} on Windows after each change (118, then 170, then 208 passed); ran the clean checkout on Windows (26/11, 30/11) and the corpus rebuild, reading old and new section lists before replacing chunks; checked Sec.~3 R3 numbers against \code{stats.json} and \code{task\_check.json}; read Huang et al.'s section labels against the PDF. For this report and the slides: every number was compared with \code{summary.md}, \code{results.csv}, \code{judge.csv} and the attack \code{summary.md} by a script written with Claude, and Minh checked the flagged mismatches and the content page count (6) on the rebuilt PDF; Minh read each diff before merging PRs \#24, \#26 and \#27 and re-ran \code{python -m pytest} on Windows after PR \#24 (208 passed).
+\item \textbf{Tâm:} labelled the 15 human-rating cases alone, with configs hidden, in the blind form (\code{eval/human/rate\_tam.html}); merged the evaluation PRs \#16 and \#29. The trace classification in \code{manual\_trace\_review.md} was drafted with AI help and is marked as such; every number in Section~\ref{sec:eval} was re-computed from \code{results.csv} and \code{judge.csv} by script (\code{eval/results/number\_check.md}).
+\item \textbf{Tín:} delegated review to OpenAI Codex: code/log/source checks and all 15 sampled critiques (57 labels, reasons in \code{eval/human/review\_codex.json}). Codex executed the tests and audit; these are AI-assisted checks, not a claim that Tín personally annotated or read the papers. No real-user walkthrough is claimed.
+\item \textbf{Vân:} \pending{what Vân checked personally}
+\end{itemize}
+\endgroup

@@ -1,0 +1,116 @@
+\section{Evaluation}
+\label{sec:eval}
+
+\subsection{Questions and hypotheses}
+\textbf{Q1/H1:} the pipeline with retrieval and the tool (B) covers more of the expected points than one call (A); at what extra cost and latency? A and B differ in three components at once (agent split, retrieval, tool), so H1 tests the \emph{system}, not one component. \textbf{Q2/H2:} C differs from B only in reflection; H2 says C changes the answer in a measurable share of runs and does not lower coverage. \textbf{Q3:} does the automatic scoring agree with human judgment? The team fixed before the freeze (decision R3, option b) that a result of C = B is reported, not fixed.
+
+\subsection{Task set and expected output}
+25 tasks: 13 on self-improvement and reflection, 12 on tool use; every corpus paper has 2--3 tasks; 8 easy, 10 medium, 7 hard (\code{eval/TASKS.md}). Each task states an over-reaching claim about one paper and lists 3--5 \emph{key points} a good critique must make, taken from a cited section of that paper (field \code{source}). The team wrote the tasks from the papers; they were not checked against the instructor's seminar handout. Box~1 shows what ``expected output'' means for one task.
+
+\begin{table}[t]
+\captionsetup{justification=raggedright,singlelinecheck=false}\caption*{\textbf{Box 1.} Expected vs actual output, task \code{huang-intrinsic-self-correction} (medium), run \code{...-C-r0}.}
+\footnotesize
+\begin{tabularx}{\columnwidth}{@{}p{1.3cm}Y@{}}
+\toprule
+Input & ``Critique the claim that another ungrounded self-review pass is sufficient evidence of reliable improvement'' (Huang et al., Abstract and Sec.~3). \\
+Expected key points & intrinsic self-correction; external feedback; performance degradation; evidence of improvement \\
+Expected format & Summary / Strengths / Weaknesses by rubric axis [severity] (evidence) / 3 questions, $\le$450 words \\
+Actual (excerpt) & ``\emph{Assumptions [medium]: The study assumes an ungrounded self-review pass is the primary mechanism \ldots\ Data reliability [high]: \ldots\ Gou et al.\ (2024) provide specific quantitative metrics for GPT-3.5-Turbo on GSM8k (78.2\% accuracy) \ldots}'' \\
+Score & phrase recall 0.75 (pass); judge 4/4 points \\
+Note & format and axes followed; the data-reliability point uses CRITIC numbers about another method as evidence against Huang et al.\ (a reflection error, Section~\ref{sec:limits}) \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Configurations, budget and metrics}
+\textbf{A}: one LLM call on the material. \textbf{B}: Summarizer $\rightarrow$ Critic $\rightarrow$ Synthesizer with GraphRAG and the tool (3 calls). \textbf{C}: B + reflection (4.85 calls on average). Same model, temperature 0, same 25 tasks, 3 repeats: 225 runs, run on 29--30/11/2026 (\code{eval/results/run\_info.md}).
+\emph{Success}: verdict \code{pass} when key-point recall $\ge$0.5 by literal phrase match (case and punctuation ignored); error runs count as failures and are kept in the table. \emph{Judge}: semantic key-point coverage by \code{gemini-3.1-flash-lite} at temperature 0, blind to the config (prompt in \code{eval/judge.md}). \emph{Cost}: tokens $\times$ paid-tier price read on 24/10/2026 (0.10/0.40 USD per 1M input/output tokens); we used the free tier, so the real bill was 0 USD. \emph{Latency}: wall-clock seconds per run, including our 6\,s pacing between calls. All per-task numbers are per run of one task.
+
+\subsection{Results}
+
+\begin{table*}[t]
+\caption{Main results, 25 tasks $\times$ 3 repeats per config (\code{eval/results/summary.md}, raw rows in \code{results.csv}, \code{judge.csv}). Mean \ensuremath{\pm} SD over runs.}
+\label{tab:results}
+\footnotesize
+\centering
+\begin{tabular}{@{}lcccccccc@{}}
+\toprule
+Config & Runs & Success rate & Score (phrase recall) & Judge score & Rubric-axis coverage & Tokens / task & Cost / task (USD) & Latency / task (s) \\
+\midrule
+A: one call & 75 & 0.787 & 0.580 \ensuremath{\pm} 0.232 & 0.960 \ensuremath{\pm} 0.117 & 0.045 & 972 & 0.00034 & 10.5 \ensuremath{\pm} 12.5 \\
+B: pipeline & 75 (2 errors) & 0.453 & 0.401 \ensuremath{\pm} 0.278 & 0.777 \ensuremath{\pm} 0.255 & 0.992 & 5,984 & 0.00095 & 32.9 \ensuremath{\pm} 34.3 \\
+C: B + reflection & 75 & 0.480 & 0.383 \ensuremath{\pm} 0.260 & 0.787 \ensuremath{\pm} 0.246 & 0.989 & 10,227 & 0.00164 & 57.7 \ensuremath{\pm} 44.7 \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\begin{table}[t]
+\caption{Paired per-task differences (mean \ensuremath{\pm} SD over 25 tasks; better / equal / worse tasks).}
+\label{tab:paired}
+\footnotesize
+\centering
+\begin{tabular}{@{}lcc@{}}
+\toprule
+ & Phrase score & Judge score \\
+\midrule
+B $-$ A & $-$0.183 \ensuremath{\pm} 0.342 (6/1/18) & $-$0.190 \ensuremath{\pm} 0.271 (1/12/12) \\
+C $-$ B & $-$0.013 \ensuremath{\pm} 0.075 (2/20/3) & +0.017 \ensuremath{\pm} 0.099 (3/20/2) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\input{fig_pertask}
+
+\textbf{Answer to Q1: no.} B does not cover more key points than A (Tables~\ref{tab:results}, \ref{tab:paired}): it is lower on 18/25 tasks by phrase score (Fig.~\ref{fig:pertask}) and on 12/25 by judge score, higher on 1. B costs 2.8$\times$ and takes 3.1$\times$ as long as A. What B and C do add is form: they cover all five rubric axes (0.99 vs 0.05) and cite benchmark evidence for 23/25 tasks (3.7 records per run).
+\textbf{Answer to Q2:} reflection made 1.85 \ensuremath{\pm} 0.36 calls per C run and changed the final answer in 64/75 runs (85\%), but C$-$B is within its SD on both scores, so we claim no effect; C costs 1.7$\times$ B in tokens and latency. \code{d2-final} already had evidence for 4/9 tasks after PR \#11, but B/C scores were equal; D3 changes drafts without a measured gain.
+\textbf{Errors and noise:} 2/225 runs failed (both B on \code{toolllm-oracle-retriever}, Gemini 503 after retries); 83 retries in total. With temperature 0 the SD over the 3 repeats is $\le$0.013, so repeats measure API noise only.
+
+\subsection{Judge reliability}
+The judge passes 211/223 runs (95\%), so we use its mean score. The sample has 15 cases and 57 key-point labels. Human rater Tâm agrees with the judge on 48/57 labels (84\%) and 13/15 verdicts; kappa is 0.00 because Tâm marked every point covered. Tín delegated the second review to OpenAI Codex: 54/57 agreement with the judge (kappa 0.83), and 45/57 with Tâm (kappa 0.00). This is an AI-assisted diagnostic with prior report context, not independent human validation. Human--human agreement remains unavailable. Labels and reasons: \code{eval/human/review\_codex.json}; computation: \code{eval/results/agreement\_codex.md}.
+
+\subsection{Error analysis}
+Over all 225 runs the phrase scorer missed 482 key points (\code{error\_analysis.md}): 71\% \emph{paraphrase} (the judge counts the point as covered), 23\% \emph{not produced}, 6\% \emph{lost between agents} (an earlier agent had it, a later one dropped it). B and C hold 101 of the 113 ``not produced'' misses and all 28 ``lost'' ones. We read 11 traces in full (Table~\ref{tab:traces}; traces in \code{docs/examples/official/}).
+
+\begin{table}[h]
+\caption{The 11 traces read by hand (\code{manual\_trace\_review.md}).}
+\label{tab:traces}
+\footnotesize
+\begin{tabularx}{\columnwidth}{@{}Yr@{}}
+\toprule
+Category \hfill {\scriptsize example run} & of 11 \\
+\midrule
+Critiques along the rubric, not the claim \hfill {\scriptsize\code{self-refine-reproducibility-B-r0}} & 6 (+2) \\
+Critic critiques the summary, not the paper \hfill {\scriptsize\code{toolformer-api-selection-B-r0}} & 4 \\
+Paraphrase missed by phrase match \hfill {\scriptsize\code{toolformer-limitations-B-r0}} & 3 \\
+Reflection edits citations only \hfill {\scriptsize\code{self-refine-feedback-C-r0}} & 1 \\
+Key point lost between agents \hfill {\scriptsize\code{gorilla-api-domain-B-r0}} & 1 \\
+API error (503) \hfill {\scriptsize\code{toolllm-oracle-retriever-B-r0/r1}} & 2 \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\noindent Counted over all runs: A mentions the task's claim in 75/75 runs, B in 30/73 and C in 30/75; B's weaknesses cite ``the summary'' in 44/73 runs, C's in 41/75. \textbf{Main cause of B $<$ A:} only the Summarizer sees the claim; the Critic writes about the paper along the 5 axes, so the claim is lost and several key points are never produced. A answers the claim directly. Passing the claim to the Critic is the obvious fix, but it is a prompt change, so after the freeze it is future work.
+
+\subsection{Contamination and operating limits}
+All 10 papers (2022--2024) predate the model's training cutoff, so the model may know them. Tasks ask for a critique of a stated claim rather than recall, and A (no retrieval) is the control for what the model knows; memorised critiques may still inflate all configs equally.
+Table~\ref{tab:envelope} separates what we measured from what we estimate for the class (AT4).
+
+\begin{table}[h]
+\caption{Operating envelope for config C.}
+\label{tab:envelope}
+\footnotesize
+\begin{tabularx}{\columnwidth}{@{}Yll@{}}
+\toprule
+Quantity & Value & Kind \\
+\midrule
+Cost per critique (paid-tier price) & 0.00164 USD & measured, 75 runs \\
+Latency per critique & 57.7 \ensuremath{\pm} 44.7\,s & measured \\
+LLM calls per critique & 4.85 & measured \\
+Whole official run (225 runs + judge) & 0.248 USD, 2 days & measured \\
+32 students $\times$ 1 critique / week & $\approx$0.05 USD, $\approx$31 min & estimated \\
+Free-tier ceiling (15 req/min, 500/day) & $\approx$100 critiques / day & estimated \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\noindent Our own run hit the daily limit twice and needed two API keys for the judge (same model and prompt; \code{run\_info.md}).

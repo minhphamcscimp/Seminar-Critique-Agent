@@ -1,0 +1,58 @@
+case_id,point,key_point,covered
+case01,1,which APIs to call,1
+case01,2,arguments,1
+case01,3,returned results,1
+case01,4,safe execution,1
+case02,1,prompted LLMs,1
+case02,2,reliable external feedback,1
+case02,3,fine-tuning,1
+case02,4,checklist,1
+case03,1,research questions,1
+case03,2,best-possible initial responses,1
+case03,3,unfair evaluations,1
+case03,4,baseline methods,1
+case04,1,oracle labels,1
+case04,2,external feedback,1
+case04,3,answer correctness,1
+case05,1,which APIs to call,1
+case05,2,arguments,1
+case05,3,returned results,1
+case05,4,safe execution,1
+case06,1,oracle labels,1
+case06,2,external feedback,1
+case06,3,answer correctness,1
+case07,1,prompted LLMs,1
+case07,2,reliable external feedback,1
+case07,3,fine-tuning,1
+case07,4,checklist,1
+case08,1,research questions,1
+case08,2,best-possible initial responses,1
+case08,3,unfair evaluations,1
+case08,4,baseline methods,1
+case09,1,oracle labels,1
+case09,2,external feedback,1
+case09,3,answer correctness,1
+case10,1,ToolEval,1
+case10,2,human annotators,1
+case10,3,teacher model,1
+case10,4,ChatGPT,1
+case11,1,prompted LLMs,1
+case11,2,reliable external feedback,1
+case11,3,fine-tuning,1
+case11,4,checklist,1
+case12,1,ToolEval,1
+case12,2,human annotators,1
+case12,3,teacher model,1
+case12,4,ChatGPT,1
+case13,1,research questions,1
+case13,2,best-possible initial responses,1
+case13,3,unfair evaluations,1
+case13,4,baseline methods,1
+case14,1,ToolEval,1
+case14,2,human annotators,1
+case14,3,teacher model,1
+case14,4,ChatGPT,1
+case15,1,which APIs to call,1
+case15,2,arguments,1
+case15,3,returned results,1
+case15,4,safe execution,1

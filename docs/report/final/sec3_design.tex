@@ -1,0 +1,63 @@
+\section{System design}
+\label{sec:design}
+
+\begin{figure*}[t]
+\centering
+\begin{tikzpicture}[font=\footnotesize, node distance=4.5mm,
+  box/.style={draw, rounded corners=1.5pt, align=center, minimum height=9mm, text width=15.5mm, inner sep=2pt, fill=white},
+  ext/.style={box, fill=gray!12},
+  arr/.style={-{Stealth[length=1.8mm]}, semithick}]
+\node[ext] (task) {Task material (claim)};
+\node[box, right=of task] (san) {sanitize + input check};
+\node[ext, right=of san] (rag) {GraphRAG top-5 chunks};
+\node[box, right=7mm of rag] (sum) {Summarizer};
+\node[box, right=of sum] (cri) {Critic (5 rubric axes)};
+\node[box, right=of cri] (syn) {Synthesizer (template)};
+\node[box, right=of syn, dashed] (ref) {Reflection (C only), $\le$2 rounds};
+\node[ext, right=7mm of ref] (out) {final critique + JSONL trace};
+\node[ext, below=6mm of syn, text width=52mm, minimum height=7mm] (tool) {benchmark tool, READ\_ONLY (31 records)};
+\draw[arr] (task) -- (san); \draw[arr] (san) -- (rag); \draw[arr] (rag) -- (sum);
+\draw[arr] (sum) -- (cri); \draw[arr] (cri) -- (syn); \draw[arr] (syn) -- (ref); \draw[arr] (ref) -- (out);
+\draw[arr] (tool.north -| cri) -- (cri);
+\draw[arr, dashed] (tool.north -| ref) -- (ref);
+\node[draw, dotted, inner xsep=3pt, inner ysep=3pt, fit=(sum)(cri)(syn)(ref), label={[font=\footnotesize\itshape, anchor=south]north:orchestrator.py: fixed order, no agent picks a tool}] {};
+\end{tikzpicture}
+\caption{Architecture actually run on tag \code{d3-freeze}. A = one LLM call on the material; B = full pipeline without Reflection; C = B + Reflection. Grey boxes hold untrusted text, wrapped in \code{<untrusted>} before every prompt. Every tool call passes the permission gate and is written to the audit log.}
+\label{fig:arch}
+\end{figure*}
+
+\subsection{R1: Architecture and control flow}\label{sec:r1}
+The orchestrator (\code{orchestrator.py::run\_pipeline}, plain Python) fixes the order in Fig.~\ref{fig:arch}; no agent chooses the next agent or calls a tool. The \emph{Summarizer} gets the sanitized material and 5 retrieved chunks and writes a 4-part summary (problem, method, setup, results; $\le$300 words). The \emph{Critic} gets the summary, the 5 rubric axes and the benchmark records, and writes one block per axis (weakness, evidence, severity). The \emph{Synthesizer} turns summary and critique into a fixed template: Summary (3 sentences), Strengths, Weaknesses by rubric axis (severity and evidence), exactly 3 questions for the authors, $\le$450 words. This template is the expected output of the system (Section~\ref{sec:eval}). In C, \emph{Reflection} gets the draft and the benchmark records and returns a revised draft or exactly \code{NO CHANGE}; the loop stops after 2 rounds, on \code{NO CHANGE}, or when there is no external evidence. All configs use the same model and temperature 0.
+
+\subsection{R2: Tools and permissions}\label{sec:r2}
+The only tool is \code{lookup\_benchmark(name, metric)}: it returns a published score with method and source (table, row, arXiv version) from 31 records taken from 8 corpus papers, and finds evidence for 23/25 tasks. It is \code{READ\_ONLY}: fixed file path, read mode, record validation (\code{tools/benchmark\_lookup.py}). The orchestrator, not the LLM, picks the benchmarks from the paper under critique (\code{PAPER\_BENCHMARKS}); no model output is executed as a tool call. A miss returns \code{found: false}, never a score of 0. Every call passes a permission gate (\code{tools/\_\_init\_\_.py::call\_tool}): an unregistered tool or any tool marked \code{WRITE\_REVERSIBLE}, \code{WRITE\_IRREVERSIBLE} or \code{CODE\_EXECUTION} raises \code{PermissionError} before it runs, and an audit line is written either way (Section~\ref{sec:security}). Agent-accessible tools only read and return data, so no write-approval step is offered. The host CLI separately writes traces and audit files and calls the model API.
+
+\subsection{R3: Context and memory}
+\textbf{Short-term context.} Every LLM call is stateless: no chat history, nothing carried between tasks or runs. The orchestrator gives each agent only what it needs (Section~\ref{sec:r1}); all external text and every agent output passed on is wrapped by \code{sanitize\_untrusted}. Reflection sees only the benchmark records, not the chunks; the team kept this design at the freeze (decision R3, option b).
+
+\textbf{Long-term knowledge (GraphRAG).} 10 public arXiv papers in 2 topics (6 reflection, 4 tool use), cut into 299 chunks (177 + 122) of $\le$250 words with a 40-word overlap (mean 216.7). The graph has 309 nodes and 762 edges: 299 \emph{part\_of}, 289 \emph{adjacent}, 150 \emph{similar} (top-3 TF-IDF neighbours in other papers of the same topic, cosine $\ge$0.15) and 24 \emph{cites} (\code{retrieval/stats.json}).
+\textbf{Write policy:} written only offline by \code{python -m seminar\_critique.retrieval.ingest} into the committed \code{data/chunks.jsonl}; agents have no write path, so a run cannot change what later runs retrieve.
+\textbf{Read policy:} the query is the first 200 characters of the task; BM25 ($k_1{=}1.5$, $b{=}0.75$) ranks the chunks of the task's topic; the top-5 seeds pass $0.5\times$edge weight$\times$seed score to their \emph{adjacent} and \emph{similar} neighbours, papers \emph{cited} by the best hit get +0.1, and at most 3 chunks may come from one paper.
+\textbf{Episodic memory:} none, by design: each task is an independent critique, and memory across runs would leak answers between the 3 repeats, so their SD would no longer measure noise.
+
+\textbf{Retrieval check.} The paper under critique is in the top-5 for 25/25 tasks, with the graph and with BM25 only (\code{retrieval/task\_check.json}). The graph moves the target paper up in 1 task and down in 2, so it does not help paper-level recall here; its effect on critique quality is not measured, because A/B/C do not ablate it. Correct example: for \code{huang-evaluation-fairness} the top chunks are Huang et al.\ Section~4 (debate vs self-consistency) and Section~3, exactly the equal-budget comparison the task asks about. Wrong example: for \code{huang-intrinsic-self-correction} 3 of 5 chunks come from the Kamoi survey~\cite{kamoi2024}, and Huang's Section~3 results on performance degradation (a key point) are not retrieved, because of lexical matching on ``self-correction''.
+
+\subsection{R4: Advanced axes}
+\verify{Vân: match the three axis names to the D1 proposal}
+
+\begin{table}[h]
+\caption{Advanced axes beyond tools and memory.}
+\label{tab:axes}
+\footnotesize
+\begin{tabularx}{\columnwidth}{@{}p{1.45cm}Y@{}}
+\toprule
+Axis & Role, interaction, choice and alternative considered \\
+\midrule
+Multi-agent coordination & Three agents in a fixed sequence, each receiving only the outputs it needs. \emph{Why:} the steps are known in advance, so a fixed order is cheap, easy to trace and gives injected text no path to trigger tools. \emph{Alternative:} two critics debating with a judge (MAD~\cite{liang2024mad}); rejected because it doubles calls per task and D2 latency was already 2.6$\times$ the baseline. \\
+Reflection with external feedback & Revise only where benchmark evidence forces a change, following Huang et al.~\cite{huang2024}. Runs 1.85 \ensuremath{\pm} 0.36 times per C run and changes 64/75 answers. \emph{Alternative:} intrinsic self-review (Self-Refine~\cite{madaan2023}); rejected on the evidence of~\cite{huang2024}. \\
+Evaluation harness & Runner, phrase scorer, LLM judge, human agreement and error analysis, all linked by \code{run\_id} to traces. \emph{Alternative:} judge-only scoring; rejected because a judge from the same model family needs an independent check (Section~\ref{sec:eval}). \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\textbf{Measured effect of reflection.} Of the 64 changed answers, 14 differ only in parenthetical citations and 38 more are over 90\% similar to the draft. In the demo trace the first round inserted CRITIC numbers~\cite{gou2024} as evidence about Huang et al.'s claim; those scores concern a different method, so the revision is not a valid contradiction (Section~\ref{sec:limits}).
