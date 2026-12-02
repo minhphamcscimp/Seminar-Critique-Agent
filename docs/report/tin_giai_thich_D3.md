@@ -121,7 +121,7 @@ các ca còn lại = failed.
 1. **Mở PR** (máy chưa cài GitHub CLI nên chưa tạo được): vào
    https://github.com/minhphamcscimp/Seminar-Critique-Agent/compare/main...feature/tin-d3-handoff
    → bấm *Create pull request*. Báo Vân merge, nhờ Tâm xem file `eval/human/key.csv`.
-2. **Walkthrough AT2 (bắt buộc, thiếu là chưa gửi bài được):** hẹn 1 học viên nhóm khác,
+2. **Walkthrough AT1 (bắt buộc, thiếu là chưa gửi bài được):** hẹn 1 học viên nhóm khác,
    20–30 phút qua Meet, làm theo kịch bản trong `seminar_critique/security/scenarios.md`.
    Ghi: mã ẩn danh (P1), ngày, thời lượng, task, **3 nhận xét**, **1 thay đổi** nhóm rút ra.
    Sau đó điền vào chỗ `\pending{Tín: participant ...}` trong `sec6_security.tex`.

@@ -43,7 +43,7 @@ The only tool is \code{lookup\_benchmark(name, metric)}: it returns a published 
 \textbf{Retrieval check.} The paper under critique is in the top-5 for 25/25 tasks, with the graph and with BM25 only (\code{retrieval/task\_check.json}). The graph moves the target paper up in 1 task and down in 2, so it does not help paper-level recall here; its effect on critique quality is not measured, because A/B/C do not ablate it. Correct example: for \code{huang-evaluation-fairness} the top chunks are Huang et al.\ Section~4 (debate vs self-consistency) and Section~3, exactly the equal-budget comparison the task asks about. Wrong example: for \code{huang-intrinsic-self-correction} 3 of 5 chunks come from the Kamoi survey~\cite{kamoi2024}, and Huang's Section~3 results on performance degradation (a key point) are not retrieved, because of lexical matching on ``self-correction''.
 
 \subsection{R4: Advanced axes}
-\verify{Vân: match the three axis names to the D1 proposal}
+The three implemented axes below use descriptive names from the guideline; the D1 wording is unavailable.
 
 \begin{table}[h]
 \caption{Advanced axes beyond tools and memory.}
@@ -55,7 +55,7 @@ Axis & Role, interaction, choice and alternative considered \\
 \midrule
 Multi-agent coordination & Three agents in a fixed sequence, each receiving only the outputs it needs. \emph{Why:} the steps are known in advance, so a fixed order is cheap, easy to trace and gives injected text no path to trigger tools. \emph{Alternative:} two critics debating with a judge (MAD~\cite{liang2024mad}); rejected because it doubles calls per task and D2 latency was already 2.6$\times$ the baseline. \\
 Reflection with external feedback & Revise only where benchmark evidence forces a change, following Huang et al.~\cite{huang2024}. Runs 1.85 \ensuremath{\pm} 0.36 times per C run and changes 64/75 answers. \emph{Alternative:} intrinsic self-review (Self-Refine~\cite{madaan2023}); rejected on the evidence of~\cite{huang2024}. \\
-Evaluation harness & Runner, phrase scorer, LLM judge, human agreement and error analysis, all linked by \code{run\_id} to traces. \emph{Alternative:} judge-only scoring; rejected because a judge from the same model family needs an independent check (Section~\ref{sec:eval}). \\
+Guardrails & Untrusted text is escaped, bounded and re-wrapped between agents; the tool gate enforces read-only permissions and audits every call. \emph{Alternative:} system instructions alone; rejected because they do not constrain tool execution or delimiter breakout. Sixteen attack cases expose residual risks, including poisoned in-range data (Section~\ref{sec:security}). \\
 \bottomrule
 \end{tabularx}
 \end{table}

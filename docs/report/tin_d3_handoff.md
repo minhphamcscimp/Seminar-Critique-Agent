@@ -1,4 +1,9 @@
-# Bàn giao D3 của Tín — cập nhật 02/12/2026
+# Bàn giao Tín theo plan 02/12 — cập nhật 03/12
+
+Bước 1e đã xong. Phần còn lại chờ đúng dependency của plan mới: bản chốt nội dung
+→ review/scan → clean checkout/tag final → PDF/video → kiểm link cuối.
+
+## Bằng chứng đã bàn giao trước đó
 
 ## Trạng thái có bằng chứng
 
@@ -75,7 +80,7 @@ Video vẫn cần Tín quay thật trên tag `final`; chưa có video hay link c
 [log diễn tập 02/12](../../seminar_critique/security/results/demo-rehearsal-20261202/README.md).
 Đây là diễn tập trên `ae6a916`, chưa phải bản quay trên `final`.
 
-## Walkthrough AT2 — cần người tham gia thật
+## Walkthrough AT1 — cần người tham gia thật
 
 Tín xác nhận chưa làm. [Kịch bản 20-30 phút và bảng ghi](../../seminar_critique/security/scenarios.md)
 đã sẵn sàng: một học viên nhóm khác, mã P1, ngày/thời lượng, task, ba quan sát và một
@@ -111,22 +116,10 @@ không bị ghi lại. Tâm đã có 57 nhãn và bảng Tâm-vs-judge; chưa c�
 - Quét ban đầu: 410 file đang được Git theo dõi, không thấy Google API key,
   GitHub/OpenAI token hay private key theo các mẫu đã kiểm tra; `.env` được ignore.
   Cần quét lại cả file mới trước commit. Chưa quét toàn bộ lịch sử Git.
-- Chưa có PDF yêu cầu gốc `01-Yeu-cau-Final.pdf` trong các đường dẫn đã cung cấp.
-  Bảng dưới đối chiếu được bằng chứng thực tế; không tự đoán tên R7-R9 hay AT1.
-
-| Mục yêu cầu đọc được từ repo | Vị trí / bằng chứng | Trạng thái |
-| --- | --- | --- |
-| R1 kiến trúc | report 3.1; `orchestrator.py`; trace demo thật trong `docs/examples/` | Có |
-| R2 tools và quyền | report 3.2; `tools/`; AT-06/07/08; audit offline được commit | Có |
-| R3 context và memory | report 3.3; retrieval; episodic chưa làm được ghi rõ | Có, phạm vi nêu rõ |
-| R4 trục nâng cao | report 3.4; phối hợp agent, reflection, eval; Vân cần xác nhận tên trục proposal | Chưa chốt tên |
-| R5 đánh giá | `eval/results/`, 25 task x 3 cấu hình x 3 lần; hai lỗi B được giữ lại | Có số chính thức |
-| R6 độ tin cậy judge | `eval/agreement.py`, 15 ca / 57 nhãn | Tâm xong; chờ Tín |
-| R7, R8, R9 | cần nguyên văn yêu cầu gốc để gán đúng mã; report có security, tái lập, ethics, limitations | Chưa xác nhận mapping |
-| AT1 | chưa có nguyên văn yêu cầu để gán đúng mã | Chưa xác nhận mapping |
-| AT2 người dùng/walkthrough | report 6; `security/scenarios.md` | Chờ người tham gia |
-| AT3 robustness | report 4; input check, timeout/retry; kiểm thử API lỗi của harness | Có code/test và log thật |
-| AT4 operating envelope | report 5; bảng chi phí/độ trễ của Tâm | Có số, phân biệt đo và ước lượng |
+- Đã tìm được guideline gốc trong thư mục môn CO5151 trên D và chốt toàn bộ mã
+  trong [bảng đối chiếu](requirements_crosswalk.md), nguồn/hashes ở
+  `requirements_source.json`. R6 là security; R7 demo; R8 tái lập; R9 report;
+  AT1 scenarios/walkthrough, AT2 robustness, AT3 operating envelope, AT4 guarded actions.
 
 Hai chỗ cần nhóm sửa/xác nhận trước khi nộp:
 

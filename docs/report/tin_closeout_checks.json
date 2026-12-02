@@ -1,9 +1,9 @@
 {
-  "checked_utc": "2026-12-02T04:45:14+00:00",
-  "base_main": "b4db009dde50dec77e74baa2f9387de34e8b2743",
-  "working_files_scanned": 509,
+  "checked_utc": "2026-12-02T17:42:50+00:00",
+  "base_main": "85aa1aabb1a164ebf01a6d6b0eb2ad677f762d16",
+  "working_files_scanned": 511,
   "credential_findings": [],
-  "git_history_commits": 114,
+  "git_history_commits": 121,
   "history_patch_findings": [],
   "env_ignored": true,
   "env_tracked": false,
@@ -29,10 +29,6 @@
       "line": 58
     },
     {
-      "file": "sec3_design.tex",
-      "line": 46
-    },
-    {
       "file": "sec6_security.tex",
       "line": 48
     }
@@ -52,21 +48,21 @@
     "total_pages": 8,
     "content_pages": 6,
     "references_start_page": 7,
-    "pdf_sha256": "90ef6c738bae5b0cca83da5868c3ec661c00dda33df23d9a4ff9567c443fed37",
+    "pdf_sha256": "6b77ebdae6a6d343583546570520ac8f251cf34c18db18d2112a60b600f47a7a",
     "overfull_hboxes": 3,
     "undefined_citations_or_references": false,
     "source_sha256": {
-      "appendix.tex": "3817f1c92d842cf366f48d9a17eae5881861dba6e01babfa77715ed419773fb0",
+      "appendix.tex": "6823f30e74d7ece386ca875aa33337d07cbb05144e392c2b6941eeae60c1285a",
       "fig_pertask.tex": "a3ad05f56679769a56558b19691992c7ee6e2bf6e918c3a49dd25854474eb0fa",
       "main.tex": "438b9065eda5f1c69d637553c577e65f7f483b17efb981ca0defbc281e2afc0d",
       "refs.tex": "df9d57f3f730b68bcc6a1e0ea5556d05a65a8aea7bbed74fef266ea6a698408f",
       "sec0_abstract.tex": "1f3d2d85fc061d4122cc2e0cbc1afad58183f760c016ceca45b8f00f7ad2c90c",
-      "sec1_intro.tex": "7e9e8bffda0365f8c491ef6db2edd33c27f55063e0c63098b191518ecf5f7644",
+      "sec1_intro.tex": "dba6c68922ccca39a179818d4a1c6e95ea653d254dc714d8500f2093b03d0c73",
       "sec2_related.tex": "f726e468b87b420b0edbb03b66b4683a52ecf1276e11d3e197e215a99ada27ce",
-      "sec3_design.tex": "75b04cf79d1f58a3eac30121cbce699bc2ad7fb1f2632ef28ff989a63943bee6",
-      "sec4_impl.tex": "49eac874b62ac45eabc6a354d2e5300a9f03fc0ce112f4e235dd636c91ccdc74",
-      "sec5_eval.tex": "2a8200ed506c768d73bc3122c120c89e7fbae95ea8e2d6e9c448fe153a1dd063",
-      "sec6_security.tex": "9a6f63b4956f426d6dcc6ee20210659c769d252eae550f5088399eaee07f4724",
+      "sec3_design.tex": "4ce130aabe672eb09c42c6fe182a3ed96cfe625d4ee680f2d7204a285bfdcf25",
+      "sec4_impl.tex": "fb52f4a2c0d4ef8293614d7faec015352317246e86f7a63ede1bb4ec4f43f1f4",
+      "sec5_eval.tex": "19de358ff1394d679af8e86c4afbaad1375945be24feae42d7898b30402d7efc",
+      "sec6_security.tex": "7229b6eeaa0f799627607cc19615d1f5b12ce847b78aa1a3ad5d069f8db187cc",
       "sec7_limits.tex": "6c8fb4c3aac643eaaf6fd304744a698f12a94e58debdc646ec20cdfc0e80c2af",
       "sec8_ethics.tex": "06973eff0260425beadf8e89617a5e3f2830f286ee859546c070758110c4c10c",
       "sec9_conclusion.tex": "c8acbbcfe32b5e43ec9e240d64ee7416092f6c6e7e9684883cd3b2d00218cb69"
@@ -97,7 +93,7 @@
     "csv_round_trip_passed": true,
     "chat_output_passed": true,
     "real_human_labels_auto_filled": false,
-    "form_sha256": "eda9dd0947b6d5a3a68496219a98c2b5d5354c3684f5405967477f580d8ae7ab"
+    "form_sha256": "0ac0e4a3768c9acd772826ccd6bdc0fd5263395a4df9990f5a727405fb1cb4b1"
   },
   "delegated_review": {
     "reviewer": "OpenAI Codex (AI), delegated by Tin",
@@ -110,5 +106,30 @@
     "kappa_with_tam": 0.0,
     "human_human_agreement": null,
     "per_point_evidence": "eval/human/review_codex.json"
+  },
+  "requirements_source": {
+    "title": "CO5151 — Group Project Guidelines (Research Track and Application Track)",
+    "author": "Lê Xuân Bách, HCMUT",
+    "version": "September 2026, HK261",
+    "local_source": "D:\\Hoc_tap\\2026\\261\\CO5151_Agentic-AI\\BTL\\project-guideline.pdf",
+    "sha256": "93c1d2c037383f43bff70bfad50733518e6f5a1324e9ccdfc9131adbb11aad63",
+    "requirement_pages": {
+      "R1-R9": 3,
+      "AT1-AT4": 4
+    },
+    "read_utc": "2026-12-02T17:39:37+00:00",
+    "schedule_authority": "User-supplied group plan dated 2026-12-02 overrides the old schedule in the PDF.",
+    "scope": "Technical numbering verified against this local primary guideline; later instructor amendments take priority."
+  },
+  "requirements_mapping": {
+    "all_13_codes_present": true,
+    "R6": "Security and safety",
+    "R7": "Demo",
+    "R8": "Reproducible code",
+    "R9": "Report",
+    "AT1": "Users and scenarios / real-user walkthrough",
+    "AT2": "Robustness",
+    "AT3": "Operational envelope",
+    "AT4": "Guarded actions"
   }
 }
