@@ -70,6 +70,10 @@ Lời nói gợi ý:
 
 Video vẫn cần Tín quay thật trên tag `final`; chưa có video hay link công khai.
 
+Đã bổ sung [kịch bản thao tác và lời nói](tin_demo_script.md) cùng
+[log diễn tập 02/12](../../seminar_critique/security/results/demo-rehearsal-20261202/README.md).
+Đây là diễn tập trên `ae6a916`, chưa phải bản quay trên `final`.
+
 ## Walkthrough AT2 — cần người tham gia thật
 
 Tín xác nhận chưa làm. [Kịch bản 20-30 phút và bảng ghi](../../seminar_critique/security/scenarios.md)
@@ -81,6 +85,8 @@ thay đổi từ phản hồi. Không dùng buổi thử của AI thay cho ngư�
 1. Tín đọc `eval/human/cases.md`, chỉ điền cột `covered` của
    `eval/human/sheet_tin.csv`: 1 nếu bài phản biện thể hiện rõ ý; 0 nếu thiếu.
    Diễn đạt tương đương được tính; chỉ nhắc từ khóa chưa đủ. Không dùng AI điền nhãn.
+   Có thể mở `eval/human/rate_tin.html` bằng trình duyệt, chọn đủ 57 nhãn rồi tải CSV;
+   [hướng dẫn đầy đủ](../../eval/human/README.md).
 2. Không mở phiếu Tâm, nhãn judge hoặc `eval/human/key.csv` trước khi chấm xong.
 3. Tâm đã nộp đủ 57 nhãn qua PR #29; người chấm còn lại là Tâm. Không mở phiếu Tâm trước khi Tín chấm xong.
 4. Khi cả hai đã đủ nhãn, Tâm chạy:

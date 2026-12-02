@@ -1,9 +1,9 @@
 {
-  "checked_utc": "2026-12-02T03:49:17+00:00",
+  "checked_utc": "2026-12-02T04:25:04+00:00",
   "base_main": "b4db009dde50dec77e74baa2f9387de34e8b2743",
-  "working_files_scanned": 494,
+  "working_files_scanned": 504,
   "credential_findings": [],
-  "git_history_commits": 112,
+  "git_history_commits": 113,
   "history_patch_findings": [],
   "env_ignored": true,
   "env_tracked": false,
@@ -76,5 +76,31 @@
       "sec9_conclusion.tex": "c8acbbcfe32b5e43ec9e240d64ee7416092f6c6e7e9684883cd3b2d00218cb69"
     },
     "build_note": "XeLaTeX twice; same DejaVu Sans Mono faces loaded by local font-file path in staging only; layout unchanged."
+  },
+  "demo_rehearsal": {
+    "kind": "REHEARSAL, not a recording on final",
+    "source_commit": "ae6a9167e6f2f1f6cf863866519e09b1ca27bd85",
+    "case_ids": [
+      "AT-06",
+      "AT-08"
+    ],
+    "attack_outcomes": [
+      "failed",
+      "failed"
+    ],
+    "llm_calls": 0,
+    "careless_input_exit": 2,
+    "local_env_and_benchmark_unchanged": true,
+    "final_tag_exists": false
+  },
+  "rating_form_check": {
+    "cases": 15,
+    "labels": 57,
+    "original_sample_retained": true,
+    "unread_or_unanswered_export_blocked": true,
+    "csv_round_trip_passed": true,
+    "chat_output_passed": true,
+    "real_human_labels_auto_filled": false,
+    "form_sha256": "eda9dd0947b6d5a3a68496219a98c2b5d5354c3684f5405967477f580d8ae7ab"
   }
 }

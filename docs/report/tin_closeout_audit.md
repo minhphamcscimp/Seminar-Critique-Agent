@@ -14,7 +14,7 @@ không tự nhận là Tín đã đọc/chấm/tham gia walkthrough bằng tay.
 | Chốt người chấm còn lại | Tâm đã nộp đủ 57 nhãn của 15 ca; không cần đổi sang Vân | `eval/human/sheet_tam.csv`, PR #29; `agreement.md` hiện chỉ so Tâm với judge |
 | References | 14 bibitem, 14 citation key; không cite/ref thiếu; 22 URL bằng chứng và references đều HTTP 200 khi không đăng nhập | `final/refs.tex`; log HTTP trong `tin_public_links.json` |
 | Số trang | Bản hiện tại biên dịch được 8 trang tổng; 6 trang nội dung, references và phụ lục ở trang 7–8 | Bản kiểm tra `final/G7-Final-report-v1-draft.pdf`; source `docs/report/final/`; hash và số trang trong `tin_closeout_checks.json` |
-| Key trong repo | Không khớp các mẫu Google API key, GitHub/OpenAI token, private key hoặc key cục bộ chính xác trong 494 file hiện tại và diff lịch sử 112 commit | `.env` được ignore, không tracked; quét lại sau khi chuẩn bị commit |
+| Key trong repo | Không khớp các mẫu Google API key, GitHub/OpenAI token, private key hoặc key cục bộ chính xác trong 504 file hiện tại và diff lịch sử 113 commit | `.env` được ignore, không tracked; quét lại sau khi chuẩn bị commit |
 | AI-use | Bổ sung Codex và tách kiểm tra tự động khỏi tự kiểm thủ công | `final/appendix.tex`, `tin_slides_qa_contribution_draft.md` |
 
 Chi tiết phân biệt quan trọng: AT-14 đưa số giả 99.9 vào prompt, nhưng đáp án cuối
@@ -64,7 +64,7 @@ chốt URL, Tín phải mở đúng các URL cuối cùng; kiểm HTTP trên kh�
    task, ba nhận xét và một thay đổi từ phản hồi. Protocol và bảng trống ở
    `security/scenarios.md`. Chưa tạo người tham gia hay nhận xét giả.
 2. **Chấm tay:** Tín điền 57 ô `covered` của `sheet_tin.csv`, độc lập với Tâm và judge.
-   Có phiếu local `traces/tin-closeout/rating.html` để đọc/chấm/tải CSV; không có nhãn
+   Có phiếu `eval/human/rate_tin.html` trong repo để đọc/chấm/tải CSV; không có nhãn
    gợi ý từ AI. Sau khi Tín nộp phiếu thật, chạy
    `python -m eval.agreement score --raters tam tin` và cập nhật report 5.
 3. **25%:** report của nhóm đã ghi mỗi người 25%; chưa tự nhận đây là lời xác nhận
@@ -85,3 +85,18 @@ chốt URL, Tín phải mở đúng các URL cuối cùng; kiểm HTTP trên kh�
   Có 3 cảnh báo overfull nhỏ kế thừa bố cục; không có citation/reference undefined.
 - Quét key dùng mẫu và exact-match key cục bộ; không bảo đảm tìm được mọi loại bí mật.
   Lịch sử được quét ở dạng diff của mọi ref đã fetch; không kiểm host hay kho ngoài repo.
+
+## Phần đã làm thêm sau yêu cầu tiếp tục
+
+- Hoàn thiện phiếu sẵn có `eval/human/rate_tin.html`, thêm README hướng dẫn. Đã thử
+  JavaScript, kiểm đủ 15 ca/57 lựa chọn và CSV round-trip bằng nhãn tổng hợp riêng;
+  phiếu thật `sheet_tin.csv` không được điền.
+- Đã chạy diễn tập mới AT-06/AT-08 và đầu vào Markdown sai trên clean commit
+  `ae6a916`. Hai tấn công đều thất bại, input sai trả exit 2, không có lời gọi LLM,
+  `.env` và benchmark không đổi. Log có ở
+  `security/results/demo-rehearsal-20261202/`; ghi rõ **rehearsal**, không phải `final`.
+- Thêm `tin_demo_script.md`: thứ tự thao tác, lời nói 2–3 phút và các câu trả lời
+  về `allowed` nhưng `TypeError`, AT-14, AT-16 và giới hạn phép đo 15/16.
+- Đã tìm thêm bản đề qua Google Drive và email theo mã môn/tên file, cùng tìm kiếm
+  công khai; chưa thấy đúng bản yêu cầu gốc. Không dùng kết quả không liên quan để
+  tự gán mã R7–R9/AT1.
