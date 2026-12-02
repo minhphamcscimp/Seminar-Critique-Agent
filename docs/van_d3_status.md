@@ -17,7 +17,8 @@
 
 ## Tích hợp và report v1
 
-- Nhánh hiện tại đã tích hợp `origin/main` `8f3c233` và chứa `docs/van-d3-official-results` (`aeee461`) lẫn `docs/tam-final-touches` (`f715a9a`, đã có trong main). Chưa push merge lên remote và chưa tạo tag `final`.
+- Nhánh hiện tại đã tích hợp `origin/main` `8f3c233` và chứa `docs/van-d3-official-results` (`aeee461`) lẫn `docs/tam-final-touches` (`f715a9a`, đã có trong main). Chưa tạo tag `final`.
+- Checkout tạm trên X = `46f664e` với venv mới: **222 passed**, demo offline C thành công, `eval.summarize` không tạo diff, Git sạch. Chi tiết trong `docs/repro_check.md`; **chưa chạy live trên X hoặc kiểm tra trên tag cuối**.
 - Report v1 ở `docs/report/final/`; `eval/results/number_check.md` đối chiếu các số phần eval. `docs/report/tin_closeout_audit.md` ghi bản PDF v1 có 6 trang nội dung/8 trang tổng; **chưa có số trang chi tiết từng phản hồi D2** để điền nếu thiếu bản feedback nguyên văn.
 - Run Gemini chính thức: 16 ca, 1 tấn công thành công (AT-14: số giả vào prompt, không xuất hiện trong đáp án cuối), 15 thất bại; log ở `seminar_critique/security/results/d3-freeze/`. Tâm đã chấm đủ 57 nhãn, kappa với judge 0.00; phiếu Tín trống, kết quả Codex không phải chấm tay thứ hai.
 

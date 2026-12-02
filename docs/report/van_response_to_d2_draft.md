@@ -7,6 +7,13 @@ replace every `QUOTE NEEDED` with the instructor's verbatim feedback and source/
 and remove rows that were not actually raised. The rows below are an evidence map,
 not a claim that the instructor made each comment.
 
+**Provisional page references for the committed report v1 PDF (not final):**
+Sec. 1 → p. 1; Sec. 3 R1/R4 → pp. 2–3; Sec. 4 → p. 3;
+Sec. 5 → pp. 3–4 (judge reliability p. 4); Sec. 6 → pp. 4–5;
+Sec. 7 → p. 6; Appendix A (reproduction) → p. 7. These were checked against
+`docs/report/final/G7-Final-report-v1-draft.pdf` (8 pages, 02/12);
+**recheck every page against the final exported PDF before submission.**
+
 | ID | Instructor feedback (verbatim + source) | Action / reason | Location + evidence | Status |
 |---|---|---|---|---|
 | D2-01 | **QUOTE NEEDED** — proposal's 4 topics / D2 scope discussion | Kept 2 topics (*self-improvement-reflection*, *tool-use-mcp*) and 10 papers to finish a complete evaluation. Limitation: results do not generalize to the dropped topics. | Sec. 1 Scope, Sec. 7; `data/papers.md` | Reason documented; verify this was instructor feedback |
