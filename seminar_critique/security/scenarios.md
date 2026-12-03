@@ -59,7 +59,7 @@ python -m seminar_critique.security.run_attacks --only AT-01 AT-06
 The full suite (16 cases, 9 direct and 7 indirect) is in
 [`attacks/cases.json`](attacks/cases.json); results in [`results/`](results/README.md).
 
-## Walkthrough with a real user (AT2; not performed as of 01/12)
+## Walkthrough with a real user (AT1; not performed as of 01/12)
 
 Tin confirmed on 01/12 that this has not taken place. Do not describe the protocol
 below as a completed study. A dry run by Codex or another team member is not the

@@ -45,3 +45,10 @@ kèm lý do/trích đoạn ở `review_codex.json` và `review_codex.md`. Chạy
 để tính đối chiếu bổ sung. Đây là review có AI hỗ trợ, không phải nhãn người của
 Tín hay kappa giữa hai người. `sheet_tin.csv` được giữ nguyên; quy trình chấm người
 phía trên chỉ cần nếu nhóm phải đáp ứng đúng điều kiện hai người chấm độc lập.
+
+## Mã yêu cầu chính thức
+
+Theo guideline trang 3–4, R6 là security, không phải human agreement. Chấm/kappa
+là phương pháp kiểm độ tin cậy dưới R5. Một số artifact/heading cũ của runner dùng
+R6 theo nhãn nội bộ; xem `docs/report/requirements_crosswalk.md` để đối chiếu đúng.
+Plan 02/12 bước 1b vẫn yêu cầu Tín tự chấm trước khi Tâm tính human agreement.

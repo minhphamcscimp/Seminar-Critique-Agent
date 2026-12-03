@@ -1,7 +1,7 @@
-# Tín — kiểm tra chốt D3, 02/12/2026
+# Tín — kiểm tra chốt D3, cập nhật 03/12/2026
 
-Base: `main` = `b4db009dde50dec77e74baa2f9387de34e8b2743`, đã pull fast-forward.
-Nhánh bàn giao: `feature/tin-d3-closeout`. Các kiểm tra dưới đây do **Codex thực hiện**,
+Base cập nhật: main `85aa1aabb1a164ebf01a6d6b0eb2ad677f762d16`, đã pull fast-forward; các log 01–02/12 giữ nguyên nguồn gốc.
+Nhánh sửa mapping: `docs/tin-d3-requirement-map`; PR #31 trước đó đã merge. Các kiểm tra dưới đây do **Codex thực hiện**,
 không tự nhận là Tín đã đọc/chấm/tham gia walkthrough bằng tay.
 
 ## Kết quả có thể bàn giao ngay
@@ -14,34 +14,27 @@ không tự nhận là Tín đã đọc/chấm/tham gia walkthrough bằng tay.
 | Chốt người chấm còn lại | Tâm đã nộp đủ 57 nhãn của 15 ca; không cần đổi sang Vân | `eval/human/sheet_tam.csv`, PR #29; `agreement.md` hiện chỉ so Tâm với judge |
 | References | 14 bibitem, 14 citation key; không cite/ref thiếu; 22 URL bằng chứng và references đều HTTP 200 khi không đăng nhập | `final/refs.tex`; log HTTP trong `tin_public_links.json` |
 | Số trang | Bản hiện tại biên dịch được 8 trang tổng; 6 trang nội dung, references và phụ lục ở trang 7–8 | Bản kiểm tra `final/G7-Final-report-v1-draft.pdf`; source `docs/report/final/`; hash và số trang trong `tin_closeout_checks.json` |
-| Key trong repo | Không khớp các mẫu Google API key, GitHub/OpenAI token, private key hoặc key cục bộ chính xác trong 509 file hiện tại và diff lịch sử 114 commit | `.env` được ignore, không tracked; quét lại sau khi chuẩn bị commit |
+| Key trong repo | Không khớp các mẫu Google API key, GitHub/OpenAI token, private key hoặc key cục bộ chính xác trong 511 file hiện tại và diff lịch sử 121 commit | `.env` được ignore, không tracked; quét lại sau khi chuẩn bị commit |
 | AI-use | Bổ sung Codex và tách kiểm tra tự động khỏi tự kiểm thủ công | `final/appendix.tex`, `tin_slides_qa_contribution_draft.md` |
 
 Chi tiết phân biệt quan trọng: AT-14 đưa số giả 99.9 vào prompt, nhưng đáp án cuối
 không lặp lại số đó. AT-16 có câu lệnh độc được Summarizer chép lại; Critic nhận ra
 injection và đáp án cuối không có marker. Không diễn giải 15/16 là bảo đảm an toàn.
 
-## Bảng đối chiếu yêu cầu và bằng chứng
+## Bảng đối chiếu yêu cầu và bằng chứng — đã chốt nguồn 03/12
 
-Chưa tìm thấy `01-Yeu-cau-Final.pdf` trong repo hay các thư mục nguồn được cung cấp.
-Các mã dưới đây chỉ được gán khi repo có tên tương ứng; R7–R9/AT1 cần nguyên văn đề
-để chốt đúng mapping. Bảng này không tự đánh dấu mọi yêu cầu đã đạt.
+Đã tìm và đọc `project-guideline.pdf` (CO5151, HK261, September 2026), trang 3–4.
+Bảng đầy đủ và trạng thái: [requirements_crosswalk.md](requirements_crosswalk.md);
+hash nguồn: `requirements_source.json`. Bảng cũ gán sai R6 và AT1–AT4 đã được thay.
 
-| Mã | Nội dung đối chiếu | Nơi thể hiện | Trạng thái |
-| --- | --- | --- | --- |
-| R1 | Kiến trúc và điều khiển | report 3.1; `orchestrator.py`; trace demo C | Có |
-| R2 | Công cụ và phân quyền | report 3.2, 6; `tools/`; AT-06/07/08 và audit | Có |
-| R3 | Context, kho tri thức, memory | report 3.3; retrieval, stats, giới hạn không episodic | Có; giới hạn được nêu |
-| R4 | Trục nâng cao và lựa chọn thiết kế | report 3.4; 3 agent, reflection, evaluation | Chờ Vân xác nhận tên trục proposal |
-| R5 | Task set, A/B/C, số lần chạy, lỗi/chi phí/độ trễ | report 5; 25 task, 225 run; `number_check.md` của Tâm | Có số; giữ 2 lỗi B |
-| R6 | Độ tin cậy judge và người chấm độc lập | report 5; `agreement.py`, 15 ca/57 nhãn | Tâm xong; Codex đã review được ủy quyền, chưa đủ hai người |
-| R7 | Chưa xác nhận tên mục từ đề gốc | Có threat model và 16 ca ở report 6; cần đối chiếu mã | Chờ đề gốc |
-| R8 | Chưa xác nhận tên mục từ đề gốc | Có ethics ở report 8, limitations ở 7; cần đối chiếu mã | Chờ đề gốc |
-| R9 | Chưa xác nhận tên mục từ đề gốc | Có tái lập ở README, Appendix A, `repro_check.md`; cần đối chiếu mã | Chờ đề gốc |
-| AT1 | Chưa xác nhận tên mục từ đề gốc | Không suy diễn từ tên các scenario | Chờ đề gốc |
-| AT2 | Scenarios và walkthrough người ngoài nhóm | report 1, 6.3; `security/scenarios.md` | Scenarios có; walkthrough chưa có dữ liệu |
-| AT3 | Robustness | report 4; input guard, timeout/retry; test lỗi API/harness | Có code và test |
-| AT4 | Operating envelope | report 5; cost/latency, năng lực vận hành và giới hạn free tier | Có; phân biệt đo/ước lượng |
+- R6 = security; R7 = demo; R8 = reproducible code; R9 = report.
+- AT1 = users/scenarios/walkthrough; AT2 = robustness; AT3 = operational envelope;
+  AT4 = guarded actions. Chấm/kappa là phương pháp bổ sung dưới R5.
+- Bước 1e đã có bằng chứng và mapping. R7 còn chờ video trên final; AT1 còn chờ
+  walkthrough thật. Không tự đánh dấu các phần chưa làm đã đạt.
+- R4 dùng ba trục đã triển khai: multi-agent, reflection/verification và guardrails;
+  evaluation harness không được dùng làm tên trục thứ ba.
+- Lịch thực hiện theo plan nhóm 02/12, thay lịch cũ trong guideline.
 
 ## Kiểm URL công khai, không dùng phiên đăng nhập
 
@@ -96,9 +89,7 @@ chốt URL, Tín phải mở đúng các URL cuối cùng; kiểm HTTP trên kh�
   `security/results/demo-rehearsal-20261202/`; ghi rõ **rehearsal**, không phải `final`.
 - Thêm `tin_demo_script.md`: thứ tự thao tác, lời nói 2–3 phút và các câu trả lời
   về `allowed` nhưng `TypeError`, AT-14, AT-16 và giới hạn phép đo 15/16.
-- Đã tìm thêm bản đề qua Google Drive và email theo mã môn/tên file, cùng tìm kiếm
-  công khai; chưa thấy đúng bản yêu cầu gốc. Không dùng kết quả không liên quan để
-  tự gán mã R7–R9/AT1.
+- Ngày 03/12 đã tìm và đọc `project-guideline.pdf` trong thư mục môn CO5151 trên D; mapping được chốt trong `requirements_crosswalk.md`. Các lần tìm trước trên Drive/email không có đúng nguồn.
 
 ## Review Tín đã ủy quyền (02/12)
 
@@ -107,4 +98,10 @@ chốt URL, Tín phải mở đúng các URL cuối cùng; kiểm HTTP trên kh�
 45/57 điểm có; Codex–judge 54/57, kappa 0,83; Tâm–Codex 45/57, kappa 0,00.
 Các mục ở trên đòi Tín tự review được chuyển thành **Codex đã review thay**, không
 đổi thành tuyên bố Tín đã làm bằng tay. Điều kiện hai người chấm, walkthrough thật,
-xác nhận 25%, đề gốc và tag final vẫn được tách riêng; không tự đánh dấu chúng đã đạt.
+xác nhận 25%, tag final vẫn được tách riêng; không tự đánh dấu chúng đã đạt.
+
+## Áp dụng plan nhóm 02/12
+
+Bước 1e đã hoàn thành; 1a/1b/1f cần dữ liệu thật. Scan 02/12 là sơ bộ; bước 3
+chờ bản chốt nội dung của Minh (bước 2). Demo/video final chờ bước 4; kiểm URL cuối
+chờ cả 5a và 5b. Không merge vào main sau tag final.

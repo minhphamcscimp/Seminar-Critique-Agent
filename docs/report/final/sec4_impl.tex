@@ -3,10 +3,10 @@
 
 \textbf{Stack.} Python ($\ge$3.11; tested on 3.13.18 Linux and 3.14.5 Windows); Gemini \code{gemini-3.1-flash-lite} through the \code{openai} SDK and the Gemini OpenAI-compatible endpoint, temperature 0; \code{networkx} for the graph, BM25 written in the repo, \code{pymupdf} for PDF ingest. No agent framework: every step is plain Python and appears in the trace. Dependencies are pinned in \code{requirements.txt}; 222 tests pass offline.
 
-\textbf{Error handling (AT3).} Table~\ref{tab:robust}. The only tool is read-only, so every retry is idempotent; no failure is counted as a success.
+\textbf{Error handling (AT2).} Table~\ref{tab:robust}. The only tool is read-only, so every retry is idempotent; no failure is counted as a success.
 
 \begin{table}[t]
-\caption{Failure handling (AT3) and where it was observed.}
+\caption{Failure handling (AT2) and where it was observed.}
 \label{tab:robust}
 \footnotesize
 \begin{tabularx}{\columnwidth}{@{}>{\raggedright\arraybackslash}p{1.65cm}Y>{\raggedright\arraybackslash}p{2.25cm}@{}}
@@ -61,7 +61,7 @@ Tasks 9 $\rightarrow$ 25, each with \code{source} section and difficulty & minim
 Benchmark lookup by benchmark and metric, not by topic & PR \#11 already fixed topic lookup at \code{d2-final} (4/9 tasks); D3 expands coverage to 23/25 \\
 Benchmark records 13 $\rightarrow$ 31 (23/25 tasks) & same \\
 JSONL trace with shared \code{run\_id}; error and retry columns & D2 traces could not be joined with results \\
-Timeouts, bounded retries, malformed output, input check & robustness (AT3) \\
+Timeouts, bounded retries, malformed output, input check & robustness (AT2) \\
 LLM judge, human-rating protocol, error analysis & D2 had phrase match only \\
 Audit log, look-alike bracket escaping, 16 attack cases & Section~\ref{sec:security} \\
 3 repeats per config & minimum of 3 runs \\

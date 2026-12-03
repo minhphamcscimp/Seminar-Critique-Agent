@@ -62,4 +62,4 @@ nêu vai trò ChatGPT tạo dữ liệu huấn luyện. Không đổi nhãn sau 
 Walkthrough vẫn cần học viên nhóm khác thật. Nhãn Codex có thể bổ sung phân tích,
 nhưng chưa đáp ứng điều kiện hai người chấm độc lập nếu đề yêu cầu điều đó. Xác nhận
 tỉ lệ 25% là quyết định đóng góp của thành viên, không suy ra từ việc ủy quyền review.
-Video trên `final` và đối chiếu mã chưa rõ vẫn cần tag/đề gốc tương ứng.
+Video trên `final` còn cần tag tương ứng. Bảng mã đã chốt theo guideline tìm thấy ngày 03/12, xem `requirements_crosswalk.md`.
