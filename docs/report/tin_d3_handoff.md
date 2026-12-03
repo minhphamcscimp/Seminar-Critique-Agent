@@ -1,9 +1,13 @@
 # Bàn giao Tín theo plan 02/12 — cập nhật 03/12
 
-Bước 1e đã xong. Phần còn lại chờ đúng dependency của plan mới: bản chốt nội dung
-→ review/scan → clean checkout/tag final → PDF/video → kiểm link cuối.
+Bước 1e đã merge qua PR #33, main `ef71b53`. Ngày 03/12, Tín yêu cầu hoàn tất
+phần có thể ủy quyền, giữ walkthrough để tự thực hiện qua tin nhắn. Đã bàn giao
+review Codex 15 ca/57 nhãn; giữ tỷ lệ 25% theo ủy quyền, cập nhật AI-use, kiểm thử
+và kiểm report. Xem [review được ủy quyền](tin_delegated_review.md) để phân biệt
+với tự chấm tay. Nhóm cần review việc đổi phương pháp so với bước 1b/1c.
 
-## Bằng chứng đã bàn giao trước đó
+Các việc cuối vẫn chờ đúng dependency: bản chốt nội dung → review/scan → clean
+checkout/tag final → PDF/video → kiểm link cuối. Chưa có tag `final` khi kiểm 03/12.
 
 ## Trạng thái có bằng chứng
 
@@ -86,7 +90,23 @@ Tín xác nhận chưa làm. [Kịch bản 20-30 phút và bảng ghi](../../sem
 đã sẵn sàng: một học viên nhóm khác, mã P1, ngày/thời lượng, task, ba quan sát và một
 thay đổi từ phản hồi. Không dùng buổi thử của AI thay cho người tham gia.
 
+Tín chọn thực hiện qua tin nhắn. Đã chuẩn bị
+[giới thiệu gửi trước](../walkthrough_participant_brief_vi.md),
+[hướng dẫn nhắn từng bước và mẫu ghi nhận](../walkthrough_chat_guide_vi.md), cùng
+[packet output Gemini nguyên văn](../examples/walkthrough_huang_saved_output.md).
+Ghi đúng hình thức đọc output đã lưu; chưa có nhận xét hay đồng ý của người tham gia.
+
 ## Chấm độc lập với Tâm — 15 ca / 57 nhãn mỗi người
+
+**Trạng thái sau ủy quyền 03/12:** phần review do Codex thực hiện đã hoàn tất,
+57/57 nhãn có bằng chứng và lý do. Đã tính lại đối chiếu: Codex–judge 54/57,
+kappa 0,83; Tâm–Codex 45/57, kappa 0,00. Không đổi nhãn sau khi xem judge.
+Report 5 và AI-use đã công khai đây là human–AI diagnostic. `sheet_tin.csv` vẫn
+trống; bước 1b/1c theo phương pháp hai người chấm chưa hoàn thành. Nhóm review
+trong PR việc dùng phương án ủy quyền thay bước này. Không tính hoặc công bố
+kappa Tâm–Tín từ nhãn Codex.
+
+Quy trình gốc dưới đây chỉ dùng nếu nhóm vẫn yêu cầu Tín tự chấm:
 
 1. Tín đọc `eval/human/cases.md`, chỉ điền cột `covered` của
    `eval/human/sheet_tin.csv`: 1 nếu bài phản biện thể hiện rõ ý; 0 nếu thiếu.
@@ -125,7 +145,9 @@ Hai chỗ cần nhóm sửa/xác nhận trước khi nộp:
 
 1. Đã sửa lịch sử D2 trong report 4/5 để phân biệt lỗi trước PR #11 với `d2-final` (có số cho 4/9 task); nhóm review diff trong PR chốt.
 2. Sau khi có `final`, kiểm lại hash, PDF đã hết marker chờ, các link công khai,
-   số trang và tỉ lệ đóng góp được cả nhóm đồng ý. Không tự tạo tag `final` thay Vân.
+   số trang và tỉ lệ đóng góp được cả nhóm đồng ý. Phần Tín giữ 25% theo yêu cầu
+   hoàn tất được ủy quyền ngày 03/12; không suy ra các thành viên khác đã đồng ý.
+   Không tự tạo tag `final` thay Vân.
 
 Kiểm HTTP không đăng nhập sẽ được ghi riêng với URL/trạng thái/thời điểm. Nó không
 thay việc Tín mở các link nộp bài/video/Drive cuối cùng trong cửa sổ ẩn danh.

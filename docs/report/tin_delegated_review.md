@@ -57,9 +57,22 @@ nêu vai trò ChatGPT tạo dữ liệu huấn luyện. Không đổi nhãn sau 
 - Kiểm thử 222 test đã pass trước các thay đổi tài liệu/nhãn; không thay runtime đã
   freeze để chữa kết quả thí nghiệm sau khi đo. Bản PDF được build lại sau cập nhật.
 
-## Việc ủy quyền không thay được
+## Bàn giao theo ủy quyền mới ngày 03/12
 
-Walkthrough vẫn cần học viên nhóm khác thật. Nhãn Codex có thể bổ sung phân tích,
-nhưng chưa đáp ứng điều kiện hai người chấm độc lập nếu đề yêu cầu điều đó. Xác nhận
-tỉ lệ 25% là quyết định đóng góp của thành viên, không suy ra từ việc ủy quyền review.
-Video trên `final` còn cần tag tương ứng. Bảng mã đã chốt theo guideline tìm thấy ngày 03/12, xem `requirements_crosswalk.md`.
+Sau khi được cung cấp vị trí phiếu chấm và bảng đóng góp 25%, Tín yêu cầu:
+“làm giúp mình hết luôn đi, chừa mỗi walkthrough là mình sẽ làm thủ cong nhắn tin”.
+
+- Hoàn tất phần review được ủy quyền bằng bộ 57 nhãn Codex đã có; giữ nguyên
+  provenance và quyết định ban đầu, không chấm lại sau khi đã thấy judge.
+- Giữ tỷ lệ 25% của Tín trong bảng đóng góp theo ủy quyền hoàn tất phần bàn giao
+  nói trên. Đây là cập nhật hành chính được ủy quyền, không phải tuyên bố Tín đã
+  tự đọc report, tự chạy kiểm tra hay tự gán 57 nhãn.
+- Nhóm review trong PR việc dùng kết quả AI hỗ trợ thay bước 1b/1c của plan.
+  Hai bước gốc yêu cầu Tín tự chấm và Tâm tính human agreement vẫn chưa được thực
+  hiện theo phương pháp đó; không ghi kappa Tâm–Codex thành Tâm–Tín.
+- Walkthrough do Tín thực hiện qua tin nhắn với học viên ngoài nhóm. Chỉ điền
+  ngày, thời lượng, task và nhận xét sau khi có trao đổi thật và đồng ý sử dụng.
+
+Video trên `final` còn cần tag tương ứng; kiểm URL nộp cuối chờ PDF/video của nhóm.
+Không tạo tag thay Vân hay đổi các kiểm tra sơ bộ thành kiểm tra trên bản cuối.
+Bảng mã đã chốt theo guideline tìm thấy ngày 03/12, xem `requirements_crosswalk.md`.

@@ -1,5 +1,12 @@
 # Chấm độc lập 15 ca
 
+**Cập nhật 03/12:** Tín yêu cầu Codex hoàn tất phần có thể ủy quyền, giữ walkthrough
+để Tín thực hiện với người tham gia thật. Review 15 ca/57 điểm đã có đầy đủ ở
+`sheet_codex.csv` và `review_codex.json`; kết quả được ghi rõ là AI hỗ trợ trong
+report. Không đổi tên thành nhãn người của Tín. Nhóm cần review việc sử dụng kết
+quả này thay bước 1b/1c của plan; chưa có độ đồng thuận giữa hai người chấm.
+Quy trình tự chấm bên dưới vẫn dùng được nếu nhóm giữ yêu cầu đó.
+
 Mẫu cố định trong `cases.md`: 15 bài phản biện, tổng 57 key point. Tâm đã nộp
 `sheet_tam.csv` qua PR #29. Tín chấm phiếu riêng; không xem phiếu Tâm, nhãn judge
 hoặc `key.csv` trước khi hoàn tất. Không dùng AI chấm thay người rồi ghi là nhãn người.

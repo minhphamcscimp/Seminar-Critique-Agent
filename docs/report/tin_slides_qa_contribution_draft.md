@@ -1,8 +1,10 @@
 # Tin: slides, Q&A, contribution and AI-use (draft)
 
-Updated 02/12 from main `b4db009`. The official Gemini attack run is already merged
-(PR #25). Tam has completed 57/57 labels; Tin's 57 labels and the real-user walkthrough
-remain open. The team report proposes 25% each; personal confirmation is recorded separately.
+Updated 03/12 from main `ef71b53` (PR #33 merged). The official Gemini attack run is
+already merged (PR #25). Tam has completed 57/57 human labels; the delegated Codex
+review has 57/57 AI labels. Tin requested completion by delegation except the real-user
+walkthrough. His existing 25% allocation is retained under that instruction; no
+personal manual annotation or independent human agreement is claimed.
 
 ## 1. Slides (3 slides, 3.5 minutes incl. live attack demo)
 
@@ -37,7 +39,7 @@ remain open. The team report proposes 25% each; personal confirmation is recorde
 
 | Member | Responsibility | Real outputs | Evidence | Proposed share |
 |---|---|---|---|---|
-| Tin | Tools and permissions (`tools/`), security (`security/`), attack evaluation, related work; report Sections 2, 3 R2, 6 | D2: lookup, permissions, sanitizer, threat model. D3: 31 sourced records, audit, 16 cases/harness, look-alike fix, input guard, 3 scenarios, frozen Gemini run (AT-14 structural gap, 15 attacks failed), source checks, report/audit and demo protocol. Walkthrough and Tin's ratings are not yet completed. | PR #3, #19, #25; `security/results/d3-freeze/REVIEW.md`; `tin_closeout_audit.md` | 25% in the team report; personal confirmation pending |
+| Tin | Tools and permissions (`tools/`), security (`security/`), attack evaluation, related work; report Sections 2, 3 R2, 6 | D2: lookup, permissions, sanitizer, threat model. D3: 31 sourced records, audit, 16 cases/harness, look-alike fix, input guard, 3 scenarios, frozen Gemini run (AT-14 structural gap, 15 attacks failed), source checks, report/audit, requirement mapping and demo protocol. Codex completed the delegated review with 57 AI labels. Real-user walkthrough remains pending. | PR #3, #19, #25, #31, #33; `security/results/d3-freeze/REVIEW.md`; `tin_delegated_review.md` | 25%, retained under Tin's delegated-completion instruction on 03/12 |
 
 ## 4. AI-use statement (Tin) - to complete honestly
 
@@ -57,7 +59,10 @@ remain open. The team report proposes 25% each; personal confirmation is recorde
 - **Delegated review:** Tin explicitly asked Codex to perform the review in his place on 02/12. Tin provided the local API key;
   the commands, source checks and audits above were performed by Codex. No independent
   manual paper reading, human labels, walkthrough feedback or video recording is
-  claimed on Tin's behalf. Update after Tin performs and confirms those steps.
+  claimed on Tin's behalf. On 03/12 Tin renewed the delegation for remaining work,
+  except the walkthrough, and the existing 25% allocation is retained under that
+  instruction. Group review is needed for the method change from plan 1b/1c;
+  the diagnostic remains human--AI, not human--human agreement.
 
 ## Review được ủy quyền, cập nhật 02/12
 
