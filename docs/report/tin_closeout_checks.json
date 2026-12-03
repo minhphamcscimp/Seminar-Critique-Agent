@@ -1,9 +1,9 @@
 {
-  "checked_utc": "2026-12-02T17:42:50+00:00",
-  "base_main": "85aa1aabb1a164ebf01a6d6b0eb2ad677f762d16",
-  "working_files_scanned": 511,
+  "checked_utc": "2026-12-03T12:05:25+00:00",
+  "base_main": "ef71b53b88bb81a71dc02889234ecc0396b91d18",
+  "working_files_scanned": 514,
   "credential_findings": [],
-  "git_history_commits": 121,
+  "git_history_commits": 123,
   "history_patch_findings": [],
   "env_ignored": true,
   "env_tracked": false,
@@ -48,11 +48,11 @@
     "total_pages": 8,
     "content_pages": 6,
     "references_start_page": 7,
-    "pdf_sha256": "6b77ebdae6a6d343583546570520ac8f251cf34c18db18d2112a60b600f47a7a",
+    "pdf_sha256": "946a00ab460362bb6779baaf8c7146a6e5c55ae7f952ff0e394bc690bee8ae50",
     "overfull_hboxes": 3,
     "undefined_citations_or_references": false,
     "source_sha256": {
-      "appendix.tex": "6823f30e74d7ece386ca875aa33337d07cbb05144e392c2b6941eeae60c1285a",
+      "appendix.tex": "42fb2fe25975634136085f282450b5a40cec762609074ed3a53ff45f7e2cb409",
       "fig_pertask.tex": "a3ad05f56679769a56558b19691992c7ee6e2bf6e918c3a49dd25854474eb0fa",
       "main.tex": "438b9065eda5f1c69d637553c577e65f7f483b17efb981ca0defbc281e2afc0d",
       "refs.tex": "df9d57f3f730b68bcc6a1e0ea5556d05a65a8aea7bbed74fef266ea6a698408f",
@@ -67,7 +67,7 @@
       "sec8_ethics.tex": "06973eff0260425beadf8e89617a5e3f2830f286ee859546c070758110c4c10c",
       "sec9_conclusion.tex": "c8acbbcfe32b5e43ec9e240d64ee7416092f6c6e7e9684883cd3b2d00218cb69"
     },
-    "build_note": "XeLaTeX twice; same DejaVu Sans Mono faces loaded by local font-file path in staging only; layout unchanged."
+    "build_note": "XeLaTeX twice; same four DejaVu Sans Mono faces loaded by font-file path in staging only; repository layout and fonts unchanged."
   },
   "demo_rehearsal": {
     "kind": "REHEARSAL, not a recording on final",
@@ -105,7 +105,14 @@
     "agreement_with_tam": 45,
     "kappa_with_tam": 0.0,
     "human_human_agreement": null,
-    "per_point_evidence": "eval/human/review_codex.json"
+    "per_point_evidence": "eval/human/review_codex.json",
+    "revalidated_date": "2026-12-03",
+    "normalized_source_hash_verified": true,
+    "csv_matches_per_point_evidence": true,
+    "agreement_tables_reproduced": true,
+    "labels_changed": false,
+    "original_human_steps_1b_1c_complete": false,
+    "method_change_requires_group_review": true
   },
   "requirements_source": {
     "title": "CO5151 — Group Project Guidelines (Research Track and Application Track)",
@@ -131,5 +138,39 @@
     "AT2": "Robustness",
     "AT3": "Operational envelope",
     "AT4": "Guarded actions"
-  }
+  },
+  "tests": {
+    "date": "2026-12-03",
+    "command": "python -m pytest -q --basetemp=traces/pytest-tin-closeout-20261203",
+    "passed": 222,
+    "warnings": 1,
+    "elapsed_seconds": 69.13,
+    "warning": "backoff: asyncio.iscoroutinefunction deprecation"
+  },
+  "contribution_allocation": {
+    "member": "Tin",
+    "share_percent": 25,
+    "status": "existing allocation retained under delegated-completion instruction",
+    "authorization_date": "2026-12-03",
+    "authorization_text": "làm giúp mình hết luôn đi, chừa mỗi walkthrough là mình sẽ làm thủ cong nhắn tin",
+    "personal_manual_annotation_or_report_review_claimed": false,
+    "other_members_confirmation_claimed": false
+  },
+  "walkthrough_preparation": {
+    "status": "not performed; participant feedback and consent not yet collected",
+    "chosen_mode": "chat; saved Gemini output, not live",
+    "guide": "docs/walkthrough_chat_guide_vi.md",
+    "packet": "docs/examples/walkthrough_huang_saved_output.md",
+    "source_trace": "docs/examples/demo_C_huang_intrinsic_d3freeze.jsonl",
+    "source_trace_sha256": "1427d1fed5c88ec7cc3a8356caf861997cd68dce0dab539f5cafe10e57c869ba",
+    "source_answer_matches_packet": true
+  },
+  "public_url_check": {
+    "artifact": "docs/report/tin_public_links.json",
+    "checked_urls": 22,
+    "http_200": 22,
+    "authentication": "none",
+    "final_submission_check_complete": false
+  },
+  "scan_scope_note": "Checkpoint at fetched main and current worktree, not final content-frozen submission; git history covers fetched refs and patches."
 }

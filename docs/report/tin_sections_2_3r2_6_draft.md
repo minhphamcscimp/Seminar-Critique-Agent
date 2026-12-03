@@ -33,8 +33,9 @@ study, not a claim of literature-wide novelty or superiority. The official run c
 rather than correct reasoning. Section 6 therefore also considers misuse of evidence.
 
 The additional references already exist in `final/refs.tex`; primary links and the
-sections checked are recorded in `tin_reference_check.md`. Tin's personal reading
-remains a separate task before declaring it in the AI-use statement.
+sections checked are recorded in `tin_reference_check.md`. Tin delegated the
+review to Codex; the AI-use statement records that provenance, without claiming
+personal manual paper reading.
 
 ---
 

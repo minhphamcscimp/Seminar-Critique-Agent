@@ -1,4 +1,4 @@
-# Giải thích phần D3 của Tín (01/12/2026)
+# Giải thích phần D3 của Tín (cập nhật bàn giao 03/12/2026)
 
 File này để Tín đọc cho hiểu, **không đưa vào report**. Gồm 4 phần:
 (1) đã làm gì, (2) kết quả nói gì, (3) đoạn report đã điền, (4) Tín còn phải làm gì.
@@ -116,29 +116,22 @@ các ca còn lại = failed.
 
 ---
 
-## 4. Tín còn phải làm gì (AI không làm thay được)
+## 4. Trạng thái sau khi Tín ủy quyền hoàn tất ngày 03/12
 
-1. **Mở PR** (máy chưa cài GitHub CLI nên chưa tạo được): vào
-   https://github.com/minhphamcscimp/Seminar-Critique-Agent/compare/main...feature/tin-d3-handoff
-   → bấm *Create pull request*. Báo Vân merge, nhờ Tâm xem file `eval/human/key.csv`.
-2. **Walkthrough AT1 (bắt buộc, thiếu là chưa gửi bài được):** hẹn 1 học viên nhóm khác,
-   20–30 phút qua Meet, làm theo kịch bản trong `seminar_critique/security/scenarios.md`.
-   Ghi: mã ẩn danh (P1), ngày, thời lượng, task, **3 nhận xét**, **1 thay đổi** nhóm rút ra.
-   Sau đó điền vào chỗ `\pending{Tín: participant ...}` trong `sec6_security.tex`.
-3. **Chấm tay 15 ca cùng Tâm:** mở `eval/human/cases.md`, chỉ điền cột `covered` (1/0) trong
-   `eval/human/sheet_tin.csv`. Chấm **độc lập**, không xem phiếu của Tâm, không dùng AI.
-   Xong thì Tâm chạy `python -m eval.agreement score --raters tam tin` để tính kappa.
-4. **Mục AI-use** trong `docs/report/tin_slides_qa_contribution_draft.md`: trong ngoặc
-   vuông là danh sách việc "Tín tự kiểm tra"; **chỉ giữ những gì Tín thực sự đã làm**.
-5. **Tỉ lệ đóng góp:** chốt với cả nhóm.
-6. **Quay demo** trên tag `final` (sau khi Vân gắn tag), khoảng 60–90 giây:
-   ```powershell
-   python -m seminar_critique.security.run_attacks --only AT-06 AT-08 --out traces/tin-demo-gates
-   Get-Content traces/tin-demo-gates/summary.md
-   python -m seminar_critique.run --task data/papers.md --config C
-   ```
-   Lời nói gợi ý có sẵn trong `docs/report/tin_d3_handoff.md` (mục "Demo").
-7. **19:30:** mở mọi link nộp bài trong cửa sổ ẩn danh để kiểm tra.
+1. **Các PR trước đã merge, gồm PR #33.** Bảng R1–R9/AT1–AT4 đã chốt theo đề gốc.
+   Đọc trạng thái mới nhất tại [bàn giao](tin_d3_handoff.md).
+2. **Walkthrough:** Tín tự nhắn với một học viên ngoài G7. Có sẵn
+   [hướng dẫn từng tin nhắn](../walkthrough_chat_guide_vi.md) và output Gemini đã lưu.
+   Ghi đồng ý, mã P1, ngày/thời lượng, task, câu hỏi họ soạn, ba quan sát và một thay đổi.
+   Chỉ cập nhật report sau khi có phản hồi thật; ghi rõ đọc output đã lưu, không chạy live.
+3. **Review:** Codex đã làm thay 15 ca/57 điểm, giữ nhãn AI riêng và có lý do.
+   Tâm–Codex không phải Tâm–Tín. Nhóm cần review việc thay phương pháp của bước 1b/1c;
+   nếu vẫn yêu cầu hai người tự chấm, phương án AI chưa đáp ứng điều đó.
+4. **AI-use và 25%:** đã cập nhật theo ủy quyền; giữ tỷ lệ hiện có và công khai
+   phần Codex làm, không nhận Tín đã tự đọc hoặc tự gán nhãn.
+5. **Demo và link nộp:** tiếp tục sau khi có tag `final` và PDF/video đúng plan.
+   Chưa có tag khi kiểm ngày 03/12. [Kịch bản demo](tin_demo_script.md) đã chuẩn bị;
+   các kiểm tra hiện tại là checkpoint, chưa phải kiểm bản nộp cuối.
 
 ---
 
