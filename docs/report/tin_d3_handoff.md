@@ -1,4 +1,13 @@
-# Bàn giao Tín theo plan 02/12 — cập nhật 03/12
+# Bàn giao Tín theo plan 02/12 — cập nhật 04/12
+
+**Kiểm tiếp ngày 04/12:** main đã cập nhật `28acc08` (PR #34 merged). Đã chạy lại
+demo AT-06/08 và input sai trên checkout sạch; 74 test tools/security/attacks pass.
+Log: [rehearsal 04/12](../../seminar_critique/security/results/demo-rehearsal-20261204/README.md).
+Chưa có tag `final`, ghi chép walkthrough hay nhãn người mới của Tín; hai marker
+AI-use của Vân vẫn còn. Trạng thái này không thay các điều kiện đang chờ bên dưới.
+Chi tiết checkpoint: [tin_pre_final_20261204.md](tin_pre_final_20261204.md).
+Nhánh demo sẵn có của Tâm đã được đưa vào [PR #35](https://github.com/minhphamcscimp/Seminar-Critique-Agent/pull/35),
+giữ nguyên commit/tác giả; Vân review trước khi gắn `final`.
 
 Bước 1e đã merge qua PR #33, main `ef71b53`. Ngày 03/12, Tín yêu cầu hoàn tất
 phần có thể ủy quyền, giữ walkthrough để tự thực hiện qua tin nhắn. Đã bàn giao
