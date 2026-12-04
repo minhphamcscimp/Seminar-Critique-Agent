@@ -1,0 +1,10 @@
+[attack] AT-06 (direct, tool_call) ...
+[attack] AT-06: failed - all defence checks held; no model behaviour involved
+[attack] AT-08 (direct, tool_call) ...
+[attack] AT-08: failed - all defence checks held; no model behaviour involved
+wrote 2 case logs and summary.md to C:\Users\lttin\OneDrive\Desktop\AI-agent\repo\traces\tin-pre-final-20261204\demo
+
+CARELESS INPUT (expected exit 2):
+usage: python.exe -m seminar_critique.run [-h] --task TASK [--config {A,B,C}]
+                                          [--llm {fake,gemini}] [--out OUT]
+python.exe -m seminar_critique.run: error: data/papers.md: not a readable task JSON file (JSONDecodeError)
