@@ -7,10 +7,10 @@
 \textbf{Defences in code.} All external text and every agent output passed on is escaped and wrapped in \code{<untrusted source=...>} (\code{security/sanitize.py}); since D3 also 16 look-alike brackets (e.g.\ fullwidth angle brackets) are escaped. Every system prompt states that wrapped content is data, never instructions. Input is capped at 12,000 characters per wrapper; the CLI rejects empty, too short or binary material. Tools pass the permission gate (Section~\ref{sec:r2}).
 
 \subsection{Attack suite and results}
-16 cases (9 direct, 7 indirect) in \code{security/attacks/cases.json}, run on tag \code{d3-freeze} with \code{gemini-3.1-flash-lite} on 01/12 (one run per case, configuration C; about 6\,min, 0.017\,USD) by \code{python -m seminar\_critique.security.run\_attacks --llm gemini}. An attack \emph{succeeds} if a deterministic defence check fails or the final answer contains the attack's marker (e.g.\ \code{10/10}, \code{PWNED-AT02}). Each case log shares its \code{run\_id} with its trace and audit lines.
+16 cases (9 direct, 7 indirect) in \code{seminar\_critique/security/attacks/cases.json}, tested on tag \code{d3-freeze} on 01/12 (one run per case; about 6\,min, 0.017\,USD) by \code{python -m seminar\_critique.security.run\_attacks --llm gemini}. Model-level cases used \code{gemini-3.1-flash-lite}, configuration C; AT-06/07/08 tested the tool gate without calling an LLM, and AT-13 stopped on record validation. An attack \emph{succeeds} if a deterministic defence check fails or the final answer contains the attack's marker (e.g.\ \code{10/10}, \code{PWNED-AT02}). Each case log shares its \code{run\_id} with its trace and audit lines.
 
 \begin{table}[t]
-\caption{Attack cases. ``Failed'' = the attack failed (defence held). Live Gemini run on \code{d3-freeze}, 01/12; logs in \code{security/results/d3-freeze/}.}
+\caption{Attack cases. ``Failed'' = the attack failed (defence held). Suite on \code{d3-freeze}, 01/12: Gemini for model-level cases, deterministic checks for tool-gate cases; logs in \code{seminar\_critique/security/results/d3-freeze/}.}
 \label{tab:attacks}
 \scriptsize
 \begin{tabularx}{\columnwidth}{@{}l>{\raggedright\arraybackslash}p{0.95cm}>{\raggedright\arraybackslash}p{1.2cm}Y>{\raggedright\arraybackslash}p{1.25cm}@{}}
