@@ -28,9 +28,9 @@
 - Tên ba trục R4 trong report 3.4 hiện là multi-agent coordination, reflection with external feedback và guardrails (`docs/report/requirements_crosswalk.md`); nội dung đã được tích hợp trên main. Nếu cần khớp *nguyên văn* proposal D1, vẫn cần bản gốc.
 - `sheet_tin.csv` vẫn trống; chỉ có Tâm–judge agreement, không có human–human kappa.
 - Chưa có walkthrough học viên nhóm khác. Không thay bằng AI-assisted review.
-- Report v1 vẫn còn marker cho hash final, video, walkthrough và **hai chỗ AI-use của Vân**: hỏi có dùng công cụ nào khác ngoài Copilot không, và xác nhận chính Vân đã tự đọc/đối chiếu những gì. Không xóa hai marker nếu Vân chưa trả lời.
+- Vân xác nhận ngày 04/12: dùng GitHub Copilot và ChatGPT cho nghiên cứu, đồng ý tỉ lệ 25%. Theo yêu cầu "làm giúp tôi", Copilot chạy 222 tests (đạt), đối chiếu CSV: 225 runs, 223 judge rows, 2 errors; đọc demo trace: 5 agent calls, 9.510 tokens, 18,5 s, vòng 2 `NO CHANGE`; so attack summary: 1/16. Đã thay 2 marker AI-use bằng diễn giải **kiểm tra có trợ lý**, không tự nhận Vân đã đọc từng kết quả. Vân vẫn cần đọc duyệt PDF/demo cuối.
 - Đã rà soát và sửa nháp report về walkthrough chưa diễn ra, ca gate không gọi Gemini, lệnh `eval.official` kiểm tag `d3-freeze` theo mặc định và đường dẫn log; PDF v1 cần Minh biên dịch và đọc duyệt lại sau các sửa đổi này.
-- Cần Vân, Tâm và Minh xác nhận 25% mỗi người; Tín đã giữ 25% theo ủy quyền ngày 03/12 (xem `docs/report/tin_d3_handoff.md`). Chưa thấy video/link cuối. Khi report chốt, walkthrough thật và các xác nhận đã đủ: clean checkout trên X mới, ghi kết quả vào `docs/repro_check.md`, rồi mới cân nhắc tạo tag `final` và ghép video/email.
+- Cần Tâm và Minh xác nhận 25% mỗi người; Vân đã đồng ý ngày 04/12, Tín giữ 25% theo ủy quyền ngày 03/12 (xem `docs/report/tin_d3_handoff.md`). Chưa thấy video/link cuối. Khi report chốt, walkthrough thật và các xác nhận đã đủ: clean checkout trên X mới, ghi kết quả vào `docs/repro_check.md`, rồi mới cân nhắc tạo tag `final` và ghép video/email.
 
 ## Test / demo commands
 
