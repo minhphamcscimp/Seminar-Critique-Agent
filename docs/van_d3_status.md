@@ -1,4 +1,4 @@
-# Vân — bàn giao D3 (cập nhật 02/12/2026)
+# Vân — bàn giao D3 (cập nhật 04/12/2026)
 
 ## Đã hoàn thành và có bằng chứng
 
@@ -17,20 +17,20 @@
 
 ## Tích hợp và report v1
 
-- Nhánh hiện tại đã tích hợp `origin/main` `8f3c233` và chứa `docs/van-d3-official-results` (`aeee461`) lẫn `docs/tam-final-touches` (`f715a9a`, đã có trong main). Chưa tạo tag `final`.
+- Nhánh hiện tại đã tích hợp `origin/main` `28acc08` và chứa `docs/van-d3-official-results` (`aeee461`) lẫn `docs/tam-final-touches` (`f715a9a`, đã có trong main). Chưa tạo tag `final`.
 - Checkout tạm trên X = `46f664e` với venv mới: **222 passed**, demo offline C thành công, `eval.summarize` không tạo diff, Git sạch. Chi tiết trong `docs/repro_check.md`; **chưa chạy live trên X hoặc kiểm tra trên tag cuối**.
-- Report v1 ở `docs/report/final/`; `eval/results/number_check.md` đối chiếu các số phần eval. `docs/report/tin_closeout_audit.md` ghi bản PDF v1 có 6 trang nội dung/8 trang tổng; **chưa có số trang chi tiết từng phản hồi D2** để điền nếu thiếu bản feedback nguyên văn.
+- Report v1 ở `docs/report/final/`; `eval/results/number_check.md` đối chiếu các số phần eval. `docs/report/tin_closeout_audit.md` ghi bản PDF v1 có 6 trang nội dung/8 trang tổng; Response-to-D2 draft đã có bản đồ trang **tạm cho PDF v1**, cần kiểm lại khi xuất bản cuối và đối chiếu nguyên văn góp ý.
 - Run Gemini chính thức: 16 ca, 1 tấn công thành công (AT-14: số giả vào prompt, không xuất hiện trong đáp án cuối), 15 thất bại; log ở `seminar_critique/security/results/d3-freeze/`. Tâm đã chấm đủ 57 nhãn, kappa với judge 0.00; phiếu Tín trống, kết quả Codex không phải chấm tay thứ hai.
 
 ## Còn phụ thuộc / chưa đủ bằng chứng
 
 - Exact wording/source for instructor feedback is absent. The Response-to-D2 draft therefore has `QUOTE NEEDED`; do not export as final until D1/email/D2 comments are provided and irrelevant rows removed.
-- Proposal D1 with exact R1/R4 axis names is absent; headings are descriptive and must be checked against the proposal.
+- Tên ba trục R4 trong report 3.4 hiện là multi-agent coordination, reflection with external feedback và guardrails (`docs/report/requirements_crosswalk.md`); nội dung đã được tích hợp trên main. Nếu cần khớp *nguyên văn* proposal D1, vẫn cần bản gốc.
 - `sheet_tin.csv` vẫn trống; chỉ có Tâm–judge agreement, không có human–human kappa.
 - Chưa có walkthrough học viên nhóm khác. Không thay bằng AI-assisted review.
-- Chưa có đề/proposal D1 slide 13 để xác thực tên ba trục R4; không tự đoán từ report v1.
-- Report v1 còn marker cho hash final, video, walkthrough, tên trục và xác nhận AI-use/tự kiểm của Vân; chưa thể tuyên bố là bản nộp cuối.
-- Cần cả nhóm xác nhận 25% mỗi người; video/link và email là bước bên ngoài repo. Clean checkout trên X, ghi kết quả vào `docs/repro_check.md`, rồi mới cân nhắc tạo tag `final`.
+- Vân xác nhận ngày 04/12: dùng GitHub Copilot và ChatGPT cho nghiên cứu, đồng ý tỉ lệ 25%. Theo yêu cầu "làm giúp tôi", Copilot chạy 222 tests (đạt), đối chiếu CSV: 225 runs, 223 judge rows, 2 errors; đọc demo trace: 5 agent calls, 9.510 tokens, 18,5 s, vòng 2 `NO CHANGE`; so attack summary: 1/16. Đã thay 2 marker AI-use bằng diễn giải **kiểm tra có trợ lý**, không tự nhận Vân đã đọc từng kết quả. Vân vẫn cần đọc duyệt PDF/demo cuối.
+- Đã rà soát và sửa nháp report về walkthrough chưa diễn ra, ca gate không gọi Gemini, lệnh `eval.official` kiểm tag `d3-freeze` theo mặc định và đường dẫn log; PDF v1 cần Minh biên dịch và đọc duyệt lại sau các sửa đổi này.
+- Cần Tâm và Minh xác nhận 25% mỗi người; Vân đã đồng ý ngày 04/12, Tín giữ 25% theo ủy quyền ngày 03/12 (xem `docs/report/tin_d3_handoff.md`). Chưa thấy video/link cuối. Khi report chốt, walkthrough thật và các xác nhận đã đủ: clean checkout trên X mới, ghi kết quả vào `docs/repro_check.md`, rồi mới cân nhắc tạo tag `final` và ghép video/email.
 
 ## Test / demo commands
 
