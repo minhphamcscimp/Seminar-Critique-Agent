@@ -29,14 +29,18 @@ envelope; AT4 là Guarded actions.** Các nhãn cũ trong artifact trước đó
 | AT3 | Cost/latency đo thực tế và giới hạn quy mô | report 5; operating-envelope table, CSV, quota/rate-limit notes | Đã phân biệt đo và ước lượng; phạm vi 2 chủ đề/10 paper/25 task |
 | AT4 | Gating cho mọi irreversible-write tool và audit của một hành động được bảo vệ | report 3.2, 6; AT-06/07/08, audit linked run_id | Không có irreversible-write tool; mọi quyền ghi/code bị từ chối. AT-06 thể hiện audit của yêu cầu ghi bị chặn, không phải demo ghi thành công |
 
-Chấm người và kappa là phần kiểm độ tin cậy của đánh giá **R5**, theo phương pháp
-nhóm đã chọn. Review Codex được khai riêng; plan mới bước 1b vẫn cần 57 nhãn do
-Tín tự chấm trước khi Tâm chạy bước 1c. Không lấy nhãn Codex thay vào phiếu người.
+Chấm người và kappa là phần kiểm tra độ tin cậy bổ sung theo kế hoạch nhóm.
+Yêu cầu **R5** trong guideline trang 3 quy định bộ task, thước đo, chi phí,
+độ trễ, cấu hình so sánh, số lần chạy và phân tích lỗi. Mục này không quy định
+hai người chấm độc lập. Tín chọn bàn giao kết quả Codex đã công khai ở Mục 5.
+Chỉ số đồng thuận giữa hai người chấm vẫn chưa có và cần giữ rõ giới hạn này
+khi nhóm quyết định chốt phương pháp.
 
 ## Áp dụng plan 02/12
 
 - Bước 1e: bảng mapping này và các nhãn trong report đã sửa theo nguồn vừa đọc.
-- Bước 1a: ghi chép walkthrough đã có. Bước 1b/1f theo dõi riêng trong bàn giao.
+- Bước 1a đã có ghi chép walkthrough. Phương án bàn giao phần 1b/1c và tỷ lệ
+  đóng góp ở [ghi chú của Tín](tin_d3_handoff.md).
 - Bước 3: quét key trên **bản chốt nội dung** sau bước 2; scan trước đó chỉ là kiểm
   sơ bộ, không tự ghi là đã kiểm cuối bản chưa nhận.
 - Bước 5b: quay đúng tag `final` sau bước 4; rehearsal không thay được việc này.
