@@ -93,27 +93,25 @@ Video vẫn cần Tín quay thật trên tag `final`; chưa có video hay link c
 [log diễn tập 02/12](../../seminar_critique/security/results/demo-rehearsal-20261202/README.md).
 Đây là diễn tập trên `ae6a916`, chưa phải bản quay trên `final`.
 
-## Walkthrough AT1 — cần người tham gia thật
+## Walkthrough AT1
 
-Tín xác nhận chưa làm. [Kịch bản 20-30 phút và bảng ghi](../../seminar_critique/security/scenarios.md)
-đã sẵn sàng: một học viên nhóm khác, mã P1, ngày/thời lượng, task, ba quan sát và một
-thay đổi từ phản hồi. Không dùng buổi thử của AI thay cho người tham gia.
+Tín đã thu phản hồi của P1, một học viên ngoài G7, và xác nhận được phép dùng
+phản hồi ẩn danh. P1 xem kết quả đã lưu. Mục 6.3 và
+[ghi chép walkthrough](../../seminar_critique/security/scenarios.md) đã cập nhật
+trong [PR #39](https://github.com/minhphamcscimp/Seminar-Critique-Agent/pull/39).
 
-Tín chọn thực hiện qua tin nhắn. Đã chuẩn bị
-[giới thiệu gửi trước](../walkthrough_participant_brief_vi.md),
-[hướng dẫn nhắn từng bước và mẫu ghi nhận](../walkthrough_chat_guide_vi.md), cùng
-[packet output Gemini nguyên văn](../examples/walkthrough_huang_saved_output.md).
-Ghi đúng hình thức đọc output đã lưu; chưa có nhận xét hay đồng ý của người tham gia.
+## Bàn giao đánh giá 15 ca / 57 nhãn
 
-## Chấm độc lập với Tâm — 15 ca / 57 nhãn mỗi người
+Tín chọn chốt phần được ủy quyền bằng [phiếu Codex](../../eval/human/sheet_codex.csv)
+và [lý do cho từng nhãn](../../eval/human/review_codex.json). Đã đối chiếu cả 57 nhãn
+với mẫu gốc và chạy lại [bảng agreement](../../eval/results/agreement_codex.md).
+Codex–judge đạt 54/57 (kappa 0,83) và Tâm–Codex đạt 45/57 (kappa 0,00). Mục 5 và
+AI-use đã ghi phương pháp này.
 
-**Trạng thái sau ủy quyền 03/12:** phần review do Codex thực hiện đã hoàn tất,
-57/57 nhãn có bằng chứng và lý do. Đã tính lại đối chiếu: Codex–judge 54/57,
-kappa 0,83; Tâm–Codex 45/57, kappa 0,00. Không đổi nhãn sau khi xem judge.
-Report 5 và AI-use đã công khai đây là human–AI diagnostic. `sheet_tin.csv` vẫn
-trống; bước 1b/1c theo phương pháp hai người chấm chưa hoàn thành. Nhóm review
-trong PR việc dùng phương án ủy quyền thay bước này. Không tính hoặc công bố
-kappa Tâm–Tín từ nhãn Codex.
+Phần đánh giá có một phiếu người của Tâm và một phiếu AI của Codex. Phiếu
+`sheet_tin.csv` hiện 0/57 nên chưa có kappa Tâm–Tín. Đề xuất để nhóm chốt theo
+kết quả đã có và giữ giới hạn về số người chấm trong report. Nếu nhóm giữ kế
+hoạch 1b/1c nguyên gốc, việc thu thêm một phiếu người vẫn còn mở.
 
 Quy trình gốc dưới đây chỉ dùng nếu nhóm vẫn yêu cầu Tín tự chấm:
 

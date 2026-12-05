@@ -59,11 +59,13 @@ python -m seminar_critique.security.run_attacks --only AT-01 AT-06
 The full suite (16 cases, 9 direct and 7 indirect) is in
 [`attacks/cases.json`](attacks/cases.json); results in [`results/`](results/README.md).
 
-## Walkthrough with a real user (AT1; not performed as of 01/12)
+## Walkthrough with a real user (AT1)
 
-Tin confirmed on 01/12 that this has not taken place. Do not describe the protocol
-below as a completed study. A dry run by Codex or another team member is not the
-required participant from another group.
+Tín supplied notes from an informal discussion with P1, a learner from another
+group, and confirmed permission to use the anonymised feedback. P1 reviewed the
+[saved configuration C output](../../docs/examples/walkthrough_huang_saved_output.md).
+The date on that artifact is the model run date. The notes give no session date
+or duration. The protocol below is retained for future sessions.
 
 ### Ready-to-use 20-30 minute protocol
 
@@ -87,15 +89,14 @@ required participant from another group.
 Suggested prompts: "Which sentence would you use in class?", "Where is its evidence?",
 "What would you do after this error?", "Which part would you check yourself?"
 
-20-30 minutes with at least one learner from another group: they use the tool to
-prepare one critique question for a seminar paper. Record (participant anonymised):
+### Anonymised notes from P1
 
 | Field | Value |
 |---|---|
-| Participant | Pending real participant; use P1 and other-group membership only |
-| Date, duration | Pending actual session |
-| Task / paper | Proposed: `huang_intrinsic_self_correction.json`; record actual task |
-| Observation 1 | Not collected |
-| Observation 2 | Not collected |
-| Observation 3 | Not collected |
-| One change the team takes from it | Pending observations; no user-derived change claimed yet |
+| Seminar question | How were feedback and the number of model calls controlled to distinguish improvement from self-revision from improvement due to additional information? P1 would check the experimental setup before using the question. |
+| Usefulness | The summary, strengths, weaknesses and questions were easy to scan and helped identify topics for critique. P1 wanted source passages before relying on individual criticisms. |
+| Severity labels | P1 found that rubric terms could use a short Vietnamese explanation and was unsure whether `high` described severity or confidence. |
+| Evidence | P1 questioned whether CRITIC's scores support a claim about Huang's experiment. P1 identified the need to compare the methods, tables and metrics, and left that source check open. |
+| Error messages | P1 suggested pointing to a valid task example when the input format is wrong and clarifying that the requested write did not execute. |
+| Proposed improvement | Put the relevant passage and source beside each critique point and flag evidence that needs verification. This was a participant suggestion. |
+| Assessment prompts | The three follow-up prompts received no separate responses. Observations above come from the informal discussion. |

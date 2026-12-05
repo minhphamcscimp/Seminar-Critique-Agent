@@ -33,13 +33,13 @@ personal manual annotation or independent human agreement is claimed.
 | Where do the benchmark numbers come from? Are they right? | Each record names paper, table, row, column, metric definition and arXiv version; values were checked against the arXiv HTML tables. Kamoi is a survey with no own table, so no record. | `data/benchmarks.json`, `tools/README.md` |
 | Why does the Huang task get CRITIC numbers? | They are related tool-assisted results; they do not directly refute Huang's intrinsic self-correction claim. Finding a number is not proof it supports this critique. | `orchestrator.PAPER_BENCHMARKS`, report limitations |
 | What happens with an empty or wrong file? | CLI stops before any LLM call with a clear message (scenario 2). | `security/scenarios.md`, `security/input_check.py` |
-| What did the walkthrough change? | [after the walkthrough, not done yet] | `security/scenarios.md` |
+| What did you learn from the walkthrough? | P1 used a saved response to frame a seminar question, found severity labels ambiguous, and asked for the source passage beside each critique. The source check remained open, and three follow-up prompts received no separate responses. | `security/scenarios.md`, report Sec. 6.3 |
 
 ## 3. Contribution row (form section 5)
 
 | Member | Responsibility | Real outputs | Evidence | Proposed share |
 |---|---|---|---|---|
-| Tin | Tools and permissions (`tools/`), security (`security/`), attack evaluation, related work; report Sections 2, 3 R2, 6 | D2: lookup, permissions, sanitizer, threat model. D3: 31 sourced records, audit, 16 cases/harness, look-alike fix, input guard, 3 scenarios, frozen Gemini run (AT-14 structural gap, 15 attacks failed), source checks, report/audit, requirement mapping and demo protocol. Codex completed the delegated review with 57 AI labels. Real-user walkthrough remains pending. | PR #3, #19, #25, #31, #33; `security/results/d3-freeze/REVIEW.md`; `tin_delegated_review.md` | 25%, retained under Tin's delegated-completion instruction on 03/12 |
+| Tin | Tools and permissions (`tools/`), security (`security/`), attack evaluation, related work; report Sections 2, 3 R2, 6 | D2: lookup, permissions, sanitizer, threat model. D3: 31 sourced records, audit, 16 cases/harness, look-alike fix, input guard, 3 scenarios, frozen Gemini run (AT-14 structural gap, 15 attacks failed), source checks, report/audit, requirement mapping and demo protocol. Codex completed the delegated review with 57 AI labels. Tín collected feedback from a learner in another group during a walkthrough of a saved response. | PR #3, #19, #25, #31, #33; `security/results/d3-freeze/REVIEW.md`; `tin_delegated_review.md`; `security/scenarios.md` | 25%, retained under Tin's delegated-completion instruction on 03/12 |
 
 ## 4. AI-use statement (Tin) - to complete honestly
 
