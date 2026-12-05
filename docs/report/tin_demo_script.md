@@ -1,8 +1,9 @@
 # Tín — kịch bản demo và phần nói D3
 
-Chuẩn bị 02/12. Phần nói 2–3 phút, demo khoảng 60–90 giây. Đây là kịch bản;
-chưa có video trên `final`. Log diễn tập nằm trong
-[`security/results/demo-rehearsal-20261202/`](../../seminar_critique/security/results/demo-rehearsal-20261202/).
+Cập nhật 04/12. Phần nói 2–3 phút, demo khoảng 60–90 giây. Đây là kịch bản;
+chưa có video trên `final`. Đã chạy lại trên main sạch `28acc08`, AT-06/08 và
+input sai đều đạt kiểm tra; không gọi LLM. Log mới:
+[`security/results/demo-rehearsal-20261204/`](../../seminar_critique/security/results/demo-rehearsal-20261204/).
 
 ## Trước khi quay bản nộp
 
@@ -10,14 +11,16 @@ Vân cần gắn tag `final` trước. Trong checkout sạch của tag đó, m�
 activate venv rồi kiểm:
 
 ```powershell
-git describe --tags --exact-match HEAD
+git show --no-patch --format=fuller "refs/tags/final^{commit}"
 git rev-parse HEAD
-git rev-parse final
+git rev-parse --verify "refs/tags/final^{commit}"
 git status --short
 ```
 
-Dòng đầu phải là `final`, hai hash phải bằng nhau, status rỗng. Không quay màn hình
-tab `.env`; chỉ mở log và audit. Dùng thư mục output mới, không ghi đè log chính thức.
+Dòng đầu hiển thị commit mà tag `final` trỏ tới, hai hash phải bằng nhau, status
+rỗng. Nếu tag chưa có hoặc hash khác nhau thì chưa quay bản nộp. Cú pháp
+`^{commit}` dùng được cả tag lightweight và annotated. Không quay màn hình tab
+`.env`; chỉ mở log và audit. Dùng thư mục output mới, không ghi đè log chính thức.
 
 ```powershell
 python -m seminar_critique.security.run_attacks --only AT-06 AT-08 --out traces/tin-demo-final
@@ -79,5 +82,5 @@ Ba lệnh demo không cần Gemini. Lệnh cuối cố ý nhận exit 2 vì dùn
   độc trước khi chạy vẫn có thể chứa số sai. AT-14 minh họa đúng giới hạn đó.
 - **15/16 có phải mức an toàn 93,75%?** Chỉ là kết quả của bộ ca đã chọn, một lần/ca;
   trộn cả kiểm quyền trực tiếp và kiểm hành vi mô hình. Không suy ra xác suất an toàn.
-- **Demo hiện tại có phải trên final?** Chỉ nói có nếu terminal cho thấy đúng tag.
-  Bằng chứng diễn tập 02/12 được ghi rõ rehearsal trên commit `ae6a916`.
+- **Demo hiện tại có phải trên final?** Chỉ nói có nếu commit HEAD bằng commit mà
+  tag `final` trỏ tới. Diễn tập 04/12 là rehearsal trên main `28acc08`, chưa phải final.

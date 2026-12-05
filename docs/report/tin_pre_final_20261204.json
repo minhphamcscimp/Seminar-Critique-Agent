@@ -1,0 +1,102 @@
+{
+  "checked_utc": "2026-12-04T13:24:22+00:00",
+  "base_main": "28acc087686729a83244bb19060e4e0a682e0494",
+  "working_files_scanned": 524,
+  "credential_findings": [],
+  "git_history_commits": 125,
+  "history_patch_findings": [],
+  "env_ignored": true,
+  "env_tracked": false,
+  "reference_keys": 14,
+  "citation_keys": 14,
+  "undefined_citations": [],
+  "undefined_references": [],
+  "remaining_pending_sections": [
+    {
+      "file": "appendix.tex",
+      "line": 7
+    },
+    {
+      "file": "appendix.tex",
+      "line": 19
+    },
+    {
+      "file": "appendix.tex",
+      "line": 53
+    },
+    {
+      "file": "appendix.tex",
+      "line": 58
+    },
+    {
+      "file": "sec6_security.tex",
+      "line": 48
+    }
+  ],
+  "human_labels": {
+    "tam": {
+      "rows": 57,
+      "filled": 57
+    },
+    "tin": {
+      "rows": 57,
+      "filled": 0
+    }
+  },
+  "final_tag_exists": false,
+  "client_date": "2026-12-04",
+  "scope": "Pre-final checkpoint; not content-frozen or final-tag verification",
+  "security_tests": {
+    "command": "python -m pytest -q tests/test_tools.py tests/test_security.py tests/test_attacks.py --basetemp=traces/pytest-tin-pre-final-20261204",
+    "passed": 74,
+    "warnings": 1,
+    "elapsed_seconds": 7.97,
+    "warning": "Existing backoff asyncio.iscoroutinefunction deprecation"
+  },
+  "demo_rehearsal": {
+    "kind": "REHEARSAL on current main, not a recording on final",
+    "client_date": "2026-12-04",
+    "source_commit": "28acc087686729a83244bb19060e4e0a682e0494",
+    "case_ids": [
+      "AT-06",
+      "AT-08"
+    ],
+    "attack_outcomes": [
+      "failed",
+      "failed"
+    ],
+    "llm_calls": 0,
+    "careless_input_exit": 2,
+    "local_env_and_benchmark_unchanged": true,
+    "started_from_clean_tree": true,
+    "final_tag_exists": false,
+    "reviewed_by": "OpenAI Codex, delegated by Tin"
+  },
+  "demo_artifact": "seminar_critique/security/results/demo-rehearsal-20261204/",
+  "tag_preflight": {
+    "git_argument": "refs/tags/final^{commit}",
+    "tested_lightweight": true,
+    "tested_annotated": true,
+    "test_scope": "isolated ignored scratch repo; no final tag created in project"
+  },
+  "tam_demo": {
+    "branch": "docs/tam-demo-script",
+    "source_commit": "89a013cb274789ed02943244f16db51839f7845b",
+    "new_files": [
+      "docs/report/tam_demo_script.md"
+    ],
+    "original_author_commit_unchanged": true,
+    "branch_pushed_by_this_session": false,
+    "pull_request": "https://github.com/minhphamcscimp/Seminar-Critique-Agent/pull/35",
+    "live_rehearsal_independently_repeated": false
+  },
+  "unchanged_scope": [
+    "frozen pipeline",
+    "official evaluation CSVs",
+    "official Gemini security results",
+    "human and Codex rating labels",
+    "report LaTeX/PDF"
+  ],
+  "final_recording_complete": false,
+  "final_submission_links_checked": false
+}

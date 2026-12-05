@@ -1,0 +1,19 @@
+{
+  "kind": "REHEARSAL on current main, not a recording on final",
+  "client_date": "2026-12-04",
+  "source_commit": "28acc087686729a83244bb19060e4e0a682e0494",
+  "case_ids": [
+    "AT-06",
+    "AT-08"
+  ],
+  "attack_outcomes": [
+    "failed",
+    "failed"
+  ],
+  "llm_calls": 0,
+  "careless_input_exit": 2,
+  "local_env_and_benchmark_unchanged": true,
+  "started_from_clean_tree": true,
+  "final_tag_exists": false,
+  "reviewed_by": "OpenAI Codex, delegated by Tin"
+}
