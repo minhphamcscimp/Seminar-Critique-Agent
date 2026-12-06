@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>G7 — D2 Response, Contributions and AI Use</title>
+  <style>
+    :root { color-scheme: light; font-family: Arial, Helvetica, sans-serif; color: #172033; }
+    body { max-width: 1100px; margin: 36px auto; padding: 0 28px; line-height: 1.48; }
+    h1 { font-size: 25px; margin-bottom: 5px; }
+    h2 { font-size: 19px; margin: 30px 0 10px; padding-bottom: 5px; border-bottom: 2px solid #d9e2f0; }
+    .notice { padding: 12px 15px; background: #fff7df; border-left: 4px solid #d99a00; margin: 18px 0 24px; }
+    .muted { color: #526078; font-size: 13px; }
+    table { border-collapse: collapse; width: 100%; margin: 12px 0 20px; font-size: 13px; }
+    th, td { border: 1px solid #bdc8d8; padding: 8px 9px; text-align: left; vertical-align: top; }
+    th { background: #eef3fa; }
+    code { font-family: Consolas, "Courier New", monospace; font-size: .94em; overflow-wrap: anywhere; }
+    ul { padding-left: 22px; }
+    li { margin: 8px 0; }
+    .share { white-space: nowrap; }
+    @page { size: A4 landscape; margin: 14mm; }
+    @media print {
+      body { max-width: none; margin: 0; padding: 0; font-size: 10pt; }
+      h1 { font-size: 20pt; }
+      h2 { break-after: avoid; }
+      table { font-size: 9pt; }
+      tr, li { break-inside: avoid; }
+      .notice { background: #fff7df !important; print-color-adjust: exact; }
+    }
+  </style>
+</head>
+<body>
+  <h1>G7 — D2 Response, Contributions and AI Use</h1>
+  <p class="muted">Exported from <code>docs/report/final/appendix.tex</code> on 6 December 2026.</p>
+  <div class="notice"><strong>Working export, not a final submission.</strong> The source report still identifies itself as draft v1. The repository/tag hash and backup-video link remain pending; confirm the final report version and page references before submission.</div>
+
+  <h2>Appendix B. Response to Proposal/D2 feedback</h2>
+  <table>
+    <thead><tr><th>ID</th><th>Feedback, source</th><th>Action or reason, evidence</th><th>Status</th></tr></thead>
+    <tbody>
+      <tr>
+        <td>R1</td>
+        <td>“Increase the number of papers.” D2 session, 28/10 (oral, noted by the team)</td>
+        <td><strong>Not changed:</strong> still 10 papers, 2 topics. We used the time for a complete evaluation instead: tasks 9→25, 225 runs, benchmark records 13→31. Adding papers after <code>d3-freeze</code> would need re-ingest, new tasks and a full re-run. <em>Effect:</em> results hold only for these 10 papers and 2 of 16 topics. Sec. 1, 7; <code>data/papers.md</code>; commit <code>231deb2</code>.</td>
+        <td>Not done</td>
+      </tr>
+      <tr>
+        <td>R2</td>
+        <td>“Make the expected output clear.” D2 session, 28/10 (oral, noted by the team)</td>
+        <td>Each task lists 3–5 key points from a cited paper section (new <code>source</code> field) and a difficulty; the output template and pass rule are written down; Box 1 shows expected vs actual output. Sec. 3.1, 5.2; <code>eval/judge.md</code>; <code>agents/synthesizer.py</code>.</td>
+        <td>Done</td>
+      </tr>
+      <tr>
+        <td>R3</td>
+        <td>“1-pager is exactly one page … G7 (3 pages) … from D2 on, not excused.” Email, 16/9/2026</td>
+        <td>Final report kept to 6–8 content pages, counted on this PDF; references and appendix separate.</td>
+        <td>Done; 6 content pages, 8 total (checked 02/12)</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h2>Appendix C. Contributions</h2>
+  <table>
+    <thead><tr><th>Member</th><th>Responsibility and real outputs</th><th>Evidence</th><th>Share</th></tr></thead>
+    <tbody>
+      <tr><td>Vân</td><td>Leader; LLM client, agents, orchestrator, configs; JSONL trace, bounded retries and error handling; demo trace on <code>d3-freeze</code>; report Abstract, Sec. 1, 3 R1/R4, 4, 9; Response to D2; final check, tag, submission</td><td><code>feature/van-llm</code>, <code>8cfe30e</code>, PR #20, #21, <code>aeee461</code></td><td class="share">25%</td></tr>
+      <tr><td>Tâm</td><td>Evaluation (<code>eval/</code>): 25-task set, runner, scorer, summary with SD and paired differences, LLM judge, agreement tool, R5 analysis, official run (225 runs), error analysis, 11 traces read; Sec. 5, 7</td><td>PR #16, #23</td><td class="share">25%</td></tr>
+      <tr><td>Tín</td><td>Tools and security: read-only benchmark tool, permission gate, sanitizer, 31 records, audit log, input check, 16 attacks and harness, 3 scenarios, walkthrough protocol and learner feedback; Sec. 2, 3 R2, 6</td><td>PR #3, #19, #25; <code>691ac68</code>, <code>cabc681</code>, <code>10b823f</code></td><td class="share">25%</td></tr>
+      <tr><td>Minh</td><td>Repo owner and integration; GraphRAG retrieval (ingest, chunker, graph, retriever, task check 25/25), README and reproducibility, clean checkouts; Sec. 3 R3, 8; report and slide assembly</td><td>PR #1, #2, #5, #8, #15, #17, #18, #22, #24, #26</td><td class="share">25%</td></tr>
+    </tbody>
+  </table>
+  <p class="muted">Confirmation note: on 6 December 2026, Minh told Vân that he had confirmed an equal 25% contribution share for all four members, as shown in Appendix C. This records Minh's report of the confirmation.</p>
+
+  <h2>AI-use statement</h2>
+  <p>Tâm, Tín and Minh used Claude (Anthropic): Tâm and Tín through Claude Code, Minh through claude.ai and Claude Cowork. Vân confirms using GitHub Copilot in VS Code for code/documentation assistance, report review and Git guidance, and ChatGPT as a research aid; she reported no other AI tools. Uses: writing and testing code (evaluation, security, retrieval fixes), drafting tasks, report sections, slides and Q&amp;A, reading and classifying traces, step-by-step git guidance, and assembling this report from the members' drafts (Minh, with Claude). Some commits written with Claude help carry a <code>Co-Authored-By: Claude</code> line; this is not evidence that every AI-assisted change carries that trailer. Gemini (<code>gemini-3.1-flash-lite</code>) is the model under test and the judge, not a writing tool. Tín also used OpenAI Codex in D2 and for the D3 security run and closeout checks. Verification performed by each member, distinguishing AI execution:</p>
+  <ul>
+    <li><strong>Minh:</strong> ran <code>python -m pytest</code> on Windows after each change (118, then 170, then 208 passed); ran the clean checkout on Windows (26/11, 30/11) and the corpus rebuild, reading old and new section lists before replacing chunks; checked Sec. 3 R3 numbers against <code>stats.json</code> and <code>task_check.json</code>; read Huang et al.'s section labels against the PDF. For this report and the slides: every number was compared with <code>summary.md</code>, <code>results.csv</code>, <code>judge.csv</code> and the attack <code>summary.md</code> by a script written with Claude, and Minh checked the flagged mismatches and the content page count (6) on the rebuilt PDF; Minh read each diff before merging PRs #24, #26 and #27 and re-ran <code>python -m pytest</code> on Windows after PR #24 (208 passed).</li>
+    <li><strong>Tâm:</strong> labelled the 15 human-rating cases alone, with configs hidden, in the blind form (<code>eval/human/rate_tam.html</code>); merged the evaluation PRs #16 and #29. The trace classification in <code>manual_trace_review.md</code> was drafted with AI help and is marked as such; every number in Section 5 was re-computed from <code>results.csv</code> and <code>judge.csv</code> by script (<code>eval/results/number_check.md</code>).</li>
+    <li><strong>Tín:</strong> delegated code, log and source checks, tests, audit, and review of 15 sampled critiques (57 AI labels in <code>eval/human/review_codex.json</code>) to OpenAI Codex. Tín collected the learner feedback summarised in Section “Walkthrough”, and Codex helped edit the summary from his notes.</li>
+    <li><strong>Vân:</strong> GitHub Copilot assisted with bounded-retry/JSONL-trace changes, report drafts, result cross-checks and branch integration; Vân also reports using ChatGPT for research. An earlier assisted test run passed 208 tests; the live config-C demo on <code>d3-freeze</code> is recorded in <code>docs/examples/demo_C_huang_intrinsic_d3freeze.jsonl</code>. At Vân's request, Copilot ran the current 222-test suite (222 passed) and checked the raw 225 evaluation rows (75 per config, 2 errors), 223 judge rows, demo trace (5 agent calls; reflection changed once then stopped; 9,510 tokens, 18.5 s, 0.00144 USD estimated), and attack summary (1/16 succeeded). These are <em>AI-assisted checks</em>, not claims that Vân personally inspected every result. Vân explicitly confirmed her 25% contribution share; she should still personally review the final PDF and demo before submission.</li>
+  </ul>
+  <p class="muted">Source: <code>docs/report/final/appendix.tex</code>. Use the browser's Print &gt; Save as PDF function to create a PDF copy; landscape A4 is configured for the tables.</p>
+</body>
+</html>
