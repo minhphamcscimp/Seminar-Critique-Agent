@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Seminar Critique Agent · Demo</title>
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<header class="top">
+  <div class="brand">
+    <div class="logo">SC</div>
+    <div>
+      <h1>Seminar Critique Agent</h1>
+      <p class="sub">G7 · CO5151 · Demo cấu hình C và kết quả đánh giá</p>
+    </div>
+  </div>
+  <div class="meta" id="meta"></div>
+</header>
+
+<nav class="tabs">
+  <button class="tab active" data-tab="run">Chạy demo</button>
+  <button class="tab" data-tab="eval">Kết quả đánh giá</button>
+</nav>
+
+<main>
+  <!-- ===== Run tab ===== -->
+  <section id="tab-run" class="tabpane active">
+    <div class="grid">
+      <aside class="panel controls">
+        <h2>Cấu hình chạy</h2>
+        <label>Task
+          <select id="task"></select>
+        </label>
+        <div class="claim" id="claim"></div>
+
+        <div class="label">Config</div>
+        <div class="seg" id="config">
+          <button data-v="A">A<small>1 LLM call</small></button>
+          <button data-v="B">B<small>3 agents + RAG + tool</small></button>
+          <button data-v="C" class="on">C<small>B + reflection</small></button>
+        </div>
+
+        <div class="label">LLM</div>
+        <div class="seg small" id="llm">
+          <button data-v="gemini" class="on">Gemini</button>
+          <button data-v="fake">Offline (FakeLLM)</button>
+        </div>
+
+        <button class="primary" id="runBtn">▶ Chạy</button>
+        <div class="cmd" id="cmd"></div>
+
+        <div class="divider"><span>hoặc mở trace đã lưu</span></div>
+        <select id="saved"></select>
+        <button class="ghost" id="loadBtn">Mở trace</button>
+      </aside>
+
+      <div class="output">
+        <div class="status panel" id="status">
+          <div class="empty">Chọn task, bấm <b>Chạy</b> hoặc mở một trace đã lưu.</div>
+        </div>
+        <div class="stats" id="stats"></div>
+        <div class="pipeline" id="pipeline"></div>
+        <div class="two">
+          <div class="panel" id="answerBox"></div>
+          <div class="panel" id="coverageBox"></div>
+        </div>
+        <div class="panel" id="timelineBox"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== Eval tab ===== -->
+  <section id="tab-eval" class="tabpane">
+    <div class="panel">
+      <h2>Đánh giá chính thức · 25 task × 3 config × 3 lần lặp = 225 run</h2>
+      <p class="muted">Đọc từ <code>eval/results/results.csv</code> và <code>judge.csv</code>
+        (gemini-3.1-flash-lite, temperature 0). Phrase score = recall cụm từ khóa; judge score = LLM judge chấm ngữ nghĩa.</p>
+      <div class="cards" id="cfgCards"></div>
+    </div>
+    <div class="two">
+      <div class="panel"><h3>Success rate (phrase ≥ 0.5)</h3><div id="barSuccess" class="bars"></div></div>
+      <div class="panel"><h3>Judge score (mean ± SD)</h3><div id="barJudge" class="bars"></div></div>
+    </div>
+    <div class="panel">
+      <h3>Từng task: phrase score / judge score</h3>
+      <div class="tablewrap"><table id="taskTable"></table></div>
+    </div>
+    <div class="panel note">
+      <b>Kết luận:</b> B không phủ nhiều key point hơn A (B−A = −0.183 phrase, −0.190 judge);
+      reflection đổi câu trả lời ở 64/75 run C nhưng C−B nằm trong SD → không khẳng định có cải thiện.
+      Nguyên nhân chính: pipeline phản biện theo rubric chung và bỏ mất claim của task (Mục 5.7).
+    </div>
+  </section>
+</main>
+
+<footer>Chạy cục bộ trên 127.0.0.1 · không gửi dữ liệu nào ngoài lời gọi Gemini của chính hệ thống</footer>
+<script src="/app.js"></script>
+</body>
+</html>
